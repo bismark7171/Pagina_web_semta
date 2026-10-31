@@ -43,6 +43,7 @@ export interface FirestoreProject {
   leccionesAprendidas: string;
   presupuestoPorAnio: Record<string, number>;
   imageUrls: string[];
+  esPublico?: boolean; // Si aparece en la web pública
   /** Firestore document ID (auto-generado) */
   _docId?: string;
 }
@@ -74,6 +75,7 @@ function fromDoc(docSnap: { id: string; data: () => Record<string, unknown> }): 
     leccionesAprendidas: (d.leccionesAprendidas as string) ?? "",
     presupuestoPorAnio: (d.presupuestoPorAnio as Record<string, number>) ?? {},
     imageUrls: Array.isArray(d.imageUrls) ? (d.imageUrls as string[]) : [],
+    esPublico: typeof d.esPublico === "boolean" ? d.esPublico : false,
     _docId: docSnap.id,
   };
 }
@@ -86,6 +88,19 @@ function fromDoc(docSnap: { id: string; data: () => Record<string, unknown> }): 
  */
 export async function getAllProjects(opts?: { maxItems?: number }): Promise<FirestoreProject[]> {
   const constraints: QueryConstraint[] = [];
+  if (opts?.maxItems) constraints.push(limit(opts.maxItems));
+
+  const snap = await getDocs(query(collection(db, COL), ...constraints));
+  return snap.docs.map(fromDoc);
+}
+
+/**
+ * Obtiene proyectos públicos (esPublico=true).
+ * RECOMENDADO para usar en la web pública.
+ * Equivalente a ProjectService.getProyectosPublicos() en Flutter.
+ */
+export async function getProyectosPublicos(opts?: { maxItems?: number }): Promise<FirestoreProject[]> {
+  const constraints: QueryConstraint[] = [where("esPublico", "==", true)];
   if (opts?.maxItems) constraints.push(limit(opts.maxItems));
 
   const snap = await getDocs(query(collection(db, COL), ...constraints));

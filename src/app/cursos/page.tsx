@@ -5,6 +5,8 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
+import { getCursosPublicos } from "@/lib/firebase/cursosService";
+import { adaptCurso } from "@/lib/firebase/cursosAdapter";
 
 export const metadata: Metadata = {
   title: "Cursos y Certificaciones",
@@ -12,7 +14,26 @@ export const metadata: Metadata = {
     "Formación técnica especializada en agroecología andina, cosecha de agua, tecnologías apropiadas y liderazgo comunitario con certificación SEMTA.",
 };
 
-export default function CursosPage() {
+// ISR: regenerar cada 60 segundos
+export const revalidate = 60;
+
+export default async function CursosPage() {
+  // ✅ Cargar cursos públicos desde Firebase
+  let cursos = cursosFallback;
+  
+  try {
+    const cursosFirebase = await getCursosPublicos();
+    if (cursosFirebase.length > 0) {
+      // Adaptar cursos de Firebase al formato esperado
+      cursos = cursosFirebase.map(adaptCurso);
+      console.log(`✅ Cargados ${cursos.length} cursos públicos desde Firebase`);
+    } else {
+      console.log('ℹ️ No hay cursos públicos, usando datos de fallback');
+    }
+  } catch (error) {
+    console.error('❌ Error cargando cursos de Firebase, usando fallback:', error);
+  }
+
   return (
     <div className="py-16 bg-background min-h-screen">
       <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
@@ -42,7 +63,7 @@ export default function CursosPage() {
         </div>
 
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {cursosFallback.map((curso) => (
+          {cursos.map((curso) => (
             <CursoCard key={curso.id} curso={curso} />
           ))}
         </div>

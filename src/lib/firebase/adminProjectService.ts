@@ -81,6 +81,101 @@ export async function adminGetFinanciadores(): Promise<Record<string, string>> {
   }
 }
 
+/**
+ * Devuelve totales para las métricas de impacto de la home.
+ * Usa aggregation queries (count) — eficiente, no descarga documentos.
+ */
+export async function adminGetHomeStats(): Promise<{
+  totalProyectos: number;
+  totalMunicipios: number;
+  totalComunidades: number;
+}> {
+  try {
+    const db = getAdminDb();
+    const [proySnap, munSnap, comSnap] = await Promise.all([
+      db.collection(COL_PROYECTOS).where("esPublico", "==", true).count().get(),
+      db.collection(COL_MUNICIPIOS).count().get(),
+      db.collection("comunidades").count().get(),
+    ]);
+    return {
+      totalProyectos:   proySnap.data().count ?? 0,
+      totalMunicipios:  munSnap.data().count  ?? 0,
+      totalComunidades: comSnap.data().count  ?? 0,
+    };
+  } catch {
+    // Si count() falla (índice inexistente u otro error), fallback a conteo manual
+    try {
+      const db = getAdminDb();
+      const [proy, mun, com] = await Promise.all([
+        db.collection(COL_PROYECTOS).where("esPublico", "==", true).get(),
+        db.collection(COL_MUNICIPIOS).get(),
+        db.collection("comunidades").get(),
+      ]);
+      return {
+        totalProyectos:   proy.size,
+        totalMunicipios:  mun.size,
+        totalComunidades: com.size,
+      };
+    } catch {
+      return { totalProyectos: 0, totalMunicipios: 0, totalComunidades: 0 };
+    }
+  }
+}
+
+/**
+ * Devuelve los municipios que tienen proyectos públicos, con su cantidad.
+ * Usado por el mapa de cobertura territorial en la home del sitio web.
+ * Formato: [{ id, nombre, cantidadProyectos, ubicacion? }]
+ */
+export async function adminGetMunicipiosConProyectos(): Promise<
+  Array<{ id: string; nombre: string; cantidadProyectos: number; ubicacion?: { lat?: number; lng?: number } }>
+> {
+  const db = getAdminDb();
+
+  // Traer proyectos públicos y municipios en paralelo
+  const [proySnap, munSnap] = await Promise.all([
+    db.collection(COL_PROYECTOS).where("esPublico", "==", true).get().catch(() =>
+      db.collection(COL_PROYECTOS).get()
+    ),
+    db.collection(COL_MUNICIPIOS).get(),
+  ]);
+
+  // Mapa id → datos del municipio (nombre + ubicación)
+  const municipioData: Record<string, { nombre: string; ubicacion?: { lat?: number; lng?: number } }> = {};
+  for (const doc of munSnap.docs) {
+    const d = doc.data() as Record<string, unknown>;
+    const ub = (d.ubicacion ?? {}) as Record<string, number>;
+    municipioData[doc.id] = {
+      nombre: (d.nombre as string) ?? doc.id,
+      ubicacion: {
+        lat: typeof ub.lat === "number" ? ub.lat : undefined,
+        lng: typeof ub.lng === "number" ? ub.lng : undefined,
+      },
+    };
+  }
+
+  // Contar proyectos por municipio
+  const conteo: Record<string, number> = {};
+  for (const doc of proySnap.docs) {
+    const d = doc.data() as Record<string, unknown>;
+    const ids = Array.isArray(d.municipioIds) ? (d.municipioIds as string[]) : [];
+    for (const id of ids) {
+      conteo[id] = (conteo[id] ?? 0) + 1;
+    }
+  }
+
+  // Construir resultado solo para municipios con al menos 1 proyecto
+  return Object.entries(conteo)
+    .filter(([, count]) => count > 0)
+    .map(([id, count]) => ({
+      id,
+      nombre: municipioData[id]?.nombre ?? id,
+      cantidadProyectos: count,
+      ubicacion: municipioData[id]?.ubicacion,
+    }))
+    .sort((a, b) => b.cantidadProyectos - a.cantidadProyectos);
+}
+
 export async function adminGetTiposProyecto(): Promise<Record<string, string>> {
   try {
     const db = getAdminDb();

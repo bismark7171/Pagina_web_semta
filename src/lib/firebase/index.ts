@@ -14,6 +14,8 @@ export {
   adminGetFinanciadores,
   adminGetMunicipios,
   adminGetTiposProyecto,
+  adminGetMunicipiosConProyectos,
+  adminGetHomeStats,
 } from "./adminProjectService";
 export {
   getAllProjects,
@@ -43,3 +45,12 @@ export {
   getMonedas,
   getAnios,
 } from "./catalogService";
+
+// Configuración del sitio web (contacto y redes sociales)
+export type { ConfigContacto, RedSocial, ConfigRedesSociales } from "./configWebService";
+export {
+  getConfigContacto,
+  getConfigRedesSociales,
+  getConfigSitio,
+  adminGetConfigSitio,
+} from "./configWebService";

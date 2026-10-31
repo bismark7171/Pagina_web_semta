@@ -4,6 +4,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { siteDetails } from "@/data/siteDetails";
 import { footerContact } from "@/data/footer";
+import { getConfigContacto } from "@/lib/firebase";
 
 export const metadata: Metadata = {
   title: "Contacto y Ubicación",
@@ -11,7 +12,13 @@ export const metadata: Metadata = {
     "Comunícate con el equipo de SEMTA en Sopocachi, La Paz. Consultas sobre proyectos, biblioteca, cursos o reserva de espacios.",
 };
 
-export default function ContactoPage() {
+// ISR: regenerar cada 60 segundos (contacto/redes actualizables desde SEMTA)
+export const revalidate = 60;
+
+export default async function ContactoPage() {
+  // Leer configuración dinámica desde Firebase
+  const configContacto = await getConfigContacto();
+  const contacto = configContacto || footerContact;
   return (
     <div className="py-16 bg-background min-h-screen">
       <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
@@ -42,10 +49,10 @@ export default function ContactoPage() {
                   <div>
                     <p className="font-bold text-label-md text-on-surface">Dirección</p>
                     <p className="text-body-sm text-on-surface-variant">
-                      {footerContact.direccion}
+                      {contacto.direccion}
                     </p>
                     <p className="text-body-xs text-on-surface-variant/70">
-                      Sopocachi, La Paz - Bolivia
+                      {contacto.ciudad || 'Sopocachi, La Paz - Bolivia'}
                     </p>
                   </div>
                 </div>
@@ -56,9 +63,12 @@ export default function ContactoPage() {
                   </span>
                   <div>
                     <p className="font-bold text-label-md text-on-surface">Teléfono / WhatsApp</p>
-                    <p className="text-body-sm text-on-surface-variant">{footerContact.telefono}</p>
+                    <p className="text-body-sm text-on-surface-variant">{contacto.telefono}</p>
+                    {contacto.whatsapp && contacto.whatsapp !== contacto.telefono && (
+                      <p className="text-body-sm text-on-surface-variant">WhatsApp: {contacto.whatsapp}</p>
+                    )}
                     <p className="text-body-xs text-on-surface-variant/70">
-                      Lun - Vie: 08:30 a 17:30
+                      {contacto.horario || 'Lun - Vie: 08:30 a 17:30'}
                     </p>
                   </div>
                 </div>
@@ -69,7 +79,7 @@ export default function ContactoPage() {
                   </span>
                   <div>
                     <p className="font-bold text-label-md text-on-surface">Correo Electrónico</p>
-                    <p className="text-body-sm text-on-surface-variant">{footerContact.email}</p>
+                    <p className="text-body-sm text-on-surface-variant">{contacto.email}</p>
                     <p className="text-body-xs text-on-surface-variant/70">
                       Respuesta promedio en 24h hábiles
                     </p>
@@ -91,7 +101,7 @@ export default function ContactoPage() {
                 </div>
               </div>
               <a
-                href={`https://wa.me/${siteDetails.contacto.whatsapp?.replace(/[^0-9]/g, "") || "59171500000"}?text=Hola%20SEMTA,%20tengo%20una%20consulta`}
+                href={`https://wa.me/${(contacto.whatsapp || contacto.telefono).replace(/[^0-9]/g, "")}?text=Hola%20SEMTA,%20tengo%20una%20consulta`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-label-md font-bold text-white hover:bg-primary/90 transition-colors"

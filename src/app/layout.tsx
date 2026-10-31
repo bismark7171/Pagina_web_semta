@@ -4,7 +4,7 @@ import { siteDetails } from "@/data/siteDetails";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/layout/BackToTop";
-import FloatingChat from "@/components/layout/FloatingChat";
+import ChatWidget from "@/components/chat/ChatWidget";
 import SplashScreen from "@/components/layout/SplashScreen";
 import { ThemeProvider, ThemeScript } from "@/components/layout/ThemeProvider";
 import { ImageViewerProvider } from "@/components/ui/ImageViewerContext";
@@ -55,7 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </main>
             <Footer />
             <BackToTop />
-            <FloatingChat />
+            <ChatWidget />
             <Toaster position="top-right" richColors />
           </ImageViewerProvider>
         </ThemeProvider>
