@@ -15,7 +15,7 @@ interface BackendConfig {
 
 const BACKENDS: BackendConfig[] = [
   {
-    url: "https://agent-semta-backend.onrender.com", // Cambiar a Back4App después del deploy
+    url: "https://agentsemta-8h0xkbry.back4.app",
     priority: 1,
     timeout: 5000, // 5 segundos
     name: "Back4App",
