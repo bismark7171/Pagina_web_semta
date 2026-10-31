@@ -3,6 +3,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 
+import { getActiveBackend, getWebSocketUrl, forceRecheckBackends } from "@/lib/services/backendService";
+
 interface Message {
   role: "user" | "assistant";
   content: string;
@@ -18,14 +20,12 @@ export default function ChatWidget() {
   const [isTyping, setIsTyping] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [isWakingUp, setIsWakingUp] = useState(false);
+  const [backendName, setBackendName] = useState<string>("");
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const wsRef = useRef<WebSocket | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const BACKEND_URL = "https://agent-semta-backend.onrender.com";
-  const WEBSOCKET_URL = "wss://agent-semta-backend.onrender.com/ws";
 
   // Wake up backend cuando se abre el chat
   useEffect(() => {
@@ -95,7 +95,7 @@ export default function ChatWidget() {
       const ws = new WebSocket(WEBSOCKET_URL);
 
       ws.onopen = () => {
-        console.log("✅ Conectado al agente SEMTA");
+        console.log(`✅ Conectado al agente SEMTA (${backendName})`);
         setIsConnected(true);
         // Mensaje de bienvenida
         setMessages([
@@ -121,6 +121,9 @@ export default function ChatWidget() {
       ws.onerror = (error) => {
         console.error("❌ Error WebSocket:", error);
         setIsConnected(false);
+
+        // Forzar re-check de backends en siguiente intento
+        forceRecheckBackends();
       };
 
       ws.onclose = () => {
@@ -266,7 +269,7 @@ export default function ChatWidget() {
                   {isWakingUp
                     ? "Conectando..."
                     : isConnected
-                      ? "En línea"
+                      ? `En línea ${backendName ? `(${backendName})` : ""}`
                       : "Desconectado"}
                 </p>
               </div>
