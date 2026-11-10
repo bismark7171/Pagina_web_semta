@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ContactoForm from "@/components/forms/ContactoForm";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
-import { siteDetails } from "@/data/siteDetails";
+
 import { footerContact } from "@/data/footer";
 import { getConfigContacto } from "@/lib/firebase";
 
@@ -48,11 +48,9 @@ export default async function ContactoPage() {
                   </span>
                   <div>
                     <p className="font-bold text-label-md text-on-surface">Dirección</p>
-                    <p className="text-body-sm text-on-surface-variant">
-                      {contacto.direccion}
-                    </p>
+                    <p className="text-body-sm text-on-surface-variant">{contacto.direccion}</p>
                     <p className="text-body-xs text-on-surface-variant/70">
-                      {contacto.ciudad || 'Sopocachi, La Paz - Bolivia'}
+                      {contacto.ciudad || "Sopocachi, La Paz - Bolivia"}
                     </p>
                   </div>
                 </div>
@@ -65,10 +63,12 @@ export default async function ContactoPage() {
                     <p className="font-bold text-label-md text-on-surface">Teléfono / WhatsApp</p>
                     <p className="text-body-sm text-on-surface-variant">{contacto.telefono}</p>
                     {contacto.whatsapp && contacto.whatsapp !== contacto.telefono && (
-                      <p className="text-body-sm text-on-surface-variant">WhatsApp: {contacto.whatsapp}</p>
+                      <p className="text-body-sm text-on-surface-variant">
+                        WhatsApp: {contacto.whatsapp}
+                      </p>
                     )}
                     <p className="text-body-xs text-on-surface-variant/70">
-                      {contacto.horario || 'Lun - Vie: 08:30 a 17:30'}
+                      {contacto.horario || "Lun - Vie: 08:30 a 17:30"}
                     </p>
                   </div>
                 </div>

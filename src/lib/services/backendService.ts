@@ -1,9 +1,9 @@
 /**
  * Servicio centralizado para gestionar múltiples backends con failover automático
- * 
+ *
  * Prioridad de backends:
- * 1. Back4App (primario) - 60 min/día, cold start 10-30s
- * 2. Render (secundario) - 750h/mes, cold start 30-90s
+ * 1. Render (primario) - 750h/mes con wake-up strategy, estable
+ * 2. Supabase Edge Functions (secundario) - 2M invocaciones/mes, respaldo gratuito
  */
 
 interface BackendConfig {
@@ -15,16 +15,16 @@ interface BackendConfig {
 
 const BACKENDS: BackendConfig[] = [
   {
-    url: "https://agentsemta-8h0xkbry.back4.app",
+    url: "https://agent-semta-backend.onrender.com",
     priority: 1,
-    timeout: 5000, // 5 segundos
-    name: "Back4App",
+    timeout: 90000, // 90 segundos (Render cold start)
+    name: "Render",
   },
   {
-    url: "https://agent-semta-backend.onrender.com",
+    url: "https://fnhccximdgnovpijgdtz.supabase.co/functions/v1",
     priority: 2,
-    timeout: 90000, // 90 segundos
-    name: "Render",
+    timeout: 10000, // 10 segundos
+    name: "Supabase",
   },
 ];
 
@@ -34,11 +34,11 @@ const CACHE_VALIDITY = 5 * 60 * 1000; // 5 minutos
 
 /**
  * Obtiene el backend activo con failover automático
- * 
- * 1. Intenta backend primario (Back4App) con timeout de 5s
- * 2. Si falla, intenta secundario (Render) con timeout de 90s
+ *
+ * 1. Intenta backend primario (Render) con timeout de 90s
+ * 2. Si falla, intenta secundario (Supabase) con timeout de 10s
  * 3. Si ambos fallan, lanza excepción
- * 
+ *
  * Cachea el resultado por 5 minutos para evitar verificaciones constantes
  */
 export async function getActiveBackend(): Promise<BackendConfig> {
@@ -64,24 +64,19 @@ export async function getActiveBackend(): Promise<BackendConfig> {
 
   // Ninguno disponible
   console.error("❌ Ningún backend disponible");
-  throw new Error(
-    "Servicio temporalmente no disponible.\nPor favor, intenta en unos minutos."
-  );
+  throw new Error("Servicio temporalmente no disponible.\nPor favor, intenta en unos minutos.");
 }
 
 /**
  * Verifica salud de un backend mediante health check
  */
 async function checkBackendHealth(backend: BackendConfig): Promise<boolean> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), backend.timeout);
   try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), backend.timeout);
-
     const response = await fetch(`${backend.url}/health`, {
       signal: controller.signal,
     });
-
-    clearTimeout(timeoutId);
 
     const isHealthy = response.ok;
 
@@ -97,12 +92,14 @@ async function checkBackendHealth(backend: BackendConfig): Promise<boolean> {
       console.error(`Backend ${backend.name} error:`, error);
     }
     return false;
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 
 /**
  * Fuerza re-check de backends (útil después de error)
- * 
+ *
  * Llamar esto cuando:
  * - Ocurre un error en una petición
  * - Se quiere forzar verificación de backends
@@ -118,9 +115,11 @@ export function forceRecheckBackends(): void {
  */
 export async function getWebSocketUrl(): Promise<string> {
   const backend = await getActiveBackend();
-  const wsUrl = backend.url.replace("https://", "wss://");
-  console.log(`🔌 WebSocket URL: ${wsUrl}`);
-  return wsUrl;
+  // Las Edge Functions ofrecen HTTP; no implementan el WebSocket /ws de Python.
+  if (backend.name !== "Render") {
+    throw new Error("El chat en tiempo real no está disponible. Usa el chat de reservas.");
+  }
+  return backend.url.replace(/^https:/, "wss:").replace(/^http:/, "ws:") + "/ws";
 }
 
 /**
@@ -145,15 +144,13 @@ export interface BackendStatus {
 
 /**
  * Verifica el estado de todos los backends
- * 
+ *
  * Útil para pantallas de administración/monitoreo
  */
 export async function checkAllBackends(): Promise<Map<string, BackendStatus>> {
   console.log("🔍 Verificando estado de todos los backends...");
 
-  const results = await Promise.all(
-    BACKENDS.map((backend) => checkBackendWithDetails(backend))
-  );
+  const results = await Promise.all(BACKENDS.map((backend) => checkBackendWithDetails(backend)));
 
   const statusMap = new Map<string, BackendStatus>();
   results.forEach((status, index) => {
@@ -167,20 +164,16 @@ export async function checkAllBackends(): Promise<Map<string, BackendStatus>> {
 /**
  * Verifica backend con detalles de respuesta
  */
-async function checkBackendWithDetails(
-  backend: BackendConfig
-): Promise<BackendStatus> {
+async function checkBackendWithDetails(backend: BackendConfig): Promise<BackendStatus> {
   const startTime = Date.now();
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), backend.timeout);
   try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), backend.timeout);
-
     const response = await fetch(`${backend.url}/health`, {
       signal: controller.signal,
     });
 
-    clearTimeout(timeoutId);
     const responseTime = Date.now() - startTime;
 
     return {
@@ -201,5 +194,7 @@ async function checkBackendWithDetails(
       lastCheck: new Date(),
       error: error instanceof Error ? error.message : String(error),
     };
+  } finally {
+    clearTimeout(timeoutId);
   }
 }

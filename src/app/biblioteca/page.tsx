@@ -16,7 +16,7 @@ export const revalidate = 60;
 export default async function BibliotecaPage() {
   // ✅ Cargar libros públicos desde Firebase
   let libros = bibliotecaFallback;
-  
+
   try {
     const librosFirebase = await adminGetLibrosPublicos();
     if (librosFirebase.length > 0) {
@@ -24,10 +24,10 @@ export default async function BibliotecaPage() {
       libros = librosFirebase.map(adaptLibro);
       console.log(`✅ Cargados ${libros.length} libros públicos desde Firebase`);
     } else {
-      console.log('ℹ️ No hay libros públicos, usando datos de fallback');
+      console.log("ℹ️ No hay libros públicos, usando datos de fallback");
     }
   } catch (error) {
-    console.error('❌ Error cargando libros de Firebase, usando fallback:', error);
+    console.error("❌ Error cargando libros de Firebase, usando fallback:", error);
   }
 
   return (

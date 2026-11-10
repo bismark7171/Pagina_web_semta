@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import CursoCard from "@/components/cursos/CursoCard";
 import { cursosFallback } from "@/data/cursos";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import Link from "next/link";
+
 import { Button } from "@/components/ui/Button";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { getCursosPublicos } from "@/lib/firebase/cursosService";
@@ -20,7 +20,7 @@ export const revalidate = 60;
 export default async function CursosPage() {
   // ✅ Cargar cursos públicos desde Firebase
   let cursos = cursosFallback;
-  
+
   try {
     const cursosFirebase = await getCursosPublicos();
     if (cursosFirebase.length > 0) {
@@ -28,10 +28,10 @@ export default async function CursosPage() {
       cursos = cursosFirebase.map(adaptCurso);
       console.log(`✅ Cargados ${cursos.length} cursos públicos desde Firebase`);
     } else {
-      console.log('ℹ️ No hay cursos públicos, usando datos de fallback');
+      console.log("ℹ️ No hay cursos públicos, usando datos de fallback");
     }
   } catch (error) {
-    console.error('❌ Error cargando cursos de Firebase, usando fallback:', error);
+    console.error("❌ Error cargando cursos de Firebase, usando fallback:", error);
   }
 
   return (
@@ -47,18 +47,14 @@ export default async function CursosPage() {
             trayectoria en saberes andinos y tecnologías ecológicas.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <Link href="/verificar-certificado">
-              <Button variant="secondary" size="md">
-                <MaterialIcon name="verified" className="text-[18px]" />
-                Verificar Certificado Oficial
-              </Button>
-            </Link>
-            <Link href="/pasantias">
-              <Button variant="outline" size="md">
-                <MaterialIcon name="badge" className="text-[18px]" />
-                Programa de Pasantías (340h)
-              </Button>
-            </Link>
+            <Button href="/verificar-certificado" variant="secondary" size="md">
+              <MaterialIcon name="verified" className="text-[18px]" />
+              Verificar Certificado Oficial
+            </Button>
+            <Button href="/pasantias" variant="outline" size="md">
+              <MaterialIcon name="badge" className="text-[18px]" />
+              Programa de Pasantías (340h)
+            </Button>
           </div>
         </div>
 

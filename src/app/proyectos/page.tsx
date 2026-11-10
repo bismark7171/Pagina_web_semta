@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import ProjectsExplorer from "@/components/projects/ProjectsExplorer";
 import { projects as fallbackProjects } from "@/data/projects";
-import { getProyectosPublicos } from "@/lib/firebase/projectService";
-import { adaptProject } from "@/lib/firebase/projectAdapter";
+import { getPublicProjectCatalog } from "@/lib/firebase/publicProjectCatalog";
 
 export const metadata: Metadata = {
   title: "Proyectos de Impacto Territorial",
@@ -17,18 +16,18 @@ export const revalidate = 60;
 export default async function ProyectosPage() {
   // ✅ Cargar proyectos públicos desde Firebase
   let projects = fallbackProjects;
-  
+
   try {
-    const proyectosFirebase = await getProyectosPublicos({ maxItems: 100 });
+    const proyectosFirebase = await getPublicProjectCatalog();
     if (proyectosFirebase.length > 0) {
       // Adaptar proyectos de Firebase al formato esperado por ProjectsExplorer
-      projects = proyectosFirebase.map(adaptProject);
+      projects = proyectosFirebase.map((entry) => entry.project);
       console.log(`✅ Cargados ${projects.length} proyectos públicos desde Firebase`);
     } else {
-      console.log('ℹ️ No hay proyectos públicos, usando datos de fallback');
+      console.log("ℹ️ No hay proyectos públicos, usando datos de fallback");
     }
   } catch (error) {
-    console.error('❌ Error cargando proyectos de Firebase, usando fallback:', error);
+    console.error("❌ Error cargando proyectos de Firebase, usando fallback:", error);
   }
 
   return (

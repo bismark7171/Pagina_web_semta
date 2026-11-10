@@ -44,7 +44,7 @@ describe("HeroSlider", () => {
     render(<HeroSlider />);
     expect(screen.getByText(/01 — 03/)).toBeInTheDocument();
     act(() => {
-      vi.advanceTimersByTime(6000);
+      vi.advanceTimersByTime(9000);
     });
     expect(screen.getByText(/02 — 03/)).toBeInTheDocument();
     vi.useRealTimers();
@@ -89,9 +89,9 @@ describe("CooperantesCarousel", () => {
 
   it("lista los cooperantes de la fuente única", () => {
     render(<CooperantesCarousel />);
-    expect(screen.getAllByText(/COSUDE/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/Unión Europea/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/MISEREOR/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByAltText(/COSUDE/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByAltText(/Unión Europea/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByAltText(/MISEREOR/).length).toBeGreaterThanOrEqual(1);
   });
 });
 
@@ -108,7 +108,7 @@ describe("HomeNoticias", () => {
 
   it("muestra un enlace a /noticias", () => {
     render(<HomeNoticias />);
-    const enlace = screen.getByText("Ver todas las noticias").closest("a");
+    const enlace = screen.getByText("Explorar noticias").closest("a");
     expect(enlace).not.toBeNull();
     expect(enlace).toHaveAttribute("href", "/noticias");
   });
