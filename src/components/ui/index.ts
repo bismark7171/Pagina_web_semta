@@ -11,6 +11,8 @@ export { ImageViewerProvider, useImageViewer } from "./ImageViewerContext";
 export { ZoomableImage } from "./ZoomableImage";
 export type { ZoomableImageProps } from "./ZoomableImage";
 export { Logo } from "./Logo";
+export { AppIcon } from "./AppIcon";
+export type { AppIconProps } from "./AppIcon";
 export { MaterialIcon } from "./MaterialIcon";
 export { Modal } from "./Modal";
 export { NavDropdown } from "./NavDropdown";
@@ -18,3 +20,10 @@ export { PageHero } from "./PageHero";
 export { SectionLabel } from "./SectionLabel";
 export { CanvasCropper } from "./CanvasCropper";
 export { TiltCard } from "./TiltCard";
+
+export { SearchInput } from "./SearchInput";
+export { TextInput, SelectField, TextArea } from "./FormFields";
+export { IconButton } from "./IconButton";
+export { ControlButton } from "./ControlButton";
+
+export { DisclosureSection } from "./DisclosureSection";

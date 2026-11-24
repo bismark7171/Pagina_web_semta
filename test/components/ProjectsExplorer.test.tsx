@@ -291,3 +291,26 @@ describe("ProjectsExplorer — municipios dinámicos", () => {
     expect(screen.getByRole("option", { name: "Achacachi" })).toBeInTheDocument();
   });
 });
+
+it("aplica el filtro de Ver tecnologías y permite volver al catálogo completo", async () => {
+  render(<ProjectsExplorer projects={proyectosMock} initialTipo="agua" />);
+  await waitFor(() =>
+    expect(screen.getByLabelText(/Filtrar por tipo/i)).toHaveValue("Agua y Riego"),
+  );
+  expect(screen.getByText("Cosecha de Agua en Batallas")).toBeInTheDocument();
+  expect(screen.queryByText("Bioinsumos Agroecológicos Achacachi")).not.toBeInTheDocument();
+  await userEvent.setup().selectOptions(screen.getByLabelText(/Filtrar por tipo/i), "");
+  expect(screen.getByText("Bioinsumos Agroecológicos Achacachi")).toBeInTheDocument();
+});
+it("busca agua en el contenido cuando el catálogo no tiene esa categoría", async () => {
+  render(
+    <ProjectsExplorer
+      projects={proyectosMock.map((project) => ({ ...project, tipo: "Agroecología" }))}
+      initialTipo="agua"
+    />,
+  );
+  await waitFor(() => expect(screen.getByLabelText("Buscar proyectos")).toHaveValue("agua"));
+  expect(screen.getByText("Cosecha de Agua en Batallas")).toBeInTheDocument();
+  expect(screen.queryByText("Bioinsumos Agroecológicos Achacachi")).not.toBeInTheDocument();
+  expect(screen.getByText("1 proyecto encontrado")).toBeInTheDocument();
+});

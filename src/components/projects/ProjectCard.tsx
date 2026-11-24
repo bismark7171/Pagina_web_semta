@@ -1,135 +1,96 @@
 "use client";
+import { ControlButton } from "@/components/ui/ControlButton";
 
-import { useState, useRef, useCallback } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { proyectoEstados } from "@/data/projects";
 import type { IProject } from "@/types";
+import { Card, CardTitle, CardDescription } from "@/components/ui/Card";
+import { ZoomableImage, type ZoomableImageProps } from "@/components/ui/ZoomableImage";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
-import { FALLBACK_IMAGE } from "@/lib/images";
-import { Card } from "@/components/ui/Card";
-import { ZoomableImage } from "@/components/ui/ZoomableImage";
 
-// ─── Hook: tilt 3D suave siguiendo el mouse ───────────────────────────────────
-
-function useTilt(maxDeg = 3) {
-  const ref = useRef<HTMLDivElement>(null);
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  // Spring suaviza el movimiento — sin spring queda muy brusco
-  const rotateX = useSpring(useTransform(rawY, [-0.5, 0.5], [maxDeg, -maxDeg]), {
-    stiffness: 280,
-    damping: 30,
-  });
-  const rotateY = useSpring(useTransform(rawX, [-0.5, 0.5], [-maxDeg, maxDeg]), {
-    stiffness: 280,
-    damping: 30,
-  });
-
-  const onMouseMove = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      const el = ref.current;
-      if (!el) return;
-      const { left, top, width, height } = el.getBoundingClientRect();
-      // Valor normalizado [-0.5, 0.5]
-      rawX.set((e.clientX - left - width / 2) / width);
-      rawY.set((e.clientY - top - height / 2) / height);
-    },
-    [rawX, rawY],
-  );
-
-  const onMouseLeave = useCallback(() => {
-    rawX.set(0);
-    rawY.set(0);
-  }, [rawX, rawY]);
-
-  return { ref, rotateX, rotateY, onMouseMove, onMouseLeave };
-}
-
-// ─── Componente ───────────────────────────────────────────────────────────────
-
-export default function ProjectCard({
-  project,
-  onOpen,
-}: {
+interface Props {
   project: IProject;
   onOpen: () => void;
-}) {
-  const estado = proyectoEstados[project.estado] || {
-    color: "#0d631b",
-    tint: "rgba(13, 99, 27, 0.14)",
-  };
-  const [imagen, setImagen] = useState(project.imagen);
-  const { ref, rotateX, rotateY, onMouseMove, onMouseLeave } = useTilt(2.5);
+  gallery?: ZoomableImageProps["gallery"];
+  galleryIndex?: number;
+}
 
+export default function ProjectCard({ project, onOpen, gallery, galleryIndex = 0 }: Props) {
   return (
-    <motion.div
-      ref={ref}
-      onMouseMove={onMouseMove}
-      onMouseLeave={onMouseLeave}
-      style={{
-        rotateX,
-        rotateY,
-        transformPerspective: 900,
-        transformStyle: "preserve-3d",
-      }}
-      // Elevación al hover — igual que antes pero ahora con spring
-      whileHover={{ translateY: -4 }}
-      transition={{ duration: 0.25 }}
+    <Card
+      hoverable
+      className="group min-w-0 flex flex-col overflow-hidden border border-outline-variant bg-surface-container-lowest transition-all duration-300 hover:-translate-y-1 hover:shadow-card-semta"
     >
-      <Card
-        hoverable
-        className="group h-full -col -outline-variant shadow-card-semta transition-shadow hover:shadow-[0_8px_40px_rgba(13,99,27,0.18)]"
-      >
-        {/* Imagen */}
-        <ZoomableImage
-          src={imagen}
-          alt={project.alt}
-          caption={`${project.titulo} · ${project.municipio}`}
-          aspectRatioClass="aspect-[16/9]"
-          sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
-          onError={(e) => {
-            const target = e.target as HTMLImageElement;
-            if (target.src !== FALLBACK_IMAGE) {
-              setImagen(FALLBACK_IMAGE);
-            }
-          }}
-          badge={
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-label-md font-semibold backdrop-blur-sm"
-              style={{ backgroundColor: estado.tint, color: estado.color }}
-            >
-              <span className="size-1.5 rounded-full" style={{ backgroundColor: estado.color }} />
-              {project.estado}
-            </span>
-          }
-        />
+      {/* Imagen con Zoom, Cropper y Lightbox encapsulado */}
+      <ZoomableImage
+        src={project.imagen}
+        alt={project.alt || project.titulo}
+        caption={`${project.titulo} (${project.municipio})`}
+        aspectRatioClass="aspect-[16/10]"
+        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+        gallery={gallery}
+        galleryIndex={galleryIndex}
+        badge={
+          <span
+            className={`rounded-full px-3 py-1 text-label-xs font-semibold uppercase tracking-wider backdrop-blur ${
+              project.estado === "Concluido"
+                ? "bg-primary-container/90 text-on-primary-container"
+                : project.estado === "En Ejecución"
+                  ? "bg-secondary-container/90 text-on-secondary-container"
+                  : "bg-tertiary-container/90 text-on-tertiary-container"
+            }`}
+          >
+            {project.estado}
+          </span>
+        }
+      />
 
-        {/* Cuerpo */}
-        <div className="flex flex-1 flex-col p-6">
-          <p className="text-label-caps uppercase tracking-wider text-on-surface-variant">
-            {project.municipio} · {project.gestion}
-          </p>
-          <h3 className="mt-2 font-headline-md leading-snug text-on-surface">{project.titulo}</h3>
-          <p className="mt-2 line-clamp-2 text-body-sm leading-relaxed text-on-surface-variant">
-            {project.descripcion}
-          </p>
-
-          <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-            <div className="flex items-center gap-1.5 text-label-md font-semibold text-on-surface-variant">
-              <MaterialIcon name="group" className="text-[1.1em] text-primary" />
-              {project.beneficiarios}
-            </div>
-            <button
-              type="button"
-              onClick={onOpen}
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-label-md font-semibold text-on-primary transition-colors hover:bg-primary-container hover:text-on-primary-container"
-            >
-              {project.boton}
-              <MaterialIcon name="arrow_forward" className="text-[1em]" />
-            </button>
-          </div>
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex flex-wrap items-center gap-2 break-words text-label-caps uppercase tracking-wider text-primary">
+          <MaterialIcon name="place" className="text-[14px]" />
+          <span>{project.municipio}</span>
+          {project.tipo && (
+            <>
+              <span>&middot;</span>
+              <span>{project.tipo}</span>
+            </>
+          )}
         </div>
-      </Card>
-    </motion.div>
+
+        <CardTitle title={project.titulo}>{project.titulo}</CardTitle>
+
+        <CardDescription>{project.descripcion}</CardDescription>
+
+        <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-outline-variant/60 pt-3 text-body-xs text-on-surface-variant">
+          {project.cooperante && (
+            <span className="flex items-center gap-1">
+              <MaterialIcon name="handshake" className="text-[14px] text-primary" />
+              {project.cooperante}
+            </span>
+          )}
+          {project.beneficiarios && (
+            <span className="flex items-center gap-1">
+              <MaterialIcon name="groups" className="text-[14px] text-primary" />
+              {project.beneficiarios}
+            </span>
+          )}
+          {project.gestion && (
+            <span className="flex items-center gap-1">
+              <MaterialIcon name="calendar_today" className="text-[14px] text-primary" />
+              {project.gestion}
+            </span>
+          )}
+        </div>
+
+        <div className="mt-auto pt-5">
+          <ControlButton
+            type="button"
+            onClick={onOpen}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-primary/10 py-2.5 text-label-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-on-primary"
+          >
+            <MaterialIcon name="description" className="text-[16px]" />
+            <span>Ficha Técnica</span>
+          </ControlButton>
+        </div>
+      </div>
+    </Card>
   );
 }

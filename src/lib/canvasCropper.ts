@@ -5,7 +5,7 @@
  */
 
 export interface CropArea {
-  x: number; // porcentaje 0..1 o píxeles relativos
+  x: number; // píxeles sobre la imagen original
   y: number;
   width: number;
   height: number;
@@ -74,14 +74,12 @@ export async function cropAndOptimizeImage(
           reject(new Error("Error al exportar el Blob del Canvas."));
           return;
         }
-        const dataUrl = canvas.toDataURL(format, quality);
-        resolve({
-          dataUrl,
-          blob,
-          width: destW,
-          height: destH,
-          sizeBytes: blob.size,
-        });
+        try {
+          const dataUrl = canvas.toDataURL(format, quality);
+          resolve({ dataUrl, blob, width: destW, height: destH, sizeBytes: blob.size });
+        } catch (error) {
+          reject(error);
+        }
       },
       format,
       quality,
@@ -96,14 +94,30 @@ export function loadImageElement(source: File | string): Promise<HTMLImageElemen
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.crossOrigin = "anonymous";
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error("No se pudo cargar la imagen para procesarla."));
+    let objectUrl: string | undefined;
+    const cleanup = () => {
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      img.onload = null;
+      img.onerror = null;
+    };
+    img.onload = () => {
+      cleanup();
+      resolve(img);
+    };
+    img.onerror = () => {
+      cleanup();
+      reject(
+        new Error(
+          "No se pudo cargar la imagen. Comprueba su disponibilidad y los permisos de acceso para recortarla.",
+        ),
+      );
+    };
 
     if (typeof source === "string") {
       img.src = source;
     } else {
-      const url = URL.createObjectURL(source);
-      img.src = url;
+      objectUrl = URL.createObjectURL(source);
+      img.src = objectUrl;
     }
   });
 }

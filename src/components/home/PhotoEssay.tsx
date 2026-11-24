@@ -56,27 +56,38 @@ const ENSAYO_FOTOS: PhotoItem[] = [
   },
 ];
 
-export default function PhotoEssay() {
+export default function PhotoEssay({
+  showLink = true,
+  compact = false,
+}: {
+  showLink?: boolean;
+  compact?: boolean;
+}) {
   const [destacada, ...secundarias] = ENSAYO_FOTOS;
 
   return (
-    <section className="bg-surface-container-lowest py-20">
-      <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
+    <section
+      className={compact ? "bg-surface-container-lowest" : "bg-surface-container-lowest py-20"}
+    >
+      <div
+        className={compact ? "w-full" : "mx-auto w-full max-w-container-semta px-gutter-desktop"}
+      >
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <SectionLabel icono="photo_library">Fotoperiodismo de Campo</SectionLabel>
+            <SectionLabel icono="photo_library">Galería temática</SectionLabel>
             <h2 className="mt-3 font-headline-xl text-on-surface">
               Historias desde el <span className="text-primary">Territorio</span>
             </h2>
             <p className="mt-2 max-w-xl text-body-lg text-on-surface-variant">
-              Imágenes reales de las familias, paisajes y tecnologías que construyen resiliencia en
-              el Altiplano.
+              Imágenes de referencia sobre agroecología, agua y tecnologías apropiadas.
             </p>
           </div>
 
-          <Button href="/noticias" variant="outline" icono="visibility">
-            Ver todas las crónicas
-          </Button>
+          {showLink && (
+            <Button href="/noticias" variant="outline" icono="visibility">
+              Ver todas las crónicas
+            </Button>
+          )}
         </div>
 
         {/* Grilla fotográfica con ZoomableImage encapsulado */}

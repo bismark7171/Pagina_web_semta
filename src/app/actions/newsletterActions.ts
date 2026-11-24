@@ -1,10 +1,12 @@
 "use server";
 
+import { createHash } from "node:crypto";
+import { allowPublicSubmission } from "@/lib/services/publicSubmissionLimit";
 import { getAdminDb, isFirebaseAdminConfigured } from "@/lib/firebase/admin";
 
 export async function subscribeToNewsletter(formData: FormData) {
   try {
-    const email = formData.get("email")?.toString().trim();
+    const email = formData.get("email")?.toString().trim().toLowerCase();
 
     if (!email) {
       return { success: false, error: "Por favor, ingresa tu correo electrónico." };
@@ -12,16 +14,19 @@ export async function subscribeToNewsletter(formData: FormData) {
 
     // Basic email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    if (email.length > 254 || !emailRegex.test(email)) {
       return { success: false, error: "El correo electrónico no es válido." };
     }
 
     if (!isFirebaseAdminConfigured()) {
-      console.warn("Firebase Admin no está configurado. Simulando suscripción.");
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      return { success: true };
+      return {
+        success: false,
+        error: "La suscripción no está disponible en este momento. Inténtalo más tarde.",
+      };
     }
 
+    if (!allowPublicSubmission("newsletter"))
+      return { success: false, error: "Espera un minuto antes de volver a enviar." };
     const db = getAdminDb();
     const collectionRef = db.collection("newsletter_subscribers");
 
@@ -33,7 +38,7 @@ export async function subscribeToNewsletter(formData: FormData) {
     }
 
     // Save to Firestore
-    await collectionRef.add({
+    await collectionRef.doc(createHash("sha256").update(email).digest("hex")).create({
       email,
       fechaSuscripcion: new Date().toISOString(),
       activo: true,
@@ -41,6 +46,14 @@ export async function subscribeToNewsletter(formData: FormData) {
 
     return { success: true };
   } catch (error) {
+    if (
+      error &&
+      typeof error === "object" &&
+      "code" in error &&
+      (error.code === 6 || error.code === "already-exists")
+    ) {
+      return { success: false, error: "Este correo ya está suscrito." };
+    }
     console.error("Error al suscribirse al boletín:", error);
     return { success: false, error: "Ocurrió un error. Inténtalo de nuevo." };
   }

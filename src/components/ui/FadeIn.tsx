@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export interface FadeInProps {
   children: React.ReactNode;
@@ -18,6 +18,7 @@ export function FadeIn({
   direction = "up",
   className = "",
 }: FadeInProps) {
+  const reducedMotion = useReducedMotion();
   const getInitialOffset = () => {
     switch (direction) {
       case "up":
@@ -38,11 +39,15 @@ export function FadeIn({
 
   return (
     <motion.div
-      initial={{ opacity: 0, ...initialOffset }}
+      initial={reducedMotion ? false : { opacity: 0, ...initialOffset }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration, delay, ease: "easeOut" }}
-      className={className}
+      transition={{
+        duration: reducedMotion ? 0 : duration,
+        delay: reducedMotion ? 0 : delay,
+        ease: "easeOut",
+      }}
+      className={`semta-fade-in ${className}`}
     >
       {children}
     </motion.div>

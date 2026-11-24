@@ -6,7 +6,6 @@ import CasaFaq from "@/components/casa-semta/CasaFaq";
 import { casaSemtaServicios, casaSemtaPhotogrid } from "@/data/casaSemta";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Button } from "@/components/ui/Button";
-import Link from "next/link";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 
 export const metadata: Metadata = {
@@ -68,12 +67,10 @@ export default function CasaSemtaPage() {
           <CasaFaq />
 
           <div className="mt-14 text-center">
-            <Link href="/contacto">
-              <Button variant="primary" size="lg">
-                <MaterialIcon name="calendar_month" className="text-[20px]" />
-                Consultar Disponibilidad y Reservas
-              </Button>
-            </Link>
+            <Button href="/reservas" variant="primary" size="lg">
+              <MaterialIcon name="calendar_month" className="text-[20px]" />
+              Consultar Disponibilidad y Reservas
+            </Button>
           </div>
         </div>
       </section>

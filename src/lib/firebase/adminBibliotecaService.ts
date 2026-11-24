@@ -68,7 +68,7 @@ function fromAdminDoc(doc: any): FirestoreLibro {
       typeof d.numeroPaginas === "number" ? d.numeroPaginas : Number(d.numeroPaginas) || 0,
     idioma: (d.idioma as string) ?? "Español",
     etiquetas: Array.isArray(d.etiquetas) ? (d.etiquetas as string[]) : [],
-    esPublico: typeof d.esPublico === "boolean" ? d.esPublico : true,
+    esPublico: d.esPublico === true,
     creadoPor: (d.creadoPor as string) ?? "",
   };
 }
@@ -93,12 +93,6 @@ export async function adminGetLibrosPublicos(): Promise<FirestoreLibro[]> {
     // consultar sin orderBy y ordenar en memoria para que nunca falle
     console.warn("[adminBibliotecaService] Fallback a consulta simple sin orderBy:", err);
     snap = await db.collection(COL).where("esPublico", "==", true).get();
-  }
-
-  // Si no encuentra libros con esPublico == true (por ejemplo documentos sin ese campo explícito),
-  // traer toda la colección como respaldo
-  if (snap.empty) {
-    snap = await db.collection(COL).get();
   }
 
   const libros = snap.docs.map(fromAdminDoc);

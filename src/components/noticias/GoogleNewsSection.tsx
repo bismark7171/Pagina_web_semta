@@ -1,102 +1,21 @@
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 
-interface GoogleSearchItem {
-  title: string;
-  link: string;
-  snippet: string;
-  pagemap?: {
-    cse_image?: Array<{ src: string }>;
-  };
-}
+import { getExternalNews } from "@/lib/services/newsService";
 
-interface GoogleSearchResponse {
-  items?: GoogleSearchItem[];
-  error?: {
-    message: string;
-  };
-}
-
-const FALLBACK_NEWS: GoogleSearchItem[] = [
-  {
-    title: "Innovaciones en Cosecha de Agua en Comunidades del Altiplano Boliviano",
-    link: "/noticias/cosecha-agua-comunidades",
-    snippet:
-      "Experiencias demostrativas sobre atajados familiares y microriego presurizado logran optimizar el recurso hídrico ante periodos prolongados de sequía.",
-    pagemap: {
-      cse_image: [
-        {
-          src: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80",
-        },
-      ],
-    },
-  },
-  {
-    title: "Transición Agroecológica y Soberanía Alimentaria en los Valles Interandinos",
-    link: "/noticias/semillas-nativas-conservacion",
-    snippet:
-      "Redes de productores y asociaciones comunitarias multiplican bioinsumos locales y rescatan ecotipos de maíz y papa frente al cambio climático.",
-    pagemap: {
-      cse_image: [
-        {
-          src: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=800&q=80",
-        },
-      ],
-    },
-  },
-  {
-    title: "Energías Renovables y Deshidratado Solar de Hortalizas en Comunidades Indígenas",
-    link: "/noticias/feria-agroecologica-anual",
-    snippet:
-      "Secadores solares de tecnología apropiada agregan valor a los excedentes agrícolas de familias campesinas con impacto económico directo.",
-    pagemap: {
-      cse_image: [
-        {
-          src: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80",
-        },
-      ],
-    },
-  },
-];
-
-export async function GoogleNewsSection() {
-  const apiKey = process.env.GOOGLE_SEARCH_API_KEY;
-  const searchEngineId = process.env.GOOGLE_SEARCH_ENGINE_ID;
-
-  let news: GoogleSearchItem[] = FALLBACK_NEWS;
-
-  if (apiKey && searchEngineId) {
-    try {
-      const url = new URL("https://www.googleapis.com/customsearch/v1");
-      url.searchParams.append("key", apiKey);
-      url.searchParams.append("cx", searchEngineId);
-      url.searchParams.append("q", 'agroecologia OR "agricultura sostenible" Bolivia');
-      url.searchParams.append("num", "3");
-      url.searchParams.append("sort", "date");
-
-      const response = await fetch(url.toString(), { next: { revalidate: 3600 } });
-
-      if (response.ok) {
-        const data: GoogleSearchResponse = await response.json();
-        if (data.items && data.items.length > 0) {
-          news = data.items;
-        }
-      } else {
-        // En caso de Rate Exceeded (429) o cuota superada, usamos las noticias locales verificadas sin alertar error
-        console.warn(
-          `Google Search API status ${response.status}. Usando noticias agroecológicas territoriales de respaldo.`,
-        );
-      }
-    } catch (error) {
-      console.warn(
-        "Fallo en consulta externa Google News, recurriendo a contenido local verificado:",
-        error,
-      );
-    }
-  }
+export async function GoogleNewsSection({ compact = false }: { compact?: boolean } = {}) {
+  const news = await getExternalNews();
 
   return (
-    <section className="bg-surface-container-lowest py-16 border-t border-outline-variant/30">
-      <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
+    <section
+      className={
+        compact
+          ? "bg-surface-container-lowest"
+          : "bg-surface-container-lowest py-16 border-t border-outline-variant/30"
+      }
+    >
+      <div
+        className={compact ? "w-full" : "mx-auto w-full max-w-container-semta px-gutter-desktop"}
+      >
         <div className="flex items-center gap-3 mb-8">
           <MaterialIcon name="language" className="text-3xl text-primary" />
           <h2 className="font-headline-lg text-on-surface">
@@ -104,6 +23,11 @@ export async function GoogleNewsSection() {
           </h2>
         </div>
 
+        {news.length === 0 && (
+          <p className="text-body-sm text-on-surface-variant">
+            No hay noticias externas disponibles en este momento.
+          </p>
+        )}
         <div className="grid gap-6 md:grid-cols-3">
           {news.map((item, index) => {
             const imageSrc = item.pagemap?.cse_image?.[0]?.src;

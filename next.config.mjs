@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Permite verificar un build sin bloquear el .next del servidor de desarrollo.
+  distDir: process.env.SEMTA_BUILD_DIR || ".next",
   images: {
     remotePatterns: [
       {

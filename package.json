@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000 -H 0.0.0.0",
-    "build": "NODE_ENV=production next build",
+    "build": "next build",
     "start": "next start -p 3000 -H 0.0.0.0",
     "lint": "next lint",
     "lint:fix": "next lint --fix",
@@ -17,6 +17,7 @@
     "validate": "npm run typecheck && npm run lint && npm run test"
   },
   "dependencies": {
+    "@daily-co/daily-js": "^0.87.0",
     "@headlessui/react": "^2.1.8",
     "@next/third-parties": "^14.2.13",
     "@types/leaflet": "^1.9.22",

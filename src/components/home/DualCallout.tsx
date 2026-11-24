@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 const fondoPorIndex = [
   "bg-bosque text-white", // Verde (Bosque)
-  "bg-blue-500 text-white", // Azul
+  "bg-secondary text-on-secondary", // Verde salvia
 ];
 
 export default function DualCallout() {

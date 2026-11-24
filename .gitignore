@@ -11,6 +11,7 @@
 
 # next.js
 /.next/
+/.next-review/
 /out/
 
 # production
@@ -44,3 +45,6 @@ next-env.d.ts
 # carpeta de extracción y portal HTML crudo (solo referencia, no código fuente)
 /_extracted/
 /stitch_semta_headless_next.js_portal/
+
+# Compilaciones locales aisladas de QA
+.next-*/

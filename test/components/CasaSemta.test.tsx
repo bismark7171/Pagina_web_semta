@@ -101,10 +101,10 @@ describe("ServicioCard", () => {
     expect(screen.getByText(servicioMock.modalidad)).toBeInTheDocument();
   });
 
-  it("el botón de reserva enlaza a /reservar", () => {
+  it("el botón de reserva enlaza a /reservas", () => {
     render(<ServicioCard servicio={servicioMock} />);
     const link = screen.getByRole("link");
-    expect(link).toHaveAttribute("href", "/reservar");
+    expect(link).toHaveAttribute("href", "/reservas");
   });
 
   it("el botón de reserva tiene aria-label con el título", () => {

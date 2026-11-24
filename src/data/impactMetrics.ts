@@ -26,7 +26,7 @@ export const impactMetrics: ImpactMetric[] = [
     titulo: "Proyectos ejecutados",
     descripcion:
       "Iniciativas integrales de riego, agroecología, gobernanza comunitaria y tecnologías solares.",
-    footer: "100% auditados y concluidos",
+    footer: "Consulta el estado de cada proyecto en su ficha",
   },
   {
     icono: "pin_drop",

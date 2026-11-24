@@ -68,9 +68,9 @@ describe("Smoke — UI primitivos", () => {
     }
   });
 
-  it("MaterialIcon renderiza la ligadura del icono", () => {
+  it("MaterialIcon renderiza el icono vectorial global", () => {
     const { container } = render(<MaterialIcon name="home" />);
-    expect(container.textContent).toContain("home");
+    expect(container.querySelector("svg.lucide-house")).toBeTruthy();
   });
 
   it("Modal cerrado no muestra contenido", () => {

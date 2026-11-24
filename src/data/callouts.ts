@@ -46,7 +46,7 @@ export const callouts: CalloutItem[] = [
     ],
     botones: [
       { text: "Conocer Casa SEMTA", path: "/casa-semta", tipo: "primary" },
-      { text: "Reservar sala", path: "/reservar", tipo: "ghost" },
+      { text: "Reservar sala", path: "/reservas", tipo: "ghost" },
     ],
   },
 ];

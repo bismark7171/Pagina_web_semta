@@ -19,23 +19,36 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-import { describe, it, expect } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ContactoForm from "@/components/forms/ContactoForm";
+import { enviarMensajeContacto } from "@/app/actions/contactActions";
+vi.mock("@/app/actions/contactActions", () => ({
+  enviarMensajeContacto: vi.fn().mockResolvedValue({ success: true }),
+}));
 
 // ─── Helper ───────────────────────────────────────────────────────────────────
 
+beforeEach(() => {
+  vi.mocked(enviarMensajeContacto).mockReset().mockResolvedValue({ success: true });
+});
+
+function llenarFormulario() {
+  fireEvent.change(screen.getByLabelText(/Nombre completo/i), {
+    target: { value: "María Condori" },
+  });
+  fireEvent.change(screen.getByLabelText(/Correo electrónico/i), {
+    target: { value: "maria@test.com" },
+  });
+  fireEvent.change(screen.getByLabelText(/^Mensaje/i), {
+    target: { value: "Hola, tengo una consulta." },
+  });
+}
+
 async function llenarYEnviarFormulario() {
-  const user = userEvent.setup();
-  // type por campo es lento — usamos tripleClick+paste pattern vía clear+type
-  await user.click(screen.getByLabelText(/Nombre completo/i));
-  await user.keyboard("María Condori");
-  await user.click(screen.getByLabelText(/Correo electrónico/i));
-  await user.keyboard("maria@test.com");
-  await user.click(screen.getByLabelText(/Mensaje/i));
-  await user.keyboard("Hola, tengo una consulta.");
-  await user.click(screen.getByRole("button", { name: /Enviar mensaje/i }));
+  llenarFormulario();
+  await userEvent.setup().click(screen.getByRole("button", { name: /Enviar mensaje/i }));
 }
 
 // ─── Tests ────────────────────────────────────────────────────────────────────
@@ -213,5 +226,41 @@ describe("ContactoForm — props personalizadas", () => {
   it("usa asuntoInicial como valor por defecto del select", () => {
     render(<ContactoForm asuntoInicial="Voluntariado" />);
     expect(screen.getByLabelText(/Asunto/i)).toHaveValue("Voluntariado");
+  });
+});
+
+describe("ContactoForm — espera y recuperación", () => {
+  it("bloquea envíos duplicados y conserva los datos si el servidor no puede guardar", async () => {
+    let finish!: (result: Awaited<ReturnType<typeof enviarMensajeContacto>>) => void;
+    vi.mocked(enviarMensajeContacto).mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          finish = resolve;
+        }),
+    );
+    render(<ContactoForm />);
+    llenarFormulario();
+    const form = screen.getByRole("button", { name: /Enviar mensaje/i }).closest("form")!;
+    fireEvent.submit(form);
+    fireEvent.submit(form);
+    expect(enviarMensajeContacto).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("button", { name: /Enviando/i })).toBeDisabled();
+    await act(async () => {
+      finish({ success: false, error: "No disponible" });
+    });
+    expect(screen.getByLabelText(/Nombre completo/i)).toHaveValue("María Condori");
+    expect(screen.getByRole("button", { name: /Enviar mensaje/i })).toBeEnabled();
+    expect(screen.queryByText("¡Gracias!")).not.toBeInTheDocument();
+  });
+
+  it("conserva el formulario y permite reintentar si se interrumpe la petición", async () => {
+    vi.mocked(enviarMensajeContacto).mockRejectedValueOnce(new Error("Sin conexión"));
+    render(<ContactoForm />);
+    await llenarYEnviarFormulario();
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /Enviar mensaje/i })).toBeEnabled(),
+    );
+    expect(screen.getByLabelText(/Correo electrónico/i)).toHaveValue("maria@test.com");
+    expect(screen.queryByText("¡Gracias!")).not.toBeInTheDocument();
   });
 });

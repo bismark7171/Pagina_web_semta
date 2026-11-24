@@ -32,22 +32,13 @@ function fromAdminProjectDoc(doc: any): FirestoreProject {
     ubicacion: (d.ubicacion as string) ?? "",
     imagenUrl: (d.imagenUrl as string) ?? (d.imagen as string) ?? "",
     codigo: (d.codigo as string) ?? `ID: ${doc.id}`,
-    esPublico: typeof d.esPublico === "boolean" ? d.esPublico : true,
+    esPublico: d.esPublico === true,
   };
 }
 
 export async function adminGetAllProjects(): Promise<FirestoreProject[]> {
   const db = getAdminDb();
-  let snap;
-  try {
-    snap = await db.collection(COL_PROYECTOS).where("esPublico", "==", true).get();
-  } catch (err) {
-    console.warn("[adminProjectService] Fallback general:", err);
-    snap = await db.collection(COL_PROYECTOS).get();
-  }
-  if (snap.empty) {
-    snap = await db.collection(COL_PROYECTOS).get();
-  }
+  const snap = await db.collection(COL_PROYECTOS).where("esPublico", "==", true).get();
   return snap.docs.map(fromAdminProjectDoc);
 }
 
@@ -98,9 +89,9 @@ export async function adminGetHomeStats(): Promise<{
       db.collection("comunidades").count().get(),
     ]);
     return {
-      totalProyectos:   proySnap.data().count ?? 0,
-      totalMunicipios:  munSnap.data().count  ?? 0,
-      totalComunidades: comSnap.data().count  ?? 0,
+      totalProyectos: proySnap.data().count ?? 0,
+      totalMunicipios: munSnap.data().count ?? 0,
+      totalComunidades: comSnap.data().count ?? 0,
     };
   } catch {
     // Si count() falla (índice inexistente u otro error), fallback a conteo manual
@@ -112,8 +103,8 @@ export async function adminGetHomeStats(): Promise<{
         db.collection("comunidades").get(),
       ]);
       return {
-        totalProyectos:   proy.size,
-        totalMunicipios:  mun.size,
+        totalProyectos: proy.size,
+        totalMunicipios: mun.size,
         totalComunidades: com.size,
       };
     } catch {
@@ -128,20 +119,26 @@ export async function adminGetHomeStats(): Promise<{
  * Formato: [{ id, nombre, cantidadProyectos, ubicacion? }]
  */
 export async function adminGetMunicipiosConProyectos(): Promise<
-  Array<{ id: string; nombre: string; cantidadProyectos: number; ubicacion?: { lat?: number; lng?: number } }>
+  Array<{
+    id: string;
+    nombre: string;
+    cantidadProyectos: number;
+    ubicacion?: { lat?: number; lng?: number };
+  }>
 > {
   const db = getAdminDb();
 
   // Traer proyectos públicos y municipios en paralelo
   const [proySnap, munSnap] = await Promise.all([
-    db.collection(COL_PROYECTOS).where("esPublico", "==", true).get().catch(() =>
-      db.collection(COL_PROYECTOS).get()
-    ),
+    db.collection(COL_PROYECTOS).where("esPublico", "==", true).get(),
     db.collection(COL_MUNICIPIOS).get(),
   ]);
 
   // Mapa id → datos del municipio (nombre + ubicación)
-  const municipioData: Record<string, { nombre: string; ubicacion?: { lat?: number; lng?: number } }> = {};
+  const municipioData: Record<
+    string,
+    { nombre: string; ubicacion?: { lat?: number; lng?: number } }
+  > = {};
   for (const doc of munSnap.docs) {
     const d = doc.data() as Record<string, unknown>;
     const ub = (d.ubicacion ?? {}) as Record<string, number>;

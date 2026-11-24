@@ -14,7 +14,12 @@ export default function ImpactMetrics({
 }) {
   const metrics = impactMetrics.map((m) => {
     if (m.titulo === "Proyectos ejecutados" && totalProyectos !== undefined) {
-      return { ...m, valor: String(totalProyectos) };
+      return {
+        ...m,
+        titulo: "Proyectos públicos",
+        valor: String(totalProyectos),
+        footer: "Catálogo público de SEMTA central",
+      };
     }
     if (m.footer.startsWith("Cobertura acumulada") && totalMunicipios !== undefined) {
       return { ...m, footer: `Cobertura en ${totalMunicipios} municipios` };
@@ -33,8 +38,8 @@ export default function ImpactMetrics({
                 Resultados que se miden en <span className="text-primary">territorio</span>
               </h2>
               <p className="mt-3 text-body-lg text-on-surface-variant">
-                Datos auditados con cooperación internacional y sistematizados por nuestro equipo
-                técnico junto a las comunidades.
+                Información institucional y datos del catálogo público de SEMTA. Consulta los
+                detalles y el estado de las iniciativas.
               </p>
             </div>
           </div>

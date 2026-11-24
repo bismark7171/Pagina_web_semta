@@ -1,4 +1,5 @@
 "use client";
+import { ControlButton } from "@/components/ui/ControlButton";
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
@@ -53,7 +54,7 @@ export function NavDropdown({ label, href, items, className }: NavDropdownProps)
           />
         </Link>
       ) : (
-        <button
+        <ControlButton
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           className="inline-flex items-center gap-1 py-2 text-label-md font-semibold text-on-surface hover:text-primary transition-colors"
@@ -64,7 +65,7 @@ export function NavDropdown({ label, href, items, className }: NavDropdownProps)
             name="keyboard_arrow_down"
             className={cn("text-[18px] transition-transform duration-200", open && "rotate-180")}
           />
-        </button>
+        </ControlButton>
       )}
 
       {open && (

@@ -17,8 +17,8 @@ export default function Transparencia() {
               </h2>
               <p className="mt-4 text-body-md leading-relaxed text-on-surface-variant">
                 SEMTA rinde cuentas ante las asambleas comunitarias, el Estado boliviano y la
-                cooperación internacional. Todos nuestros estados financieros cuentan con auditoría
-                externa independiente anual con dictamen limpio.
+                cooperación internacional. Consulta los proyectos públicos y solicita la
+                documentación institucional que necesites.
               </p>
 
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -26,10 +26,10 @@ export default function Transparencia() {
                   <MaterialIcon name="fact_check" className="text-[24px] text-primary shrink-0" />
                   <div>
                     <h4 className="font-headline-sm text-body-sm font-semibold text-on-surface">
-                      Auditorías Limpias
+                      Documentación institucional
                     </h4>
                     <p className="text-body-xs text-on-surface-variant mt-0.5">
-                      Dictámenes sin salvedades en los últimos 10 años.
+                      Solicita informes y documentos para conocer su respaldo.
                     </p>
                   </div>
                 </div>
@@ -49,10 +49,7 @@ export default function Transparencia() {
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Button href="/transparencia" variant="primary" icono="dashboard">
-                  Ver Dashboard de Transparencia
-                </Button>
-                <Button href="/biblioteca" variant="outline" icono="download">
-                  Descargar Informes Financieros
+                  Conocer la transparencia de SEMTA
                 </Button>
               </div>
             </div>

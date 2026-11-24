@@ -1,4 +1,5 @@
 "use client";
+import { ControlButton } from "@/components/ui/ControlButton";
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
@@ -100,7 +101,7 @@ export function ZoomableImage({
 
       {/* Botón flotante accesible de Ampliar / Zoom */}
       {showHoverButton && (
-        <button
+        <ControlButton
           type="button"
           onClick={handleOpen}
           onKeyDown={handleKeyDown}
@@ -110,12 +111,12 @@ export function ZoomableImage({
         >
           <MaterialIcon name="zoom_in" className="text-[16px] text-primary-fixed" />
           <span>Zoom</span>
-        </button>
+        </ControlButton>
       )}
 
       {/* Capa de clic general si clickToOpen está activo */}
       {clickToOpen && (
-        <button
+        <ControlButton
           type="button"
           onClick={handleOpen}
           aria-label={`Ver imagen: ${alt}`}

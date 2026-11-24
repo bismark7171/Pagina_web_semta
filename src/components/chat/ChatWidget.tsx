@@ -1,9 +1,17 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- imágenes dinámicas (data URL / archivos subidos), no optimizables por next/image */
+import { TextInput } from "@/components/ui/FormFields";
+import { ControlButton } from "@/components/ui/ControlButton";
 
 import React, { useState, useEffect, useRef } from "react";
+import { uploadReceiptImage } from "@/lib/services/imageUploadService";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 
-import { getActiveBackend, getWebSocketUrl, forceRecheckBackends } from "@/lib/services/backendService";
+import {
+  getActiveBackend,
+  getWebSocketUrl,
+  forceRecheckBackends,
+} from "@/lib/services/backendService";
 
 interface Message {
   role: "user" | "assistant";
@@ -38,6 +46,7 @@ export default function ChatWidget() {
         wsRef.current.close();
       }
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- se conecta solo al abrir; los handlers usan refs estables
   }, [isOpen]);
 
   useEffect(() => {
@@ -48,25 +57,9 @@ export default function ChatWidget() {
   const wakeUpBackend = async (): Promise<boolean> => {
     try {
       setIsWakingUp(true);
-      console.log("🚀 Despertando backend de Render...");
-
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 90000); // 90 segundos
-
-      const response = await fetch(`${BACKEND_URL}/health`, {
-        signal: controller.signal,
-      });
-
-      clearTimeout(timeoutId);
-
-      if (response.ok) {
-        const data = await response.json();
-        console.log("✅ Backend despierto:", data);
-        return true;
-      } else {
-        console.warn("⚠️ Backend respondió con código:", response.status);
-        return false;
-      }
+      const backend = await getActiveBackend();
+      setBackendName(backend.name);
+      return true;
     } catch (error) {
       if (error instanceof Error && error.name === "AbortError") {
         console.error("⏱️ Timeout despertando backend (90s)");
@@ -81,18 +74,18 @@ export default function ChatWidget() {
 
   // Despertar backend y luego conectar WebSocket
   const wakeUpBackendAndConnect = async () => {
-    await wakeUpBackend();
-    
+    if (!(await wakeUpBackend())) return;
+
     // Esperar 2 segundos adicionales para asegurar que el backend esté completamente listo
     await new Promise((resolve) => setTimeout(resolve, 2000));
-    
+
     // Conectar WebSocket
     connectWebSocket();
   };
 
-  const connectWebSocket = () => {
+  const connectWebSocket = async () => {
     try {
-      const ws = new WebSocket(WEBSOCKET_URL);
+      const ws = new WebSocket(await getWebSocketUrl());
 
       ws.onopen = () => {
         console.log(`✅ Conectado al agente SEMTA (${backendName})`);
@@ -157,30 +150,12 @@ export default function ChatWidget() {
     setPreviewUrl(URL.createObjectURL(file));
   };
 
-  const uploadImageToCloudinary = async (file: File): Promise<string> => {
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("upload_preset", "semta_upload");
-    formData.append("folder", "semta/reservas/comprobantes");
-
-    const response = await fetch(
-      "https://api.cloudinary.com/v1_1/qtgzf0y4/image/upload",
-      {
-        method: "POST",
-        body: formData,
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error("Error al subir imagen");
-    }
-
-    const data = await response.json();
-    return data.secure_url;
-  };
-
   const sendMessage = async () => {
-    if ((!inputText.trim() && !selectedImage) || !wsRef.current || wsRef.current.readyState !== WebSocket.OPEN) {
+    if (
+      (!inputText.trim() && !selectedImage) ||
+      !wsRef.current ||
+      wsRef.current.readyState !== WebSocket.OPEN
+    ) {
       return;
     }
 
@@ -188,7 +163,7 @@ export default function ChatWidget() {
       if (selectedImage) {
         setIsUploading(true);
 
-        const imageUrl = await uploadImageToCloudinary(selectedImage);
+        const imageUrl = await uploadReceiptImage(selectedImage);
 
         const userMessage: Message = {
           role: "user",
@@ -205,7 +180,7 @@ export default function ChatWidget() {
             type: "image",
             url: imageUrl,
             caption: inputText.trim(),
-          })
+          }),
         );
 
         setSelectedImage(null);
@@ -240,13 +215,13 @@ export default function ChatWidget() {
     <>
       {/* Botón flotante */}
       {!isOpen && (
-        <button
+        <ControlButton
           onClick={() => setIsOpen(true)}
           className="fixed bottom-6 right-6 z-50 flex size-16 items-center justify-center rounded-full bg-primary shadow-lg transition-transform hover:scale-110 hover:shadow-xl"
           aria-label="Abrir chat"
         >
           <MaterialIcon name="chat" className="text-2xl text-white" />
-        </button>
+        </ControlButton>
       )}
 
       {/* Ventana de chat */}
@@ -274,12 +249,12 @@ export default function ChatWidget() {
                 </p>
               </div>
             </div>
-            <button
+            <ControlButton
               onClick={() => setIsOpen(false)}
               className="grid size-8 place-items-center rounded-full hover:bg-white/20"
             >
               <MaterialIcon name="close" className="text-xl" />
-            </button>
+            </ControlButton>
           </div>
 
           {/* Loading Wake-Up */}
@@ -288,9 +263,7 @@ export default function ChatWidget() {
               <div className="size-16 animate-spin rounded-full border-4 border-primary border-t-transparent" />
               <div>
                 <p className="font-semibold text-gray-900">Conectando con el servidor...</p>
-                <p className="mt-1 text-sm text-gray-500">
-                  Esto puede tardar hasta 1 minuto
-                </p>
+                <p className="mt-1 text-sm text-gray-500">Esto puede tardar hasta 1 minuto</p>
               </div>
             </div>
           )}
@@ -306,9 +279,7 @@ export default function ChatWidget() {
                   >
                     <div
                       className={`max-w-[80%] rounded-2xl px-4 py-3 ${
-                        msg.role === "user"
-                          ? "bg-primary text-white"
-                          : "bg-gray-100 text-gray-900"
+                        msg.role === "user" ? "bg-primary text-white" : "bg-gray-100 text-gray-900"
                       }`}
                     >
                       {msg.imageUrl && (
@@ -351,12 +322,12 @@ export default function ChatWidget() {
                 {!isConnected ? (
                   <div className="text-center">
                     <p className="mb-2 text-sm text-gray-500">Reconectando...</p>
-                    <button
+                    <ControlButton
                       onClick={() => wakeUpBackendAndConnect()}
                       className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90"
                     >
                       Reintentar conexión
-                    </button>
+                    </ControlButton>
                   </div>
                 ) : (
                   <>
@@ -367,10 +338,8 @@ export default function ChatWidget() {
                           alt="Preview"
                           className="size-16 rounded object-cover"
                         />
-                        <span className="flex-1 text-xs text-gray-600">
-                          {selectedImage?.name}
-                        </span>
-                        <button
+                        <span className="flex-1 text-xs text-gray-600">{selectedImage?.name}</span>
+                        <ControlButton
                           type="button"
                           onClick={() => {
                             setSelectedImage(null);
@@ -379,7 +348,7 @@ export default function ChatWidget() {
                           className="text-gray-400 hover:text-red-500"
                         >
                           <MaterialIcon name="close" className="text-lg" />
-                        </button>
+                        </ControlButton>
                       </div>
                     )}
 
@@ -398,7 +367,7 @@ export default function ChatWidget() {
                         className="hidden"
                       />
 
-                      <button
+                      <ControlButton
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
                         disabled={isUploading}
@@ -406,21 +375,20 @@ export default function ChatWidget() {
                         title="Adjuntar comprobante"
                       >
                         <MaterialIcon name="attach_file" className="text-lg" />
-                      </button>
+                      </ControlButton>
 
-                      <input
+                      <TextInput
+                        aria-label="Mensaje para el asistente"
                         type="text"
                         value={inputText}
                         onChange={(e) => setInputText(e.target.value)}
                         placeholder={
-                          selectedImage
-                            ? "Mensaje opcional..."
-                            : "Escribe tu mensaje..."
+                          selectedImage ? "Mensaje opcional..." : "Escribe tu mensaje..."
                         }
                         disabled={isUploading}
-                        className="flex-1 rounded-xl border border-gray-300 px-4 py-2 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:opacity-50"
+                        className="min-w-0 flex-1"
                       />
-                      <button
+                      <ControlButton
                         type="submit"
                         disabled={(!inputText.trim() && !selectedImage) || isUploading}
                         className="grid size-10 place-items-center rounded-xl bg-primary text-white transition-colors hover:bg-primary/90 disabled:opacity-50"
@@ -430,7 +398,7 @@ export default function ChatWidget() {
                         ) : (
                           <MaterialIcon name="send" className="text-lg" />
                         )}
-                      </button>
+                      </ControlButton>
                     </form>
                   </>
                 )}

@@ -13,6 +13,10 @@ import FloatingChat from "@/components/layout/FloatingChat";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { headerCta } from "@/data/menuItems";
 
+vi.mock("@/lib/firebase", () => ({
+  adminGetConfigSitio: vi.fn().mockResolvedValue({ contacto: null, redes: null }),
+}));
+
 describe("Header", () => {
   it("renderiza sin errores", () => {
     const { container } = render(<Header />);
@@ -67,30 +71,30 @@ describe("MobileDrawer", () => {
 });
 
 describe("Footer", () => {
-  it("renderiza sin errores", () => {
-    const { container } = render(<Footer />);
+  it("renderiza sin errores", async () => {
+    const { container } = render(await Footer());
     expect(container).toBeTruthy();
   });
 
-  it("muestra el logo SEMTA", () => {
-    render(<Footer />);
+  it("muestra el logo SEMTA", async () => {
+    render(await Footer());
     expect(screen.getByAltText("Logo SEMTA")).toBeInTheDocument();
     expect(screen.getByText(/SEMTA - Servicios Múltiples/i)).toBeInTheDocument();
   });
 
-  it("muestra el subheading", () => {
-    render(<Footer />);
+  it("muestra el subheading", async () => {
+    render(await Footer());
     expect(screen.getByText(/fortaleciendo la resiliencia agroecológica/)).toBeInTheDocument();
   });
 
-  it("tiene enlace a privacidad", () => {
-    render(<Footer />);
+  it("tiene enlace a privacidad", async () => {
+    render(await Footer());
     const link = screen.getAllByRole("link").find((l) => l.getAttribute("href") === "/privacidad");
     expect(link).toBeTruthy();
   });
 
-  it("tiene enlace a transparencia", () => {
-    render(<Footer />);
+  it("tiene enlace a transparencia", async () => {
+    render(await Footer());
     const link = screen
       .getAllByRole("link")
       .find((l) => l.getAttribute("href") === "/transparencia");

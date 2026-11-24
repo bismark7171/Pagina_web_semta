@@ -1,12 +1,18 @@
+import { ControlButton } from "@/components/ui/ControlButton";
 import React from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { MaterialIcon } from "./MaterialIcon";
 
-export type ButtonVariant = "primary" | "secondary" | "solid" | "ghost" | "outline";
+export type ButtonVariant =
+  "primary" | "secondary" | "solid" | "ghost" | "outline" | "accent" | "inverse";
 export type ButtonSize = "sm" | "md" | "lg";
 
-export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends Omit<
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  "onClick"
+> {
+  onClick?: React.MouseEventHandler<HTMLElement>;
   variant?: ButtonVariant;
   size?: ButtonSize;
   href?: string;
@@ -16,10 +22,13 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
+  accent: "bg-primary-fixed text-on-primary-fixed hover:bg-primary-fixed-dim",
+  inverse: "border border-white/30 bg-transparent text-white hover:bg-white/10",
   primary:
     "bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container shadow-sm",
   solid: "bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container",
-  secondary: "bg-secondary-container text-on-secondary-container hover:bg-secondary-container/80",
+  secondary:
+    "bg-secondary-container text-on-secondary-container hover:bg-secondary-fixed-dim hover:text-on-secondary-fixed",
   ghost: "bg-transparent text-primary hover:bg-primary/10",
   outline: "border border-outline bg-transparent text-on-surface hover:bg-surface-container",
 };
@@ -40,10 +49,11 @@ export function Button({
   className,
   type = "button",
   disabled,
+  onClick,
   ...props
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center font-semibold transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:pointer-events-none",
+    "inline-flex items-center justify-center font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-safe:active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none cursor-pointer disabled:opacity-50 disabled:pointer-events-none",
     variantStyles[variant] ?? variantStyles.primary,
     sizeStyles[size] ?? sizeStyles.md,
     className,
@@ -59,16 +69,16 @@ export function Button({
 
   if (href) {
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} className={classes} onClick={onClick}>
         {content}
       </Link>
     );
   }
 
   return (
-    <button type={type} disabled={disabled} className={classes} {...props}>
+    <ControlButton type={type} disabled={disabled} className={classes} onClick={onClick} {...props}>
       {content}
-    </button>
+    </ControlButton>
   );
 }
 

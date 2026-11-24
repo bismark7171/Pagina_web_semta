@@ -1,4 +1,5 @@
 "use client";
+import { ControlButton } from "@/components/ui/ControlButton";
 
 import React, { useRef, useState, useEffect, useCallback } from "react";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
@@ -293,7 +294,7 @@ export function CanvasCropper({
         {ASPECT_RATIO_PRESETS.map((preset) => {
           const isActive = currentAspect === preset.value;
           return (
-            <button
+            <ControlButton
               key={preset.label}
               type="button"
               onClick={() => handleAspectChange(preset.value)}
@@ -304,7 +305,7 @@ export function CanvasCropper({
               }`}
             >
               {preset.label}
-            </button>
+            </ControlButton>
           );
         })}
       </div>

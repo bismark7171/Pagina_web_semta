@@ -1,8 +1,8 @@
+import { Card } from "@/components/ui/Card";
 import type { Metadata } from "next";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { Button } from "@/components/ui/Button";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Programa de Pasantías Universitarias (340 Horas)",
@@ -27,7 +27,7 @@ export default function PasantiasPage() {
 
         <div className="max-w-4xl mx-auto space-y-10">
           <div className="grid gap-6 md:grid-cols-3">
-            <div className="rounded-3xl border border-outline-variant bg-surface-container-lowest p-6 shadow-sm">
+            <Card className="p-6 shadow-sm">
               <span className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary mb-4">
                 <MaterialIcon name="agriculture" className="text-2xl" />
               </span>
@@ -36,9 +36,9 @@ export default function PasantiasPage() {
                 Bioinsumos, manejo de suelos, cultivos andinos resilientes y microclimas en
                 invernaderos subterráneos.
               </p>
-            </div>
+            </Card>
 
-            <div className="rounded-3xl border border-outline-variant bg-surface-container-lowest p-6 shadow-sm">
+            <Card className="p-6 shadow-sm">
               <span className="grid size-12 place-items-center rounded-2xl bg-secondary/10 text-secondary mb-4">
                 <MaterialIcon name="water_drop" className="text-2xl" />
               </span>
@@ -47,9 +47,9 @@ export default function PasantiasPage() {
                 Diseño de atajados, cosecha de agua de lluvia, microriego por goteo y monitoreo de
                 cuencas de cabecera.
               </p>
-            </div>
+            </Card>
 
-            <div className="rounded-3xl border border-outline-variant bg-surface-container-lowest p-6 shadow-sm">
+            <Card className="p-6 shadow-sm">
               <span className="grid size-12 place-items-center rounded-2xl bg-tertiary/10 text-tertiary mb-4">
                 <MaterialIcon name="groups" className="text-2xl" />
               </span>
@@ -58,11 +58,11 @@ export default function PasantiasPage() {
                 Gobernanza comunitaria del agua, liderazgo de mujeres campesinas y documentación de
                 saberes locales.
               </p>
-            </div>
+            </Card>
           </div>
 
           {/* Requisitos y Beneficios */}
-          <div className="rounded-3xl border border-outline-variant bg-surface-container-lowest p-8 shadow-sm">
+          <Card className="p-8 shadow-sm">
             <h2 className="font-bold text-2xl text-on-surface mb-6">Requisitos y Modalidad</h2>
 
             <div className="grid gap-6 md:grid-cols-2">
@@ -99,14 +99,12 @@ export default function PasantiasPage() {
               <p className="text-body-sm text-on-surface-variant">
                 Convocatorias semestrales para las gestiones I y II.
               </p>
-              <Link href="/contacto">
-                <Button variant="primary" size="md">
-                  <MaterialIcon name="send" className="text-[18px]" />
-                  Postular al Programa
-                </Button>
-              </Link>
+              <Button href="/contacto" variant="primary" size="md">
+                <MaterialIcon name="send" className="text-[18px]" />
+                Consultar convocatoria
+              </Button>
             </div>
-          </div>
+          </Card>
         </div>
       </div>
     </div>

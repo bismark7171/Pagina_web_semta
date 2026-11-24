@@ -49,25 +49,8 @@ export interface IProject {
   destacado?: boolean;
 }
 
-export interface ILibro {
-  id: string;
-  titulo: string;
-  autor: string;
-  anio: string;
-  gestion?: string;
-  categoria: string;
-  paginas: number;
-  pesoMb?: string;
-  descripcion: string;
-  portadaUrl?: string | null;
-  portada?: string;
-  icono?: string;
-  pdfUrl?: string;
-  urlPdf?: string;
-  esDestacado?: boolean;
-  idioma?: string;
-  etiquetas?: string[];
-}
+// El modelo público de libros tiene una única definición.
+export type { ILibro } from "../types";
 
 export interface ICursoModulo {
   titulo: string;

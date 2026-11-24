@@ -19,7 +19,7 @@ export default function CursoCard({ curso, emailAsunto }: Props) {
   const mailto = `mailto:info@semta.org.bo?subject=${encodeURIComponent(asunto)}`;
 
   return (
-    <Card hoverable className="group h-full -col -outline-variant">
+    <Card hoverable className="group flex h-full min-w-0 flex-col overflow-hidden">
       {/* Cabecera */}
       <div className="border-b border-outline-variant bg-primary/5 px-7 py-6">
         <div className="flex items-start justify-between gap-3">

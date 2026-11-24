@@ -47,7 +47,7 @@ export async function getConfigContacto(): Promise<ConfigContacto | null> {
   try {
     const docRef = doc(db, COL_CONFIG_SITIO, "contacto");
     const docSnap = await getDoc(docRef);
-    
+
     if (!docSnap.exists()) {
       console.warn("[configWebService] Documento contacto no existe");
       return null;
@@ -78,16 +78,16 @@ export async function getConfigRedesSociales(): Promise<ConfigRedesSociales | nu
   try {
     const docRef = doc(db, COL_CONFIG_SITIO, "redes_sociales");
     const docSnap = await getDoc(docRef);
-    
+
     if (!docSnap.exists()) {
       console.warn("[configWebService] Documento redes_sociales no existe");
       return null;
     }
 
     const data = docSnap.data();
-    
+
     // Helper para crear RedSocial con valores por defecto
-    const crearRedSocial = (red: any): RedSocial => ({
+    const crearRedSocial = (red: Partial<RedSocial> | null | undefined): RedSocial => ({
       activo: red?.activo ?? false,
       url: red?.url || "",
       icono: red?.icono || "",
@@ -116,10 +116,7 @@ export async function getConfigSitio(): Promise<{
   contacto: ConfigContacto | null;
   redes: ConfigRedesSociales | null;
 }> {
-  const [contacto, redes] = await Promise.all([
-    getConfigContacto(),
-    getConfigRedesSociales(),
-  ]);
+  const [contacto, redes] = await Promise.all([getConfigContacto(), getConfigRedesSociales()]);
 
   return { contacto, redes };
 }
@@ -145,31 +142,31 @@ export async function adminGetConfigSitio(): Promise<{
 
     const contacto: ConfigContacto | null = contactoSnap.exists
       ? {
-          telefono:  (contactoSnap.data()?.telefono  as string) ?? "",
-          whatsapp:  (contactoSnap.data()?.whatsapp  as string) ?? "",
-          email:     (contactoSnap.data()?.email     as string) ?? "",
+          telefono: (contactoSnap.data()?.telefono as string) ?? "",
+          whatsapp: (contactoSnap.data()?.whatsapp as string) ?? "",
+          email: (contactoSnap.data()?.email as string) ?? "",
           direccion: (contactoSnap.data()?.direccion as string) ?? "",
-          ciudad:    (contactoSnap.data()?.ciudad    as string) ?? "",
-          horario:   (contactoSnap.data()?.horario   as string) ?? "",
-          mapaUrl:   (contactoSnap.data()?.mapaUrl   as string) ?? "",
+          ciudad: (contactoSnap.data()?.ciudad as string) ?? "",
+          horario: (contactoSnap.data()?.horario as string) ?? "",
+          mapaUrl: (contactoSnap.data()?.mapaUrl as string) ?? "",
         }
       : null;
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const crearRedSocial = (red: any): RedSocial => ({
+    const crearRedSocial = (red: Partial<RedSocial> | null | undefined): RedSocial => ({
       activo: red?.activo ?? false,
-      url:    red?.url    ?? "",
-      icono:  red?.icono  ?? "",
+      url: red?.url ?? "",
+      icono: red?.icono ?? "",
     });
 
     const redes: ConfigRedesSociales | null = redesSnap.exists
       ? {
-          facebook:  crearRedSocial(redesSnap.data()?.facebook),
-          youtube:   crearRedSocial(redesSnap.data()?.youtube),
+          facebook: crearRedSocial(redesSnap.data()?.facebook),
+          youtube: crearRedSocial(redesSnap.data()?.youtube),
           instagram: crearRedSocial(redesSnap.data()?.instagram),
-          linkedin:  crearRedSocial(redesSnap.data()?.linkedin),
-          twitter:   crearRedSocial(redesSnap.data()?.twitter),
-          tiktok:    crearRedSocial(redesSnap.data()?.tiktok),
+          linkedin: crearRedSocial(redesSnap.data()?.linkedin),
+          twitter: crearRedSocial(redesSnap.data()?.twitter),
+          tiktok: crearRedSocial(redesSnap.data()?.tiktok),
         }
       : null;
 

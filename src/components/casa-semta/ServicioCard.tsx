@@ -6,7 +6,7 @@ import { ZoomableImage } from "@/components/ui/ZoomableImage";
 
 export default function ServicioCard({ servicio }: { servicio: IServicioCasa }) {
   return (
-    <Card hoverable className="group h-full -col -outline-variant">
+    <Card hoverable className="group flex h-full min-w-0 flex-col overflow-hidden">
       <ZoomableImage
         src={servicio.imagen}
         alt={servicio.alt}
@@ -50,7 +50,7 @@ export default function ServicioCard({ servicio }: { servicio: IServicioCasa }) 
             <p className="text-label-lg font-semibold text-on-surface">{servicio.modalidad}</p>
           </div>
           <Link
-            href="/reservar"
+            href="/reservas"
             aria-label={`Reservar: ${servicio.titulo}`}
             className="grid size-11 place-items-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-on-primary"
           >

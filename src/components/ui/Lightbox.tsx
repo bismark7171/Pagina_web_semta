@@ -1,7 +1,9 @@
 "use client";
+import { ControlButton } from "@/components/ui/ControlButton";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { Dialog } from "@headlessui/react";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { CanvasCropper } from "@/components/ui/CanvasCropper";
 
@@ -72,17 +74,6 @@ export function Lightbox({ fotos, indiceInicial, onClose, enableCropper = true }
   // Teclado
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        if (isCropping) {
-          setIsCropping(false);
-          return;
-        }
-        if (zoom > 1) {
-          resetZoom();
-          return;
-        }
-        onClose();
-      }
       if (!isCropping) {
         if (e.key === "ArrowLeft" && zoom === 1) prev();
         if (e.key === "ArrowRight" && zoom === 1) next();
@@ -92,10 +83,9 @@ export function Lightbox({ fotos, indiceInicial, onClose, enableCropper = true }
       }
     };
     window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
+
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
     };
   }, [onClose, prev, next, isCropping, zoom, resetZoom, handleZoomIn, handleZoomOut]);
 
@@ -162,9 +152,13 @@ export function Lightbox({ fotos, indiceInicial, onClose, enableCropper = true }
   if (!foto) return null;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
+    <Dialog
+      open
+      onClose={() => {
+        if (isCropping) setIsCropping(false);
+        else if (zoom > 1) resetZoom();
+        else onClose();
+      }}
       aria-label={`Imagen ${indice + 1} de ${fotos.length}`}
       className="fixed inset-0 z-[80] flex flex-col bg-black/95 backdrop-blur-sm select-none"
       onClick={onClose}
@@ -187,7 +181,7 @@ export function Lightbox({ fotos, indiceInicial, onClose, enableCropper = true }
         <div className="flex items-center gap-1.5 sm:gap-2">
           {/* Controles de Zoom */}
           <div className="flex items-center rounded-full bg-white/10 p-0.5">
-            <button
+            <ControlButton
               type="button"
               onClick={handleZoomOut}
               disabled={zoom <= 1}
@@ -196,9 +190,9 @@ export function Lightbox({ fotos, indiceInicial, onClose, enableCropper = true }
               className="rounded-full p-2 text-white/80 transition-colors hover:bg-white/15 hover:text-white disabled:opacity-40"
             >
               <MaterialIcon name="zoom_out" className="text-[20px]" />
-            </button>
+            </ControlButton>
 
-            <button
+            <ControlButton
               type="button"
               onClick={resetZoom}
               aria-label="Restablecer zoom"
@@ -206,9 +200,9 @@ export function Lightbox({ fotos, indiceInicial, onClose, enableCropper = true }
               className="px-2.5 py-1 text-label-xs font-semibold text-white/90 transition-colors hover:text-primary-fixed"
             >
               {Math.round(zoom * 100)}%
-            </button>
+            </ControlButton>
 
-            <button
+            <ControlButton
               type="button"
               onClick={handleZoomIn}
               disabled={zoom >= 4}
@@ -217,12 +211,12 @@ export function Lightbox({ fotos, indiceInicial, onClose, enableCropper = true }
               className="rounded-full p-2 text-white/80 transition-colors hover:bg-white/15 hover:text-white disabled:opacity-40"
             >
               <MaterialIcon name="zoom_in" className="text-[20px]" />
-            </button>
+            </ControlButton>
           </div>
 
           {/* Botón de Recorte (Canvas Cropper) */}
           {enableCropper && (
-            <button
+            <ControlButton
               type="button"
               onClick={() => setIsCropping((v) => !v)}
               aria-label="Recortar y optimizar"
@@ -235,11 +229,11 @@ export function Lightbox({ fotos, indiceInicial, onClose, enableCropper = true }
             >
               <MaterialIcon name="crop" className="text-[18px]" />
               <span className="hidden md:inline">{isCropping ? "Cerrar recorte" : "Recortar"}</span>
-            </button>
+            </ControlButton>
           )}
 
           {/* Descargar original */}
-          <button
+          <ControlButton
             type="button"
             onClick={handleDownloadOriginal}
             aria-label="Descargar imagen"
@@ -247,10 +241,10 @@ export function Lightbox({ fotos, indiceInicial, onClose, enableCropper = true }
             className="rounded-full p-2 text-white/80 transition-colors hover:bg-white/15 hover:text-white"
           >
             <MaterialIcon name="download" className="text-[20px]" />
-          </button>
+          </ControlButton>
 
           {/* Cerrar visor */}
-          <button
+          <ControlButton
             type="button"
             onClick={onClose}
             aria-label="Cerrar visor"
@@ -258,7 +252,7 @@ export function Lightbox({ fotos, indiceInicial, onClose, enableCropper = true }
             className="rounded-full p-2 text-white transition-colors hover:bg-white/20"
           >
             <MaterialIcon name="close" className="text-[22px]" />
-          </button>
+          </ControlButton>
         </div>
       </div>
 
@@ -318,7 +312,7 @@ export function Lightbox({ fotos, indiceInicial, onClose, enableCropper = true }
         {/* Botones flotantes de navegación previa / siguiente */}
         {!isCropping && fotos.length > 1 && (
           <>
-            <button
+            <ControlButton
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
@@ -328,8 +322,8 @@ export function Lightbox({ fotos, indiceInicial, onClose, enableCropper = true }
               className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-3 text-white backdrop-blur-sm transition-all hover:scale-110 hover:bg-black/80 focus-visible:ring-2 focus-visible:ring-primary"
             >
               <MaterialIcon name="chevron_right" className="rotate-180 text-[26px]" />
-            </button>
-            <button
+            </ControlButton>
+            <ControlButton
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
@@ -339,7 +333,7 @@ export function Lightbox({ fotos, indiceInicial, onClose, enableCropper = true }
               className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-3 text-white backdrop-blur-sm transition-all hover:scale-110 hover:bg-black/80 focus-visible:ring-2 focus-visible:ring-primary"
             >
               <MaterialIcon name="chevron_right" className="text-[26px]" />
-            </button>
+            </ControlButton>
           </>
         )}
       </div>
@@ -358,6 +352,6 @@ export function Lightbox({ fotos, indiceInicial, onClose, enableCropper = true }
           )}
         </div>
       </div>
-    </div>
+    </Dialog>
   );
 }

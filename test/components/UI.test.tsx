@@ -41,7 +41,7 @@ describe("SectionLabel", () => {
 
   it("muestra icono cuando se pasa prop icono", () => {
     const { container } = render(<SectionLabel icono="agriculture">Áreas</SectionLabel>);
-    expect(container.textContent).toContain("agriculture");
+    expect(container.querySelector("svg.lucide-tractor")).toBeTruthy();
   });
 });
 

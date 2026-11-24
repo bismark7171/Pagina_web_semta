@@ -1,28 +1,39 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import { subscribeToNewsletter } from "@/app/actions/newsletterActions";
+import { TextInput } from "@/components/ui/FormFields";
+import { Button } from "@/components/ui/Button";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 
 export default function NewsletterForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
+  const emailId = useId();
+  const submittingRef = useRef(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submittingRef.current) return;
+    submittingRef.current = true;
+    const form = e.currentTarget;
     setStatus("loading");
     setMessage("");
-
-    const formData = new FormData(e.currentTarget);
-    const result = await subscribeToNewsletter(formData);
-
-    if (result.success) {
-      setStatus("success");
-      setMessage("¡Gracias por suscribirte!");
-      (e.target as HTMLFormElement).reset();
-    } else {
+    try {
+      const result = await subscribeToNewsletter(new FormData(form));
+      if (result.success) {
+        setStatus("success");
+        setMessage("¡Gracias por suscribirte!");
+        form.reset();
+      } else {
+        setStatus("error");
+        setMessage(result.error || "Error al suscribirse");
+      }
+    } catch {
       setStatus("error");
-      setMessage(result.error || "Error al suscribirse");
+      setMessage("No se pudo completar la suscripción. Inténtalo de nuevo.");
+    } finally {
+      submittingRef.current = false;
     }
   };
 
@@ -37,20 +48,24 @@ export default function NewsletterForm() {
 
       <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-2">
         <div className="relative">
-          <input
+          <label htmlFor={emailId} className="sr-only">
+            Correo electrónico para el boletín
+          </label>
+          <TextInput
+            tone="inverse"
+            id={emailId}
             type="email"
             name="email"
             placeholder="Tu correo electrónico"
             required
             disabled={status === "loading" || status === "success"}
-            className="w-full rounded-md border border-white/20 bg-white/10 px-4 py-2 text-body-sm text-white placeholder-white/50 outline-none transition-colors focus:border-primary-fixed focus:bg-white/20 disabled:opacity-50"
           />
         </div>
 
-        <button
+        <Button
+          variant="accent"
           type="submit"
           disabled={status === "loading" || status === "success"}
-          className="flex items-center justify-center gap-2 rounded-md bg-primary-fixed px-4 py-2 text-label-md text-bosque transition-colors hover:bg-primary disabled:opacity-50"
         >
           {status === "loading" ? (
             <MaterialIcon name="hourglass_empty" className="animate-spin text-[18px]" />
@@ -66,11 +81,12 @@ export default function NewsletterForm() {
                 ? "Suscrito"
                 : "Suscribirse"}
           </span>
-        </button>
+        </Button>
       </form>
 
       {message && (
         <p
+          role={status === "error" ? "alert" : "status"}
           className={`mt-2 text-body-xs ${status === "error" ? "text-error" : "text-primary-fixed"}`}
         >
           {message}

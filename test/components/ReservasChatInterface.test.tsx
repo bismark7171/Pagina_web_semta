@@ -1,0 +1,91 @@
+import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import ReservasChatInterface from "@/components/reservas/ReservasChatInterface";
+
+vi.mock("@/hooks/useHumanActivity", () => ({
+  useHumanActivity: () => ({ mouseMovements: 20, keystrokes: 20, timeOnPage: 10000 }),
+}));
+const credentials = { reserva_id: "reservaA", receipt_token: "a".repeat(72) };
+const imageUrl = "https://res.cloudinary.com/qtgzf0y4/image/upload/test.png";
+const json = (data: unknown) => new Response(JSON.stringify(data), { status: 200 });
+const selectImage = (container: HTMLElement) =>
+  fireEvent.change(container.querySelector('input[type="file"]')!, {
+    target: { files: [new File(["image"], "comprobante.png", { type: "image/png" })] },
+  });
+const send = () =>
+  fireEvent.keyDown(screen.getByPlaceholderText(/Escribe tu mensaje|Mensaje opcional/), {
+    key: "Enter",
+  });
+
+describe("chat de reservas: contrato del comprobante", () => {
+  beforeEach(() => {
+    sessionStorage.clear();
+    Element.prototype.scrollIntoView = vi.fn();
+    vi.stubGlobal("fetch", vi.fn());
+    vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: vi.fn(() => "blob:preview") }));
+  });
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
+
+  it("envía ID y clave recibidos al adjuntar el comprobante", async () => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(json({ reply: "Registrada", ...credentials }))
+      .mockResolvedValueOnce(json({ secure_url: imageUrl }))
+      .mockResolvedValueOnce(json({ reply: "Comprobante recibido" }));
+    const { container } = render(<ReservasChatInterface />);
+    fireEvent.change(screen.getByPlaceholderText("Escribe tu mensaje..."), {
+      target: { value: "Reserva para Ana" },
+    });
+    send();
+    await screen.findByText("Registrada");
+    selectImage(container);
+    send();
+    await screen.findByText("Comprobante recibido");
+    expect(fetch).toHaveBeenCalledTimes(3);
+    const payload = JSON.parse(vi.mocked(fetch).mock.calls[2][1]!.body as string);
+    expect(payload).toMatchObject({ type: "image", imageUrl, ...credentials });
+    expect(JSON.parse(sessionStorage.getItem("semta.web.reservation")!)).toEqual(credentials);
+  });
+
+  it("impide subir imágenes sin haber identificado una reserva", async () => {
+    const { container } = render(<ReservasChatInterface />);
+    selectImage(container);
+    send();
+    expect(await screen.findByText(/Primero solicita una reserva/)).toBeInTheDocument();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("recupera la reserva al recargar la pestaña", async () => {
+    sessionStorage.setItem("semta.web.reservation", JSON.stringify(credentials));
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(json({ secure_url: imageUrl }))
+      .mockResolvedValueOnce(json({ reply: "Recibido" }));
+    const { container } = render(<ReservasChatInterface />);
+    selectImage(container);
+    send();
+    await screen.findByText("Recibido");
+    expect(JSON.parse(vi.mocked(fetch).mock.calls[1][1]!.body as string)).toMatchObject(
+      credentials,
+    );
+  });
+
+  it("evita solicitudes duplicadas mientras espera al servidor", async () => {
+    let resolve!: (value: Response) => void;
+    vi.mocked(fetch).mockReturnValue(
+      new Promise<Response>((done) => {
+        resolve = done;
+      }),
+    );
+    render(<ReservasChatInterface />);
+    fireEvent.change(screen.getByPlaceholderText("Escribe tu mensaje..."), {
+      target: { value: "Quiero reservar" },
+    });
+    send();
+    send();
+    expect(fetch).toHaveBeenCalledTimes(1);
+    resolve(json({ reply: "Indica tus datos" }));
+    await waitFor(() => expect(screen.getByText("Indica tus datos")).toBeInTheDocument());
+  });
+});

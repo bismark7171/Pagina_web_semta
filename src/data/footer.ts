@@ -20,8 +20,8 @@ export const footerColumns = [
       { label: "Biblioteca Digital", href: "/biblioteca" },
       { label: "Cursos y Certificaciones", href: "/cursos" },
       { label: "Verificar Certificado QR", href: "/verificar-certificado" },
-      { label: "Agenda de Talleres", href: "/agenda" },
-      { label: "Reservar Espacios", href: "/reservar" },
+      { label: "Actividades y talleres", href: "/noticias#agenda" },
+      { label: "Reservar Espacios", href: "/reservas" },
     ],
   },
   {
@@ -34,7 +34,11 @@ export const footerColumns = [
   },
 ];
 
-export const footerContact = {
+export const footerContact: Pick<
+  import("@/lib/firebase/configWebService").ConfigContacto,
+  "direccion" | "telefono" | "email"
+> &
+  Partial<import("@/lib/firebase/configWebService").ConfigContacto> = {
   direccion: "Av. Ecuador 2450, Sopocachi, La Paz - Bolivia",
   telefono: "+591 2 2412345",
   email: "info@semta.org.bo",

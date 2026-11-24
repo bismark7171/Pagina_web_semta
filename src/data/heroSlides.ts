@@ -30,20 +30,19 @@ export const heroSlides: HeroSlide[] = [
       "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=2000&q=85",
     alt: "Comunidades andinas cosechando cultivos nativos en el altiplano boliviano",
     chip: "Agroecología Andina",
-    titulo: "40+ años sembrando soberanía alimentaria y saberes comunitarios",
+    titulo: "Agua, producción sostenible y comunidades con futuro",
     descripcion:
-      "Trabajamos junto a familias campesinas e indígenas en el Altiplano y Valles de Bolivia, impulsando tecnologías agroecológicas sostenibles y resilientes.",
+      "Trabajamos con comunidades del Altiplano y los Valles de Bolivia para cuidar el agua y fortalecer la producción agroecológica.",
     captionIcono: "eco",
     captionLabel: "Impacto Territorial",
     captionTitulo: "Impacto Territorial",
-    captionTexto:
-      "Más de 35 municipios del Altiplano con sistemas de riego y semillas nativas protegidas.",
+    captionTexto: "Conoce las iniciativas y territorios publicados por SEMTA central.",
     botones: [
       { text: "Conoce nuestros proyectos", path: "/proyectos", icono: "arrow_forward" },
-      { text: "Biblioteca Digital", path: "/biblioteca", icono: "menu_book" },
+      { text: "Contactar a SEMTA", path: "/contacto", icono: "mail" },
     ],
     cta: { label: "Conoce nuestros proyectos", href: "/proyectos" },
-    ctaSecundario: { label: "Biblioteca Digital", href: "/biblioteca" },
+    ctaSecundario: { label: "Contactar a SEMTA", href: "/contacto" },
   },
   {
     imagen:
@@ -56,14 +55,13 @@ export const heroSlides: HeroSlide[] = [
     captionIcono: "water_drop",
     captionLabel: "Infraestructura Comunitaria",
     captionTitulo: "Infraestructura Comunitaria",
-    captionTexto:
-      "1.200+ sistemas de riego e invernaderos solares construidos de forma participativa.",
+    captionTexto: "Consulta proyectos de agua, riego y tecnologías apropiadas.",
     botones: [
-      { text: "Ver tecnologías", path: "/proyectos?tipo=agua", icono: "arrow_forward" },
-      { text: "Cursos y Formación", path: "/cursos", icono: "school" },
+      { text: "Conoce nuestros proyectos", path: "/proyectos", icono: "arrow_forward" },
+      { text: "Ver tecnologías de agua", path: "/proyectos?tipo=agua", icono: "water_drop" },
     ],
-    cta: { label: "Ver tecnologías", href: "/proyectos?tipo=agua" },
-    ctaSecundario: { label: "Cursos y Formación", href: "/cursos" },
+    cta: { label: "Conoce nuestros proyectos", href: "/proyectos" },
+    ctaSecundario: { label: "Ver tecnologías de agua", href: "/proyectos?tipo=agua" },
   },
   {
     imagen:
@@ -76,14 +74,13 @@ export const heroSlides: HeroSlide[] = [
     captionIcono: "groups",
     captionLabel: "Liderazgo Rural",
     captionTitulo: "Liderazgo Rural",
-    captionTexto:
-      "Más de 6.000 mujeres capacitadas en transformación de alimentos y gestión local.",
+    captionTexto: "Conoce nuestro trabajo de formación y organización comunitaria.",
     botones: [
-      { text: "Transparencia y Resultados", path: "/transparencia", icono: "arrow_forward" },
-      { text: "Nuestra Historia", path: "/nosotros", icono: "history" },
+      { text: "Conoce nuestros proyectos", path: "/proyectos", icono: "arrow_forward" },
+      { text: "Transparencia y resultados", path: "/transparencia", icono: "visibility" },
     ],
-    cta: { label: "Transparencia y Resultados", href: "/transparencia" },
-    ctaSecundario: { label: "Nuestra Historia", href: "/nosotros" },
+    cta: { label: "Conoce nuestros proyectos", href: "/proyectos" },
+    ctaSecundario: { label: "Transparencia y resultados", href: "/transparencia" },
   },
 ];
 

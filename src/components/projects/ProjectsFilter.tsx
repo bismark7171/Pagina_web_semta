@@ -1,143 +1,103 @@
 "use client";
-
-import type { ProjectEstado, ProjectTipo } from "@/types";
-import { proyectoEstados, proyectoEstadosOrden, tiposProyecto, municipiosProyecto } from "@/data/projects";
-import { cn } from "@/lib/utils";
-import { MaterialIcon } from "@/components/ui/MaterialIcon";
-
-export type Filtros = {
-  estado: "Todos" | ProjectEstado;
-  tipo: "Todos" | ProjectTipo;
-  municipio: "Todos" | string;
-  busqueda: string;
-};
-
-const estadosFiltro: readonly ("Todos" | ProjectEstado)[] = [
-  "Todos",
-  ...proyectoEstadosOrden,
-] as const;
-
-const inputCls =
-  "w-full appearance-none rounded-full border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-label-lg text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
-
+import { SearchInput } from "@/components/ui/SearchInput";
+import { SelectField } from "@/components/ui/FormFields";
+import { Button } from "@/components/ui/Button";
+import { tiposProyecto, municipiosProyecto } from "@/data/projects";
+export type Filtros = { estado: string; tipo: string; municipio: string; busqueda: string };
+const ESTADOS = ["Todos", "En Ejecución", "Concluido", "Planificado"] as const;
+interface Props {
+  filtros: Filtros;
+  onChange: (filtros: Filtros) => void;
+  total: number;
+  municipios?: string[];
+  tipos?: string[];
+  allValue?: string;
+}
 export default function ProjectsFilter({
   filtros,
   onChange,
   total,
-  municipios,
-}: {
-  filtros: Filtros;
-  onChange: (f: Filtros) => void;
-  total: number;
-  /** Lista dinámica de municipios — si no se pasa usa la lista estática */
-  municipios?: string[];
-}) {
-  const listaMunicipios = municipios && municipios.length > 0 ? municipios : municipiosProyecto;
+  municipios = municipiosProyecto,
+  tipos = tiposProyecto,
+  allValue = "Todos",
+}: Props) {
+  const countText = `${total} proyecto${total !== 1 ? "s" : ""} encontrado${total !== 1 ? "s" : ""}`;
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center gap-2">
-        {estadosFiltro.map((e) => {
-          const activo = filtros.estado === e;
-          const color = e === "Todos" ? "#191c19" : proyectoEstados[e as ProjectEstado].color;
-          return (
-            <button
-              key={e}
-              type="button"
-              onClick={() => onChange({ ...filtros, estado: e as Filtros["estado"] })}
-              className={cn(
-                "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-label-lg font-semibold transition-all duration-200",
-                activo
-                  ? "border-transparent text-white"
-                  : "border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary/40 hover:text-primary",
-              )}
-              style={activo ? { backgroundColor: color } : undefined}
+    <div className="flex flex-col gap-6 rounded-3xl border border-outline-variant bg-surface-container-lowest p-6 shadow-sm">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        {/* Campo de búsqueda */}
+        <SearchInput
+          containerClassName="flex-1"
+          aria-label="Buscar proyectos"
+          value={filtros.busqueda}
+          onValueChange={(busqueda) => onChange({ ...filtros, busqueda })}
+          placeholder="Buscar proyecto por nombre, cooperante o palabra clave..."
+        />
+
+        {/* Selects de Tipo y Municipio */}
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="w-full sm:w-auto">
+            <label htmlFor="select-tipo" className="sr-only">
+              Filtrar por tipo
+            </label>
+            <SelectField
+              id="select-tipo"
+              aria-label="Filtrar por tipo"
+              value={filtros.tipo}
+              onChange={(e) => onChange({ ...filtros, tipo: e.target.value })}
             >
-              {e !== "Todos" && (
-                <span
-                  className={cn("size-2 rounded-full", !activo && "")}
-                  style={{ backgroundColor: activo ? "#fff" : color }}
-                />
-              )}
-              {e}
-            </button>
-          );
-        })}
-      </div>
+              <option value={allValue}>Todos los tipos</option>
+              {tipos.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </SelectField>
+          </div>
 
-      <div className="grid gap-3 sm:grid-cols-3">
-        <div className="relative">
-          <select
-            value={filtros.tipo}
-            onChange={(ev) => onChange({ ...filtros, tipo: ev.target.value as Filtros["tipo"] })}
-            className={cn(inputCls, "pr-10")}
-            aria-label="Filtrar por tipo"
-          >
-            <option value="Todos">Todos los tipos</option>
-            {tiposProyecto.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
-          <MaterialIcon
-            name="expand_more"
-            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant"
-          />
-        </div>
-
-        <div className="relative">
-          <select
-            value={filtros.municipio}
-            onChange={(ev) => onChange({ ...filtros, municipio: ev.target.value as Filtros["municipio"] })}
-            className={cn(inputCls, "pr-10")}
-            aria-label="Filtrar por municipio"
-          >
-            <option value="Todos">Todos los municipios</option>
-            {listaMunicipios.map((m) => (
-              <option key={m} value={m}>
-                {m}
-              </option>
-            ))}
-          </select>
-          <MaterialIcon
-            name="expand_more"
-            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant"
-          />
-        </div>
-
-        <div className="relative">
-          <MaterialIcon
-            name="search"
-            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant"
-          />
-          <input
-            type="search"
-            value={filtros.busqueda}
-            onChange={(ev) => onChange({ ...filtros, busqueda: ev.target.value })}
-            placeholder="Buscar proyecto…"
-            className={cn(inputCls, "pl-11")}
-            aria-label="Buscar proyecto"
-          />
-          {filtros.busqueda && (
-            <button
-              type="button"
-              onClick={() => onChange({ ...filtros, busqueda: "" })}
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-on-surface-variant hover:text-on-surface"
-              aria-label="Limpiar búsqueda"
+          <div className="w-full sm:w-auto">
+            <label htmlFor="select-municipio" className="sr-only">
+              Filtrar por municipio
+            </label>
+            <SelectField
+              id="select-municipio"
+              aria-label="Filtrar por municipio"
+              value={filtros.municipio}
+              onChange={(e) => onChange({ ...filtros, municipio: e.target.value })}
             >
-              <MaterialIcon name="close" className="text-[18px]" />
-            </button>
-          )}
+              <option value={allValue}>Todos los municipios</option>
+              {municipios.map((m) => (
+                <option key={m} value={m}>
+                  {m}
+                </option>
+              ))}
+            </SelectField>
+          </div>
         </div>
       </div>
 
-      <p className="text-label-md font-semibold text-on-surface-variant">
-        {total} proyecto{total === 1 ? "" : "s"} encontrados
-        <span className="font-normal text-on-surface-variant/70">
-          {" "}
-          · colección pública verificable
-        </span>
-      </p>
+      {/* Botones de filtro por Estado y contador */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-outline-variant/60 pt-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-label-sm font-medium text-on-surface-variant mr-1">Estado:</span>
+          {ESTADOS.map((est) => {
+            const active = filtros.estado === est;
+            return (
+              <Button
+                key={est}
+                size="sm"
+                variant={active ? "solid" : "secondary"}
+                aria-pressed={active}
+                onClick={() => onChange({ ...filtros, estado: est })}
+              >
+                {est}
+              </Button>
+            );
+          })}
+        </div>
+
+        <div className="text-label-md font-semibold text-primary">{countText}</div>
+      </div>
     </div>
   );
 }

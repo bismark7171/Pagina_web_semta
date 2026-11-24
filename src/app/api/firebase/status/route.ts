@@ -1,10 +1,5 @@
 import { NextResponse } from "next/server";
-import { getFirebaseStatus } from "@/lib/firebase/status";
-
-// Siempre en vivo para diagnosticar el entorno de Vercel
-export const dynamic = "force-dynamic";
-
-export async function GET() {
-  const status = await getFirebaseStatus();
-  return NextResponse.json(status);
+// Comprobación pública de vida: no revela configuración ni consulta colecciones internas.
+export function GET() {
+  return NextResponse.json({ status: "ok" }, { headers: { "Cache-Control": "no-store" } });
 }

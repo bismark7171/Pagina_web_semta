@@ -10,8 +10,11 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     globals: true,
+    pool: process.platform === "win32" ? "forks" : "threads",
+    maxWorkers: 1,
+    testTimeout: 10000,
     setupFiles: ["./test/setup.tsx"],
-    include: ["test/**/*.test.{ts,tsx}"],
+    include: ["test/**/*.test.{ts,tsx}", "src/**/*.test.{ts,tsx}"],
     coverage: {
       provider: "v8",
       reporter: ["text", "html"],

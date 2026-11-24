@@ -1,15 +1,16 @@
 "use client";
+import { ControlButton } from "@/components/ui/ControlButton";
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { heroSlides } from "@/data/heroSlides";
 import { Button } from "@/components/ui/Button";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { useImageViewer } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
-const DURATION = 6000;
+const DURATION = 9000;
 
 // Variants para el reveal escalonado del texto (línea por línea)
 const containerVariants = {
@@ -29,6 +30,8 @@ const itemVariants = {
 export default function HeroSlider() {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [playing, setPlaying] = useState(true);
+  const reducedMotion = useReducedMotion();
   const { openViewer } = useImageViewer();
 
   const handleOpenViewer = () => {
@@ -43,19 +46,23 @@ export default function HeroSlider() {
   };
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || !playing || reducedMotion) return;
     const id = window.setInterval(() => setCurrent((c) => (c + 1) % heroSlides.length), DURATION);
     return () => window.clearInterval(id);
-  }, [paused]);
+  }, [paused, playing, reducedMotion]);
 
   const slide = heroSlides[current];
 
   return (
     <section
-      className="relative min-h-[92vh] h-[92vh] overflow-hidden bg-bosque"
+      className="relative min-h-[92vh] overflow-hidden bg-bosque"
       style={{ position: "relative" }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false);
+      }}
     >
       {/* ── Imagen con efecto Ken Burns ─────────────────────────────────── */}
       <AnimatePresence initial={false} mode="sync">
@@ -71,8 +78,8 @@ export default function HeroSlider() {
             width: "100%",
             height: "100%",
           }}
-          initial={{ opacity: 0, scale: 1.08 }}
-          animate={{ opacity: 1, scale: 1.03 }} // zoom lento continuo
+          initial={{ opacity: 0, scale: reducedMotion ? 1 : 1.08 }}
+          animate={{ opacity: 1, scale: reducedMotion ? 1 : 1.03 }} // zoom lento continuo
           exit={{ opacity: 0, scale: 1 }}
           transition={{
             opacity: { duration: 0.9, ease: "easeOut" },
@@ -100,7 +107,7 @@ export default function HeroSlider() {
 
       {/* ── Contenido ────────────────────────────────────────────────────── */}
       <div className="relative z-10 flex min-h-[92vh] flex-col justify-end">
-        <div className="mx-auto w-full max-w-container-semta px-gutter-desktop pb-14 pt-36">
+        <div className="mx-auto w-full max-w-container-semta px-gutter-mobile pb-8 pt-20 sm:px-gutter-desktop sm:pb-14 sm:pt-36">
           <AnimatePresence mode="wait" initial={false}>
             {/* Reveal escalonado: chip → título → descripción → botones */}
             <motion.div
@@ -123,7 +130,7 @@ export default function HeroSlider() {
               {/* Título */}
               <motion.h1
                 variants={itemVariants}
-                className="mt-6 font-display-lg text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-[56px]"
+                className="mt-6 font-display break-words text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-[56px]"
               >
                 {slide.titulo}
               </motion.h1>
@@ -145,9 +152,9 @@ export default function HeroSlider() {
                   <Button
                     key={btn.text}
                     href={btn.path}
-                    variant={i === 0 ? "solid" : "ghost"}
+                    variant={i === 0 ? "accent" : "inverse"}
                     icono={btn.icono}
-                    className={i === 0 ? "text-white shadow-lg" : "text-white hover:bg-white/10"}
+                    className={i === 0 ? "shadow-lg" : undefined}
                   >
                     {btn.text}
                   </Button>
@@ -163,7 +170,7 @@ export default function HeroSlider() {
             {/* Barra de progreso — desktop */}
             <div className="hidden h-1.5 max-w-xs flex-1 -translate-y-2 items-center gap-1 md:flex">
               {heroSlides.map((_, i) => (
-                <button
+                <ControlButton
                   key={i}
                   type="button"
                   onClick={() => setCurrent(i)}
@@ -182,7 +189,7 @@ export default function HeroSlider() {
                       }}
                     />
                   )}
-                </button>
+                </ControlButton>
               ))}
             </div>
 
@@ -190,7 +197,7 @@ export default function HeroSlider() {
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1.5">
                 {heroSlides.map((_, i) => (
-                  <button
+                  <ControlButton
                     key={i}
                     type="button"
                     onClick={() => setCurrent(i)}
@@ -206,6 +213,14 @@ export default function HeroSlider() {
                 {(current + 1).toString().padStart(2, "0")} —{" "}
                 {heroSlides.length.toString().padStart(2, "0")}
               </span>
+              <ControlButton
+                type="button"
+                onClick={() => setPlaying((value) => !value)}
+                aria-label={playing ? "Pausar carrusel" : "Reanudar carrusel"}
+                className="min-h-11 rounded-full border border-white/30 px-3 text-label-sm text-white motion-reduce:hidden"
+              >
+                {playing ? "Pausar" : "Reanudar"}
+              </ControlButton>
             </div>
 
             {/* Scroll indicator — flecha pulsante */}
@@ -225,7 +240,7 @@ export default function HeroSlider() {
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={current}
-          className="absolute bottom-24 right-8 z-10 hidden max-w-xs rounded-2xl border border-white/15 bg-white/10 p-5 text-white backdrop-blur-md lg:block"
+          className="absolute bottom-24 right-8 z-10 hidden max-w-xs rounded-2xl border border-white/15 bg-white/10 p-5 text-white backdrop-blur-md xl:block"
           initial={false}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 8 }}
@@ -240,7 +255,7 @@ export default function HeroSlider() {
                 {slide.captionTitulo}
               </p>
               <p className="mt-1 text-body-md font-medium leading-snug">{slide.captionTexto}</p>
-              <button
+              <ControlButton
                 type="button"
                 onClick={handleOpenViewer}
                 aria-label="Ampliar fotografía con zoom y recorte"
@@ -248,7 +263,7 @@ export default function HeroSlider() {
               >
                 <MaterialIcon name="zoom_in" className="text-[16px] text-primary-fixed" />
                 <span>Ampliar imagen</span>
-              </button>
+              </ControlButton>
             </div>
           </div>
         </motion.div>

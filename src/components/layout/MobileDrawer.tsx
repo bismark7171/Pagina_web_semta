@@ -1,4 +1,5 @@
 "use client";
+import { ControlButton } from "@/components/ui/ControlButton";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -62,14 +63,14 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
                   <DialogTitle as="div">
                     <Logo />
                   </DialogTitle>
-                  <button
+                  <ControlButton
                     type="button"
                     onClick={onClose}
                     className="grid size-11 place-items-center rounded-xl text-on-surface transition-colors hover:bg-surface-container"
                     aria-label="Cerrar menú"
                   >
                     <MaterialIcon name="close" />
-                  </button>
+                  </ControlButton>
                 </div>
 
                 <nav className="flex flex-col gap-1 px-4 py-4" aria-label="Principal móvil">
@@ -142,7 +143,7 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
                 </nav>
 
                 <div className="mt-auto border-t border-outline-variant px-6 py-5">
-                  <Button href={headerCta.href} icono="mail" className="w-full">
+                  <Button href={headerCta.href} icono="mail" className="w-full" onClick={onClose}>
                     {headerCta.label}
                   </Button>
                 </div>

@@ -1,5 +1,8 @@
 "use client";
 
+import { SearchInput } from "@/components/ui/SearchInput";
+import { SelectField } from "@/components/ui/FormFields";
+import { Button } from "@/components/ui/Button";
 import { useState } from "react";
 import DocumentoCard from "@/components/biblioteca/DocumentoCard";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -49,85 +52,44 @@ export default function BibliotecaCatalog({ libros }: { libros: ILibro[] }) {
       <section className="bg-background py-8 border-b border-outline-variant/30">
         <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
           <div className="mx-auto max-w-3xl space-y-4">
-            <div className="relative">
-              <MaterialIcon
-                name="search"
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant"
-              />
-              <input
-                type="text"
-                placeholder="Buscar por título, autor, o palabra clave..."
-                className="w-full bg-surface-container-low border border-outline-variant rounded-full py-4 pl-12 pr-12 text-body-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-              {searchTerm && (
-                <button
-                  onClick={() => setSearchTerm("")}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface flex items-center justify-center p-1"
-                  aria-label="Borrar búsqueda"
-                >
-                  <MaterialIcon name="close" />
-                </button>
-              )}
-            </div>
+            <SearchInput
+              aria-label="Buscar libros"
+              placeholder="Buscar por título, autor, o palabra clave..."
+              value={searchTerm}
+              onValueChange={setSearchTerm}
+              clearLabel="Borrar búsqueda"
+            />
 
             {/* Dropdowns de Filtro */}
             <div className="flex flex-col sm:flex-row gap-3">
-              <div className="relative flex-1">
-                <MaterialIcon
-                  name="category"
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] pointer-events-none"
-                />
-                <select
-                  className="w-full appearance-none bg-surface-container-low border border-outline-variant rounded-full py-2.5 pl-11 pr-10 text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors cursor-pointer"
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
-                >
-                  <option value="">Todas las categorías</option>
-                  {categorias.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
-                <MaterialIcon
-                  name="expand_more"
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none"
-                />
-              </div>
-
-              <div className="relative flex-1">
-                <MaterialIcon
-                  name="calendar_today"
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] pointer-events-none"
-                />
-                <select
-                  className="w-full appearance-none bg-surface-container-low border border-outline-variant rounded-full py-2.5 pl-11 pr-10 text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors cursor-pointer"
-                  value={selectedYear}
-                  onChange={(e) => setSelectedYear(e.target.value)}
-                >
-                  <option value="">Todos los años</option>
-                  {anios.map((a) => (
-                    <option key={a} value={a}>
-                      {a}
-                    </option>
-                  ))}
-                </select>
-                <MaterialIcon
-                  name="expand_more"
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none"
-                />
-              </div>
-
+              <SelectField
+                aria-label="Filtrar por categoría"
+                value={selectedCategory}
+                onChange={(event) => setSelectedCategory(event.target.value)}
+              >
+                <option value="">Todas las categorías</option>
+                {categorias.map((category) => (
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
+                ))}
+              </SelectField>
+              <SelectField
+                aria-label="Filtrar por año"
+                value={selectedYear}
+                onChange={(event) => setSelectedYear(event.target.value)}
+              >
+                <option value="">Todos los años</option>
+                {anios.map((year) => (
+                  <option key={year} value={year}>
+                    {year}
+                  </option>
+                ))}
+              </SelectField>
               {isSearching && (
-                <button
-                  onClick={clearFilters}
-                  className="flex items-center justify-center gap-2 rounded-full border border-outline-variant px-4 py-2.5 text-label-sm font-semibold text-on-surface-variant hover:bg-surface-container-high transition-colors"
-                >
-                  <MaterialIcon name="filter_alt_off" className="text-[18px]" />
+                <Button onClick={clearFilters} variant="outline" icono="filter_alt_off">
                   Limpiar
-                </button>
+                </Button>
               )}
             </div>
           </div>

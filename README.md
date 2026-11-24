@@ -1,104 +1,48 @@
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fnexi-launch%2Ffinwise-landing-page)
+# SEMTA — Sitio web público
 
-# Finwise - Next.js + Tailwind Landing Page Template
+Sitio institucional de SEMTA construido con Next.js App Router, TypeScript, React y Tailwind CSS. Incluye proyectos públicos, biblioteca, cursos, verificación de certificados, agenda, contacto y acceso al agente de reservas de Casa SEMTA.
 
-Finwise is a lightweight, easily configurable, and customizable **Next.js** and **Tailwind CSS** landing page template. It’s built to be adaptable, performant, and perfect for any product launch, portfolio, or promotional site.
+## Relación con los otros sistemas
 
-Try out the demo here: [https://finwise-omega.vercel.app](https://finwise-omega.vercel.app).
+- SEMTA central administra los datos y decide qué proyectos y libros son públicos.
+- Firestore conserva los datos del sistema central. Los servicios públicos del sitio filtran el contenido que pueden mostrar.
+- El proyecto del agente es la fuente de las funciones de Supabase. El sitio consume sus contratos; no debe publicar copias alternativas de esas funciones.
+- `/reservas` ofrece el chat del agente. `/reservar` envía una solicitud de contacto: no confirma ni aprueba automáticamente una reserva.
+- La verificación de certificados enlaza al verificador público de SEMTA central.
 
-Please check out the documentation below to get started.
+## Organización
 
----
+- `src/app`: páginas, metadatos, rutas y acciones de servidor.
+- `src/components`: componentes visuales compartidos y componentes por funcionalidad.
+- `src/lib/firebase`: acceso a datos y adaptación de documentos para el sitio.
+- `src/lib/services`: transporte e integración con el agente.
+- `src/data`: contenido editorial y datos estáticos.
+- `test`: pruebas con persistencia y transporte simulados; no deben escribir datos de producción.
 
-## Features
+Las lecturas del catálogo mantienen su revalidación de 60 segundos. Los nombres de municipios, cooperantes y tipos se consultan en el servidor con una caché de una hora; solo se envían al cliente los nombres correspondientes a proyectos públicos, no los catálogos completos. El parámetro del filtro de proyectos se interpreta en un componente cliente bajo Suspense para conservar el contenido del catálogo renderizado en servidor.
 
-- **Next.js** app router with **TypeScript**
-- **Tailwind CSS** v3 for flexible styling customization
-- Smooth transitions powered by **Framer Motion**
-- Built-in **font optimization** with [next/font](https://nextjs.org/docs/app/api-reference/components/font)
-- Automatic **image optimization** via [next/image](https://nextjs.org/docs/app/building-your-application/optimizing/images)
-- Access to **31+ icon packs** via [React Icons](https://react-icons.github.io/react-icons/)
-- Near-perfect **Lighthouse score**
-- Modular, responsive, and **scalable components**
-- **Free lifetime updates**
+## Desarrollo y validación
 
----
+Con las dependencias instaladas:
 
-## Sections
+```sh
+npm run dev
+npm run typecheck
+npm run lint
+npm test -- --maxWorkers=1
+npm run build
+```
 
-- Hero
-- Partners or Clients Logos
-- Features
-- Pricing
-- Testimonials
-- FAQ
-- Statistics
-- CTA
-- Footer
+La configuración local se prepara a partir de `.env.example` y `.env.local.example`. Las credenciales privadas de Firebase pertenecen al servidor y no deben usar el prefijo `NEXT_PUBLIC_`, incluirse en el repositorio ni copiarse a informes.
 
----
+Contacto y boletín solo confirman éxito si finaliza la persistencia. Si Firebase Admin no está configurado, devuelven un error recuperable y la interfaz conserva los datos. Las pruebas de interfaz simulan explícitamente sus respuestas; las pruebas de las acciones comprueban también el fallo de configuración y de escritura.
 
-## Getting Started
+Las tipografías se gestionan con `next/font`; su primera compilación requiere conectividad para obtenerlas. No se incorporan dependencias nuevas para las correcciones de diseño.
 
-### Prerequisites
+## Contenido editorial
 
-Before starting, make sure you have the following installed:
+Las fechas de la agenda deben corresponder a actividades reales. Las actividades cuya fecha ya pasó se identifican como históricas; no se deben renovar fechas o presentar inscripciones abiertas sin información confirmada.
 
-- **Node.js**: Version 18 or later
-- **npm**: Version 8 or later (bundled with Node.js)
-- **Code editor**: [VS Code](https://code.visualstudio.com/) is recommended.
+## Procedencia
 
-### Steps
-
-1. **Install dependencies**: Run `npm install`
-2. **Run the development server**: `npm run dev`
-3. **View your project**: Open [localhost:3000](http://localhost:3000)
-
----
-
-## Customization
-
-1. **Edit colors**: Update `globals.css` for primary, secondary, background, and accent colors.
-2. **Update site details**: Customize `siteDetails.ts` in `/src/data` to reflect your brand and site info.
-3. **Modify content**: Files in `/src/data` handle data for navigation, features, pricing, testimonials, and more.
-4. **Replace favicon**: Add your icon to `/src/app/favicon.ico`.
-5. **Add images**: Update `public/images` for Open Graph metadata (e.g., `og-image.jpg`, `twitter-image.jpg`).
-
----
-
-## Deploying on Vercel
-
-The fastest way to deploy Finwise is on [Vercel](https://vercel.com/). Simply click the "Deploy with Vercel" button at the top of this README, or check the [Next.js deployment docs](https://vercel.com/docs/deployments/deployment-methods) for other deployment options.
-
----
-
-## Contributing
-
-Finwise is an open-source project, and we welcome contributions from the community! If you have ideas for new components, designs, layouts, or optimizations, please join us in making Finwise even better.
-
-### How to Contribute
-
-1. **Fork the Repository**: Clone it locally.
-2. **Create a New Branch**: For example, `feature/new-section` or `fix/style-issue`.
-3. **Develop and Test**: Make sure your changes work and don't break existing functionality.
-4. **Submit a Pull Request**: Open a pull request with a clear description of your changes, and we'll review it.
-
-### Ideas for Contributions
-
-- New component sections (team introductions, comparison table, case studies, etc.)
-- Additional page variants (e.g., agency, eCommerce, portfolio layouts)
-- Additional themes
-- Documentation updates, tutorials, or guides
-
----
-
-## Community and Support
-
-Join our community discussions on GitHub to share ideas, ask questions, or suggest improvements. Let’s build something amazing together!
-
-
---- 
-
-## License
-
-This project is open-source and available under the MIT License. Feel free to use, modify, and distribute it for personal or commercial projects.
+El proyecto partió de la plantilla Finwise de Next.js y Tailwind CSS. Se conserva la atribución y la licencia MIT de la plantilla original.

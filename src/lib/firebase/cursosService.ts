@@ -19,7 +19,7 @@ export interface FirestoreCurso {
   cargaHoraria?: number;
   plataforma?: string;
   activo?: boolean;
-  esPublico?: boolean;   // Si aparece en la web pública
+  esPublico?: boolean; // Si aparece en la web pública
   plantillaUrl?: string; // URL Cloudinary para fondo del certificado
 }
 
@@ -30,7 +30,7 @@ function fromAdminCursoDoc(doc: any): FirestoreCurso {
   // Flutter escribe modulos como List<String> — normalizar al formato esperado
   const modulosRaw = Array.isArray(d.modulos) ? d.modulos : [];
   const modulos = modulosRaw.map((m: unknown) =>
-    typeof m === "string" ? m : (m as { titulo?: string }).titulo ?? String(m)
+    typeof m === "string" ? m : ((m as { titulo?: string }).titulo ?? String(m)),
   ) as string[];
 
   return {
@@ -68,24 +68,17 @@ export async function adminGetCursosActivos(): Promise<FirestoreCurso[]> {
 
 /**
  * Obtiene cursos públicos (activo=true y esPublico=true).
- * RECOMENDADO para usar en la web pública desde CLIENTE.
- * Requiere Firebase Client SDK (no Admin).
+ * Uso exclusivo desde páginas y servicios del servidor.
+ * Usa Firebase Admin; no importar desde componentes cliente.
  */
 export async function getCursosPublicos(): Promise<FirestoreCurso[]> {
-  // NOTA: Esta función debería usar el Firebase Client SDK
-  // Para implementar:
-  // 1. Importar { collection, getDocs, query, where } from 'firebase/firestore'
-  // 2. Importar { db } from './config' (client SDK)
-  // 3. Hacer query con where('activo', '==', true) y where('esPublico', '==', true)
-  
-  // Por ahora, fallback usando Admin SDK (funciona pero no es óptimo)
   const db = getAdminDb();
   let snap;
   try {
     snap = await db
       .collection(COL_CURSOS)
-      .where('activo', '==', true)
-      .where('esPublico', '==', true)
+      .where("activo", "==", true)
+      .where("esPublico", "==", true)
       .get();
   } catch (err) {
     console.warn("[cursosService] Error al consultar cursos públicos:", err);

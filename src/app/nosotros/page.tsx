@@ -1,9 +1,9 @@
+import Organigrama from "@/components/nosotros/Organigrama";
 import type { Metadata } from "next";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { nosotrosData, trayectoria, valores, indicadoresInstitucionales } from "@/data/nosotros";
 import { Card } from "@/components/ui/Card";
-import QuienesSomos from "@/components/home/QuienesSomos";
 
 export const metadata: Metadata = {
   title: "Nosotros · Trayectoria y Equipo",
@@ -26,30 +26,6 @@ export default function NosotrosPage() {
           <p className="mt-6 max-w-2xl text-body-lg text-white/80 leading-relaxed">
             {nosotrosData.resumen}
           </p>
-        </div>
-      </section>
-
-      {/* Quienes Somos Sección */}
-      <QuienesSomos />
-
-      {/* Indicadores */}
-      <section className="py-16 bg-surface-container-low border-y border-outline-variant">
-        <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
-          <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-            {indicadoresInstitucionales.map((ind) => (
-              <div
-                key={ind.label}
-                className="text-center p-6 rounded-2xl bg-surface-container-lowest border border-outline-variant"
-              >
-                <MaterialIcon name={ind.icono} className="text-4xl text-primary mx-auto mb-2" />
-                <p className="font-headline-xl text-3xl sm:text-4xl font-extrabold text-on-surface">
-                  {ind.valor}
-                </p>
-                <p className="font-bold text-label-md text-on-surface mt-1">{ind.label}</p>
-                <p className="text-body-xs text-on-surface-variant mt-1">{ind.detalle}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -89,7 +65,7 @@ export default function NosotrosPage() {
         <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <SectionLabel icono="verified">Principios Rectores</SectionLabel>
-            <h2 className="mt-3 font-headline-xl text-on-surface">
+            <h2 className="mt-3 break-words font-headline-xl text-on-surface">
               Nuestros <span className="text-primary">Valores Fundamentales</span>
             </h2>
           </div>
@@ -113,25 +89,59 @@ export default function NosotrosPage() {
         </div>
       </section>
 
+      <section className="bg-background py-12 sm:py-16" aria-labelledby="organizacion-titulo">
+        <div className="mx-auto max-w-container-semta px-gutter-mobile sm:px-gutter-desktop">
+          <h2 id="organizacion-titulo" className="text-2xl font-bold text-on-surface sm:text-3xl">
+            Cómo nos organizamos
+          </h2>
+          <p className="mb-6 mt-3 text-body-md text-on-surface-variant">
+            Conoce los órganos de gobierno, las áreas y los departamentos de SEMTA.
+          </p>
+          <div id="organigrama" className="scroll-mt-24">
+            <Organigrama />
+          </div>
+        </div>
+      </section>
+
       {/* Trayectoria Cronológica */}
       <section className="py-20 bg-background">
         <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <SectionLabel icono="timeline">Línea de Tiempo</SectionLabel>
-            <h2 className="mt-3 font-headline-xl text-on-surface">
+            <h2 className="mt-3 break-words font-headline-xl text-on-surface">
               Hitos de nuestra <span className="text-primary">trayectoria</span>
             </h2>
           </div>
 
           <div className="max-w-3xl mx-auto space-y-6">
             {trayectoria.map((h, i) => (
-              <div key={i} className="flex gap-6 items-start">
+              <div key={i} className="flex flex-col gap-3 items-start sm:flex-row sm:gap-6">
                 <span className="shrink-0 font-extrabold text-primary text-xl w-16 pt-1 font-mono">
                   {h.anio}
                 </span>
-                <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-5 flex-1">
-                  <p className="text-body-md text-on-surface">{h.evento}</p>
+                <div className="min-w-0 w-full rounded-2xl border border-outline-variant bg-surface-container-lowest p-5 flex-1">
+                  <p className="break-words text-body-md text-on-surface">{h.evento}</p>
                 </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      {/* Indicadores */}
+      <section className="py-16 bg-surface-container-low border-y border-outline-variant">
+        <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
+            {indicadoresInstitucionales.map((ind) => (
+              <div
+                key={ind.label}
+                className="text-center p-6 rounded-2xl bg-surface-container-lowest border border-outline-variant"
+              >
+                <MaterialIcon name={ind.icono} className="text-4xl text-primary mx-auto mb-2" />
+                <p className="font-headline-xl text-3xl sm:text-4xl font-extrabold text-on-surface">
+                  {ind.valor}
+                </p>
+                <p className="font-bold text-label-md text-on-surface mt-1">{ind.label}</p>
+                <p className="text-body-xs text-on-surface-variant mt-1">{ind.detalle}</p>
               </div>
             ))}
           </div>

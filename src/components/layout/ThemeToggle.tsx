@@ -1,4 +1,5 @@
 "use client";
+import { ControlButton } from "@/components/ui/ControlButton";
 
 /**
  * ThemeToggle.tsx
@@ -19,7 +20,7 @@ export default function ThemeToggle({ className }: Props) {
   const isDark = theme === "dark";
 
   return (
-    <button
+    <ControlButton
       type="button"
       onClick={toggleTheme}
       aria-label={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
@@ -35,6 +36,6 @@ export default function ThemeToggle({ className }: Props) {
         name={isDark ? "light_mode" : "dark_mode"}
         className="text-[20px] transition-transform duration-300"
       />
-    </button>
+    </ControlButton>
   );
 }

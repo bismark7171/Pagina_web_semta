@@ -1,10 +1,11 @@
+import { Card } from "@/components/ui/Card";
 import type { Metadata } from "next";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { transparenciaDocs } from "@/data/transparencia";
-import DashboardKpis, { type KpiItem } from "@/components/transparencia/DashboardKpis";
+
 import EstadoBar from "@/components/transparencia/EstadoBar";
-import { projects } from "@/data/projects";
+import { getProyectosPublicos } from "@/lib/firebase/projectService";
+import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "Transparencia y Rendición Pública de Cuentas",
@@ -12,42 +13,20 @@ export const metadata: Metadata = {
     "Auditorías externas, balances anuales, personería jurídica y rendición transparente ante comunidades y cooperantes.",
 };
 
-export default function TransparenciaPage() {
-  const kpis: KpiItem[] = [
-    {
-      icono: "verified",
-      valor: "100%",
-      label: "Auditorías Limpias",
-      detalle: "Dictamen sin salvedades por auditoría externa independiente",
-      color: "bg-primary/10 text-primary",
-    },
-    {
-      icono: "savings",
-      valor: "88.4%",
-      label: "Ejecución Directa en Campo",
-      detalle: "Fondos destinados directamente a obras e insumos comunitarios",
-      color: "bg-secondary/10 text-secondary",
-    },
-    {
-      icono: "gavel",
-      valor: "Vigente",
-      label: "Personería Jurídica",
-      detalle: "Registrada y reconocida en el Estado Plurinacional de Bolivia",
-      color: "bg-tertiary/10 text-tertiary",
-    },
-    {
-      icono: "groups",
-      valor: "100%",
-      label: "Rendición Comunitaria",
-      detalle: "Aprobada por asambleas y autoridades originarias de base",
-      color: "bg-primary/10 text-primary",
-    },
-  ];
-
+export const revalidate = 60;
+export default async function TransparenciaPage() {
+  let projects: Awaited<ReturnType<typeof getProyectosPublicos>> = [];
+  let disponible = true;
+  try {
+    projects = await getProyectosPublicos();
+  } catch {
+    disponible = false;
+  }
   // Calcular distribución de estados de proyectos
   const distribucion: Record<string, number> = {};
   projects.forEach((p) => {
-    distribucion[p.estado] = (distribucion[p.estado] || 0) + 1;
+    const estado = p.estado || "Sin estado";
+    distribucion[estado] = (distribucion[estado] || 0) + 1;
   });
 
   return (
@@ -66,22 +45,32 @@ export default function TransparenciaPage() {
         </div>
 
         {/* KPIs */}
-        <DashboardKpis kpis={kpis} />
+        <p className="text-body-sm text-on-surface-variant">
+          Los indicadores financieros deben consultarse junto con los documentos institucionales que
+          los respaldan.
+        </p>
 
         {/* Estado de Proyectos */}
-        <div className="rounded-3xl border border-outline-variant bg-surface-container-lowest p-8 shadow-sm">
+        <Card className="p-8 shadow-sm">
           <h2 className="font-headline-md text-2xl font-bold text-on-surface mb-2">
             Estado de la Cartera de Proyectos
           </h2>
           <p className="text-body-sm text-on-surface-variant mb-6">
-            Monitoreo en tiempo real del ciclo de vida de los proyectos ejecutados por SEMTA en
-            Bolivia.
+            Distribución de los proyectos marcados como públicos en SEMTA central.
           </p>
-          <EstadoBar distribucion={distribucion} total={projects.length} />
-        </div>
+          {disponible && projects.length > 0 ? (
+            <EstadoBar distribucion={distribucion} total={projects.length} />
+          ) : (
+            <p className="text-body-sm text-on-surface-variant">
+              {disponible
+                ? "No hay proyectos públicos disponibles."
+                : "No pudimos cargar los proyectos. Inténtalo más tarde."}
+            </p>
+          )}
+        </Card>
 
         {/* Documentos Públicos */}
-        <div className="rounded-3xl border border-outline-variant bg-surface-container-lowest p-8 shadow-sm">
+        <Card className="p-8 shadow-sm">
           <h2 className="font-headline-md text-2xl font-bold text-on-surface mb-6">
             Documentos y Reportes Públicos
           </h2>
@@ -104,17 +93,17 @@ export default function TransparenciaPage() {
                   <h3 className="font-bold text-body-lg text-on-surface">{doc.titulo}</h3>
                   <p className="text-body-sm text-on-surface-variant">{doc.nota}</p>
                 </div>
-                <button
-                  type="button"
-                  className="inline-flex items-center gap-2 rounded-xl border border-outline-variant px-4 py-2 text-label-md font-bold text-primary hover:bg-primary/5 transition-colors self-start sm:self-auto"
+                <Button
+                  href={`mailto:info@semta.org.bo?subject=${encodeURIComponent("Solicitud de documento: " + doc.titulo)}`}
+                  variant="outline"
+                  size="sm"
                 >
-                  <MaterialIcon name="download" className="text-[18px]" />
-                  Descargar PDF
-                </button>
+                  Solicitar documento
+                </Button>
               </div>
             ))}
           </div>
-        </div>
+        </Card>
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 "use client";
+import { ControlButton } from "@/components/ui/ControlButton";
 
 import { useState } from "react";
 import { casaSemtaFaq } from "@/data/casaSemta";
@@ -22,7 +23,7 @@ export default function CasaFaq() {
                 : "border-outline-variant bg-surface-container-lowest",
             )}
           >
-            <button
+            <ControlButton
               type="button"
               id={`faq-trigger-${i}`}
               aria-controls={`faq-panel-${i}`}
@@ -33,14 +34,12 @@ export default function CasaFaq() {
               <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary-container/15 text-primary">
                 <MaterialIcon name={faq.icono} className={faq.color} />
               </span>
-              <span className="flex-1 font-headline-sm text-on-surface">
-                {faq.pregunta}
-              </span>
+              <span className="flex-1 font-headline-sm text-on-surface">{faq.pregunta}</span>
               <MaterialIcon
                 name={open ? "expand_less" : "expand_more"}
                 className="text-on-surface-variant"
               />
-            </button>
+            </ControlButton>
             <div
               id={`faq-panel-${i}`}
               role="region"

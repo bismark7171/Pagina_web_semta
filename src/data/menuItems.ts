@@ -13,7 +13,14 @@ export const menuItems: INavItem[] = [
       { label: "Gobernanza de Mujeres", href: "/#liderazgo-mujeres" },
     ],
   },
-  { label: "Casa SEMTA", href: "/casa-semta" },
+  {
+    label: "Casa SEMTA",
+    href: "/casa-semta",
+    children: [
+      { label: "Nuestro Espacio", href: "/casa-semta" },
+      { label: "Reservar espacios", href: "/reservas" },
+    ],
+  },
   { label: "Biblioteca", href: "/biblioteca" },
   {
     label: "Formación",
@@ -25,12 +32,8 @@ export const menuItems: INavItem[] = [
     ],
   },
   {
-    label: "Comunidad",
+    label: "Noticias",
     href: "/noticias",
-    children: [
-      { label: "Noticias", href: "/noticias" },
-      { label: "Agenda de Talleres", href: "/agenda" },
-    ],
   },
   {
     label: "Nosotros",

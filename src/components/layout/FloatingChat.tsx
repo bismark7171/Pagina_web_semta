@@ -1,4 +1,5 @@
 "use client";
+import { ControlButton } from "@/components/ui/ControlButton";
 
 import React, { useState } from "react";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
@@ -21,14 +22,14 @@ export default function FloatingChat() {
               <span className="size-3 rounded-full bg-primary animate-pulse" />
               <p className="text-label-md font-bold text-on-surface">Atención SEMTA</p>
             </div>
-            <button
+            <ControlButton
               type="button"
               onClick={() => setIsOpen(false)}
               className="text-on-surface-variant hover:text-on-surface"
               aria-label="Cerrar chat"
             >
               <MaterialIcon name="close" className="text-[18px]" />
-            </button>
+            </ControlButton>
           </div>
 
           <p className="mt-3 text-body-xs text-on-surface-variant leading-relaxed">
@@ -48,14 +49,14 @@ export default function FloatingChat() {
         </div>
       )}
 
-      <button
+      <ControlButton
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Atención directa por WhatsApp"
         className="grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl transition-all duration-300 hover:scale-110 focus-visible:ring-4 focus-visible:ring-[#25D366]/40"
       >
         <MaterialIcon name={isOpen ? "close" : "chat"} className="text-[28px]" />
-      </button>
+      </ControlButton>
     </div>
   );
 }

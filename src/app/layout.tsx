@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { siteDetails } from "@/data/siteDetails";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/layout/BackToTop";
-import ChatWidget from "@/components/chat/ChatWidget";
-import SplashScreen from "@/components/layout/SplashScreen";
+
 import { ThemeProvider, ThemeScript } from "@/components/layout/ThemeProvider";
 import { ImageViewerProvider } from "@/components/ui/ImageViewerContext";
 import { Toaster } from "sonner";
+
+const bodyFont = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const displayFont = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteDetails.siteUrl),
@@ -38,7 +45,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className="scroll-smooth" suppressHydrationWarning>
+    <html
+      lang="es"
+      className={`${bodyFont.variable} ${displayFont.variable} scroll-smooth`}
+      suppressHydrationWarning
+    >
       <head>
         <ThemeScript />
       </head>
@@ -47,7 +58,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         suppressHydrationWarning
       >
         <ThemeProvider>
-          <SplashScreen />
           <ImageViewerProvider>
             <Header />
             <main id="main-content" className="flex-1">
@@ -55,7 +65,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </main>
             <Footer />
             <BackToTop />
-            <ChatWidget />
             <Toaster position="top-right" richColors />
           </ImageViewerProvider>
         </ThemeProvider>

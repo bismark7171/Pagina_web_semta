@@ -1,5 +1,6 @@
 "use server";
 
+import { allowPublicSubmission } from "@/lib/services/publicSubmissionLimit";
 import { getAdminDb, isFirebaseAdminConfigured } from "@/lib/firebase/admin";
 
 export async function enviarMensajeContacto(formData: {
@@ -10,22 +11,41 @@ export async function enviarMensajeContacto(formData: {
   mensaje: string;
 }) {
   try {
-    if (!formData.nombre || !formData.email || !formData.mensaje) {
+    const limits = { nombre: 150, email: 254, telefono: 50, asunto: 200, mensaje: 5000 };
+    if (
+      !formData ||
+      Object.entries(limits).some(([key, max]) => {
+        const value = formData[key as keyof typeof limits];
+        return typeof value !== "string" || value.length > max;
+      })
+    )
+      return { success: false, error: "Revisa los campos y la longitud del mensaje." };
+    const clean = {
+      nombre: formData.nombre.trim(),
+      email: formData.email.trim().toLowerCase(),
+      telefono: formData.telefono.trim(),
+      asunto: formData.asunto.trim(),
+      mensaje: formData.mensaje.trim(),
+    };
+    if (!clean.nombre || !clean.mensaje || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean.email)) {
       return { success: false, error: "Por favor, completa los campos requeridos." };
     }
 
     if (!isFirebaseAdminConfigured()) {
-      console.warn("Firebase Admin no está configurado. Simulando envío de mensaje.");
-      // Simulamos latencia
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      return { success: true };
+      return {
+        success: false,
+        error:
+          "No podemos recibir el mensaje en este momento. Conserva tus datos e inténtalo más tarde.",
+      };
     }
 
+    if (!allowPublicSubmission("contact"))
+      return { success: false, error: "Espera un minuto antes de volver a enviar." };
     const db = getAdminDb();
 
     // Guardar en la colección 'mensajes_contacto'
     await db.collection("mensajes_contacto").add({
-      ...formData,
+      ...clean,
       fechaEnvio: new Date().toISOString(),
       leido: false,
     });

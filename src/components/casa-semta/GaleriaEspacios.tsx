@@ -1,4 +1,5 @@
 "use client";
+import { ControlButton } from "@/components/ui/ControlButton";
 
 import { useState } from "react";
 import Image from "next/image";
@@ -16,7 +17,7 @@ export default function GaleriaEspacios({ fotos }: Props) {
   return (
     <>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:grid-rows-2">
-        <button
+        <ControlButton
           type="button"
           onClick={() => setIndice(0)}
           aria-label={`Ampliar foto: ${principal.alt}`}
@@ -30,9 +31,9 @@ export default function GaleriaEspacios({ fotos }: Props) {
             sizes="(min-width:768px) 50vw, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
-        </button>
+        </ControlButton>
         {grid.map((f, i) => (
-          <button
+          <ControlButton
             key={f.imagen}
             type="button"
             onClick={() => setIndice(i + 1)}
@@ -47,7 +48,7 @@ export default function GaleriaEspacios({ fotos }: Props) {
               sizes="(min-width:768px) 25vw, 50vw"
               className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
-          </button>
+          </ControlButton>
         ))}
       </div>
 
