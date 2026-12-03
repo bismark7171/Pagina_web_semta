@@ -5,7 +5,10 @@ import { ControlButton } from "@/components/ui/ControlButton";
 
 import { espaciosReserva } from "@/data/espaciosReserva";
 import React, { useState, useEffect, useRef } from "react";
-import { sendReservationMessage } from "@/lib/services/reservationChatService";
+import {
+  getReservationStatus,
+  sendReservationMessage,
+} from "@/lib/services/reservationChatService";
 import { uploadReceiptImage } from "@/lib/services/imageUploadService";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { useHumanActivity } from "@/hooks/useHumanActivity";
@@ -22,6 +25,11 @@ interface Message {
 const SUPABASE_URL =
   process.env.NEXT_PUBLIC_SUPABASE_URL || "https://fnhccximdgnovpijgdtz.supabase.co";
 const FUNCTION_URL = `${SUPABASE_URL}/functions/v1/chat-web`;
+const STATUS_URL = `${SUPABASE_URL}/functions/v1/estado-reserva`;
+// Reserva cuya decisión (aprobada/rechazada) ya se mostró en este navegador.
+const DECISION_SHOWN_KEY = "semta.web.reservation.decision";
+// Cada cuánto se consulta si el administrador ya decidió.
+const STATUS_POLL_MS = 20_000;
 
 export default function ReservasChatInterface() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -68,6 +76,44 @@ export default function ReservasChatInterface() {
         timestamp: new Date(),
       },
     ]);
+  }, []);
+
+  // Las reservas del chat web no tienen WhatsApp: cuando el administrador
+  // aprueba o rechaza, el chat lo avisa aquí. Se consulta cada 20 s solo con
+  // la pestaña visible y se detiene al mostrar la decisión.
+  useEffect(() => {
+    let active = true;
+    const check = async () => {
+      const reservation = reservationRef.current;
+      if (!reservation || document.visibilityState === "hidden") return;
+      try {
+        if (sessionStorage.getItem(DECISION_SHOWN_KEY) === reservation.reserva_id) return;
+      } catch {
+        /* Sin almacenamiento: puede repetirse el aviso tras recargar. */
+      }
+      try {
+        const status = await getReservationStatus(STATUS_URL, reservation);
+        if (!active || !status.final || !status.mensaje) return;
+        try {
+          sessionStorage.setItem(DECISION_SHOWN_KEY, reservation.reserva_id);
+        } catch {
+          /* ignorado */
+        }
+        setMessages((prev) => [
+          ...prev,
+          { role: "assistant", content: status.mensaje as string, timestamp: new Date() },
+        ]);
+        window.clearInterval(timer);
+      } catch {
+        /* Sin red o error temporal: se reintenta en el siguiente ciclo. */
+      }
+    };
+    const timer = window.setInterval(check, STATUS_POLL_MS);
+    void check();
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
   }, []);
 
   useEffect(() => {

@@ -59,16 +59,22 @@ describe("chat de reservas: contrato del comprobante", () => {
 
   it("recupera la reserva al recargar la pestaña", async () => {
     sessionStorage.setItem("semta.web.reservation", JSON.stringify(credentials));
-    vi.mocked(fetch)
-      .mockResolvedValueOnce(json({ secure_url: imageUrl }))
-      .mockResolvedValueOnce(json({ reply: "Recibido" }));
+    // Al recargar, el chat también consulta el estado de la reserva guardada:
+    // se responde según la URL, sin depender del orden de las llamadas.
+    vi.mocked(fetch).mockImplementation(async (url) => {
+      const destino = String(url);
+      if (destino.includes("estado-reserva")) {
+        return json({ estado: "verificacion_pendiente", final: false, mensaje: null });
+      }
+      if (destino.includes("chat-web")) return json({ reply: "Recibido" });
+      return json({ secure_url: imageUrl });
+    });
     const { container } = render(<ReservasChatInterface />);
     selectImage(container);
     send();
     await screen.findByText("Recibido");
-    expect(JSON.parse(vi.mocked(fetch).mock.calls[1][1]!.body as string)).toMatchObject(
-      credentials,
-    );
+    const envio = vi.mocked(fetch).mock.calls.find(([url]) => String(url).includes("chat-web"))!;
+    expect(JSON.parse(envio[1]!.body as string)).toMatchObject(credentials);
   });
 
   it("evita solicitudes duplicadas mientras espera al servidor", async () => {
