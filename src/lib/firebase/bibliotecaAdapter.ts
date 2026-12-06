@@ -3,7 +3,7 @@
  * Transforma documentos FirestoreLibro al formato unificado ILibro de la UI.
  */
 
-import type { FirestoreLibro } from "./adminBibliotecaService";
+import type { FirestoreLibro } from "./bibliotecaService";
 import type { ILibro } from "@/types";
 import { normalizeImageUrl } from "@/lib/images";
 
