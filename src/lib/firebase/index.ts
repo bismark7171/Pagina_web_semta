@@ -61,3 +61,7 @@ export { getLibrosPublicos, getLibroById, getLibrosPorCategoria } from "./biblio
 
 // Servicio genérico de datos públicos (para cualquier colección)
 export { getPublicDocuments, getPublicDocumentById } from "./publicDataService";
+
+// Métricas de impacto (conteos en tiempo real)
+export { getMetricasImpacto, formatearMetrica } from "./metricsService";
+export type { MetricasImpacto } from "./metricsService";

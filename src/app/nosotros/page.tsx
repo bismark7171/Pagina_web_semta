@@ -4,6 +4,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { nosotrosData, trayectoria, valores, indicadoresInstitucionales } from "@/data/nosotros";
 import { Card } from "@/components/ui/Card";
+import { getMetricasImpacto, formatearMetrica } from "@/lib/firebase/metricsService";
 
 export const metadata: Metadata = {
   title: "Nosotros · Trayectoria y Equipo",
@@ -11,7 +12,44 @@ export const metadata: Metadata = {
     "Más de cuatro décadas acompañando a comunidades campesinas e indígenas de Bolivia en soberanía alimentaria, agua y tecnologías apropiadas.",
 };
 
-export default function NosotrosPage() {
+// ISR: regenerar métricas cada 60 segundos
+export const revalidate = 60;
+
+export default async function NosotrosPage() {
+  // ✅ Obtener métricas reales de Firestore
+  const metricas = await getMetricasImpacto();
+
+  // Construir indicadores con datos reales
+  const indicadoresReales = [
+    {
+      icono: "schedule",
+      valor: "42",
+      label: "Años de servicio",
+      detalle: "Fundada en La Paz en 1982",
+    },
+    {
+      icono: "location_city",
+      valor: formatearMetrica(metricas.totalMunicipios),
+      label: "Municipios",
+      detalle: "Con proyectos activos",
+    },
+    {
+      icono: "assignment",
+      valor: formatearMetrica(metricas.totalProyectos),
+      label: "Proyectos",
+      detalle: "Públicos registrados",
+    },
+    {
+      icono: "groups",
+      valor: metricas.totalFamiliasBeneficiadas
+        ? formatearMetrica(metricas.totalFamiliasBeneficiadas, true)
+        : indicadoresInstitucionales[3].valor, // Fallback al valor estático
+      label: "Familias",
+      detalle: metricas.totalFamiliasBeneficiadas
+        ? "Beneficiadas directamente"
+        : indicadoresInstitucionales[3].detalle,
+    },
+  ];
   return (
     <div className="bg-background">
       {/* Hero institucional */}
@@ -131,7 +169,7 @@ export default function NosotrosPage() {
       <section className="py-16 bg-surface-container-low border-y border-outline-variant">
         <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
-            {indicadoresInstitucionales.map((ind) => (
+            {indicadoresReales.map((ind) => (
               <div
                 key={ind.label}
                 className="text-center p-6 rounded-2xl bg-surface-container-lowest border border-outline-variant"
