@@ -54,3 +54,10 @@ export {
   getConfigSitio,
   adminGetConfigSitio,
 } from "./configWebService";
+
+// Biblioteca (libros públicos)
+export type { FirestoreLibro } from "./bibliotecaService";
+export { getLibrosPublicos, getLibroById, getLibrosPorCategoria } from "./bibliotecaService";
+
+// Servicio genérico de datos públicos (para cualquier colección)
+export { getPublicDocuments, getPublicDocumentById } from "./publicDataService";
