@@ -41,6 +41,8 @@ export default function ReservasChatInterface() {
   const [sessionId] = useState(
     () => `session_${Date.now()}_${Math.random().toString(36).slice(2)}`,
   );
+  // Datos ya dichos por el cliente: el servidor no guarda la conversación.
+  const datosRef = useRef<unknown>(undefined);
   const reservationRef = useRef<{ reserva_id: string; receipt_token: string } | null>(null);
   const sendingRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
@@ -205,6 +207,8 @@ export default function ReservasChatInterface() {
         },
       };
 
+      if (!imageUrl && datosRef.current) payload.datos_previos = datosRef.current;
+
       if (imageUrl) {
         payload.imageUrl = imageUrl;
         Object.assign(payload, reservationRef.current);
@@ -221,6 +225,9 @@ export default function ReservasChatInterface() {
           /* Se conserva en memoria durante esta sesión. */
         }
       }
+
+      if (typeof data.reserva_id === "string") datosRef.current = undefined;
+      else if (data.datos) datosRef.current = data.datos;
 
       // Mensaje del asistente — incluye el QR si el agente lo devuelve
       const assistantMessage: Message = {

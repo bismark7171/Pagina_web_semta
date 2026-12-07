@@ -49,6 +49,24 @@ describe("chat de reservas: contrato del comprobante", () => {
     expect(JSON.parse(sessionStorage.getItem("semta.web.reservation")!)).toEqual(credentials);
   });
 
+  it("devuelve en el siguiente mensaje los datos ya dichos", async () => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(json({ reply: "Faltan datos", datos: { nombre: "Ana" } }))
+      .mockResolvedValueOnce(json({ reply: "Faltan fechas", datos: { nombre: "Ana" } }));
+    render(<ReservasChatInterface />);
+    const escribir = (value: string) => {
+      fireEvent.change(screen.getByPlaceholderText("Escribe tu mensaje..."), { target: { value } });
+      send();
+    };
+    escribir("Soy Ana");
+    await screen.findByText("Faltan datos");
+    escribir("10 personas");
+    await screen.findByText("Faltan fechas");
+    const body = (i: number) => JSON.parse(vi.mocked(fetch).mock.calls[i][1]!.body as string);
+    expect(body(0).datos_previos).toBeUndefined();
+    expect(body(1).datos_previos).toEqual({ nombre: "Ana" });
+  });
+
   it("impide subir imágenes sin haber identificado una reserva", async () => {
     const { container } = render(<ReservasChatInterface />);
     selectImage(container);
