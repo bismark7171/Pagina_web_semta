@@ -9,6 +9,7 @@ import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import { useTheme } from "@/components/layout/ThemeProvider";
 import { MobileDrawer } from "@/components/layout/MobileDrawer";
+import { NavDropdown } from "@/components/layout/NavDropdown";
 import { menuItems } from "@/data/menuItems";
 import { cn } from "@/lib/utils";
 
@@ -93,89 +94,19 @@ export default function Header() {
 
             if (hasChildren) {
               return (
-                <div
+                <NavDropdown
                   key={item.label}
-                  className="relative group"
-                  onMouseEnter={() => setActiveDropdown(item.label)}
-                  onMouseLeave={(event) => {
-                    if (!event.currentTarget.contains(document.activeElement))
-                      setActiveDropdown(null);
-                  }}
-                  onBlur={(event) => {
-                    if (!event.currentTarget.contains(event.relatedTarget as Node | null))
-                      setActiveDropdown(null);
-                  }}
-                  onKeyDown={(event) => {
-                    if (event.key === "Escape") {
-                      event.preventDefault();
-                      setActiveDropdown(null);
-                      event.currentTarget.querySelector<HTMLAnchorElement>("a")?.focus();
-                    }
-                  }}
-                >
-                  <Link
-                    href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href)}
-                    className={cn(
-                      "flex items-center gap-1 px-3 py-2 text-label-md font-semibold rounded-xl transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                      isCurrentActive
-                        ? "text-primary bg-primary/10 font-bold"
-                        : "text-on-surface hover:text-primary hover:bg-surface-container",
-                    )}
-                    aria-expanded={isDropdownOpen}
-                    onKeyDown={(event) => {
-                      if (event.key === "ArrowDown" || event.key === " ") {
-                        event.preventDefault();
-                        const group = event.currentTarget.parentElement;
-                        setActiveDropdown(item.label);
-                        requestAnimationFrame(() =>
-                          group?.querySelector<HTMLAnchorElement>("[data-submenu] a")?.focus(),
-                        );
-                      }
-                    }}
-                  >
-                    <span>{item.label}</span>
-                    <MaterialIcon
-                      name="keyboard_arrow_down"
-                      className={cn(
-                        "text-[18px] transition-transform duration-200",
-                        isDropdownOpen && "rotate-180",
-                      )}
-                    />
-                  </Link>
-
-                  {/* Menú desplegable con opciones múltiples */}
-                  {isDropdownOpen && (
-                    <div data-submenu className="absolute left-0 top-full z-50 mt-1 pt-1">
-                      <div className="w-64 rounded-2xl border border-outline-variant bg-surface-container-lowest p-2 shadow-xl backdrop-blur-md animate-in fade-in slide-in-from-top-2 duration-150">
-                        {item.children!.map((sub) => {
-                          const isSubActive = isMatch(sub.href);
-                          return (
-                            <Link
-                              key={sub.label}
-                              href={sub.href}
-                              onClick={(e) => handleNavClick(e, sub.href)}
-                              className={cn(
-                                "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-body-sm font-medium transition-colors",
-                                isSubActive
-                                  ? "bg-primary text-on-primary font-semibold shadow-sm"
-                                  : "text-on-surface hover:bg-surface-container hover:text-primary",
-                              )}
-                            >
-                              <span>{sub.label}</span>
-                              {isSubActive && (
-                                <MaterialIcon
-                                  name="chevron_right"
-                                  className="text-[18px] opacity-80"
-                                />
-                              )}
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-                </div>
+                  item={item}
+                  isOpen={isDropdownOpen}
+                  onOpenChange={(open) =>
+                    setActiveDropdown((current) =>
+                      open ? item.label : current === item.label ? null : current,
+                    )
+                  }
+                  isCurrentActive={Boolean(isCurrentActive)}
+                  isMatch={isMatch}
+                  onNavigate={handleNavClick}
+                />
               );
             }
 
