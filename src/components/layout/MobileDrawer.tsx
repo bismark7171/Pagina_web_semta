@@ -145,7 +145,8 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
                 <div className="mt-auto flex flex-col gap-3 border-t border-outline-variant px-6 py-5">
                   <Button
                     href={headerLogin.href}
-                    variant="outline"
+                    target={headerLogin.target}
+                    variant="primary"
                     icono="login"
                     className="w-full"
                     onClick={onClose}

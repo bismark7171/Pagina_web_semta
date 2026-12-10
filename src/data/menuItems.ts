@@ -47,8 +47,10 @@ export const menuItems: INavItem[] = [
 
 /** Acceso al sistema central de SEMTA (app de administración). Una sola fuente para barra y menú móvil. */
 export const headerLogin = {
-  label: "Ingresar",
+  label: "Iniciar sesión",
   href: process.env.NEXT_PUBLIC_SISTEMA_LOGIN_URL || "https://semta-f5c29.web.app/login",
+  /** El sistema central es otra aplicación: se abre en pestaña nueva. */
+  target: "_blank" as const,
 };
 
 export const headerCta = {

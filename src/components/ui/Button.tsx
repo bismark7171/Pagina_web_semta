@@ -16,6 +16,8 @@ export interface ButtonProps extends Omit<
   variant?: ButtonVariant;
   size?: ButtonSize;
   href?: string;
+  /** Solo con href: p. ej. "_blank" para abrir en otra pestaña (agrega rel seguro). */
+  target?: React.HTMLAttributeAnchorTarget;
   icono?: string;
   iconRight?: string;
   children?: React.ReactNode;
@@ -43,6 +45,7 @@ export function Button({
   variant = "primary",
   size = "md",
   href,
+  target,
   icono,
   iconRight,
   children,
@@ -73,6 +76,8 @@ export function Button({
         href={href}
         className={classes}
         onClick={onClick}
+        target={target}
+        rel={target === "_blank" ? "noopener noreferrer" : undefined}
         aria-label={props["aria-label"]}
         title={props.title}
       >

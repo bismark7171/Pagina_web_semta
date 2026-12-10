@@ -106,6 +106,8 @@ describe("acceso al sistema central", () => {
     render(<Header />);
     const login = screen.getByRole("link", { name: headerLogin.label });
     expect(login).toHaveAttribute("href", headerLogin.href);
+    expect(login).toHaveAttribute("target", "_blank");
+    expect(login).toHaveAttribute("rel", expect.stringContaining("noopener"));
     expect(headerLogin.href).toMatch(/^https:\/\/.+\/login$/);
   });
 });

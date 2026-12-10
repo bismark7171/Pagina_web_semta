@@ -86,7 +86,7 @@ export function NavDropdown({
         href={item.href}
         onClick={(e) => onNavigate(e, item.href)}
         className={cn(
-          "flex items-center gap-1 px-3 py-2 text-label-md font-semibold rounded-xl transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary",
+          "flex items-center gap-1 px-2 py-2 text-label-md font-semibold rounded-xl transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary",
           isCurrentActive
             ? "text-primary bg-primary/10 font-bold"
             : "text-on-surface hover:text-primary hover:bg-surface-container",

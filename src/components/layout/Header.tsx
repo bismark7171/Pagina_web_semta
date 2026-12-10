@@ -116,7 +116,7 @@ export default function Header() {
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
                 className={cn(
-                  "px-3 py-2 text-label-md font-semibold rounded-xl transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                  "px-2 py-2 text-label-md font-semibold rounded-xl transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary",
                   isCurrentActive
                     ? "text-primary bg-primary/10 font-bold"
                     : "text-on-surface hover:text-primary hover:bg-surface-container",
@@ -141,14 +141,14 @@ export default function Header() {
 
           <Button
             href={headerLogin.href}
-            variant="outline"
+            target={headerLogin.target}
+            variant="primary"
             size="sm"
             icono="login"
-            aria-label={headerLogin.label}
-            title="Ingresar al sistema central de SEMTA"
             className="hidden sm:inline-flex"
-          />
-          {/* Solo ícono: el contenedor tiene ancho tope y así la barra nunca se desborda */}
+          >
+            {headerLogin.label}
+          </Button>
 
           <Button
             href="/contacto"
