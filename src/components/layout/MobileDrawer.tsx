@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { Button } from "@/components/ui/Button";
-import { menuItems, headerCta } from "@/data/menuItems";
+import { menuItems, headerCta, headerLogin } from "@/data/menuItems";
 
 export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const pathname = usePathname();
@@ -142,7 +142,16 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
                   })}
                 </nav>
 
-                <div className="mt-auto border-t border-outline-variant px-6 py-5">
+                <div className="mt-auto flex flex-col gap-3 border-t border-outline-variant px-6 py-5">
+                  <Button
+                    href={headerLogin.href}
+                    variant="outline"
+                    icono="login"
+                    className="w-full"
+                    onClick={onClose}
+                  >
+                    {headerLogin.label}
+                  </Button>
                   <Button href={headerCta.href} icono="mail" className="w-full" onClick={onClose}>
                     {headerCta.label}
                   </Button>

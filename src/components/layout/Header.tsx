@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { useTheme } from "@/components/layout/ThemeProvider";
 import { MobileDrawer } from "@/components/layout/MobileDrawer";
 import { NavDropdown } from "@/components/layout/NavDropdown";
-import { menuItems } from "@/data/menuItems";
+import { menuItems, headerLogin } from "@/data/menuItems";
 import { cn } from "@/lib/utils";
 
 export default function Header() {
@@ -129,7 +129,7 @@ export default function Header() {
         </nav>
 
         {/* Acciones */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           {/* Theme Toggle */}
           <ControlButton
             onClick={toggleTheme}
@@ -138,6 +138,17 @@ export default function Header() {
           >
             <MaterialIcon name={theme === "light" ? "dark_mode" : "light_mode"} />
           </ControlButton>
+
+          <Button
+            href={headerLogin.href}
+            variant="outline"
+            size="sm"
+            icono="login"
+            aria-label={headerLogin.label}
+            title="Ingresar al sistema central de SEMTA"
+            className="hidden sm:inline-flex"
+          />
+          {/* Solo ícono: el contenedor tiene ancho tope y así la barra nunca se desborda */}
 
           <Button
             href="/contacto"

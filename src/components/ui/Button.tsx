@@ -69,7 +69,13 @@ export function Button({
 
   if (href) {
     return (
-      <Link href={href} className={classes} onClick={onClick}>
+      <Link
+        href={href}
+        className={classes}
+        onClick={onClick}
+        aria-label={props["aria-label"]}
+        title={props.title}
+      >
         {content}
       </Link>
     );

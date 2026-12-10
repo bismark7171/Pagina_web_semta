@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import userEvent from "@testing-library/user-event";
 import Header from "@/components/layout/Header";
 import { NAV_DROPDOWN_CLOSE_DELAY_MS } from "@/components/layout/NavDropdown";
-import { menuItems } from "@/data/menuItems";
+import { menuItems, headerLogin } from "@/data/menuItems";
 
 it("abre el menú móvil real y lo cierra con Escape", async () => {
   render(<Header />);
@@ -98,5 +98,14 @@ describe("submenús de escritorio (todos los ítems con hijos)", () => {
     fireEvent.mouseEnter(linkB.parentElement as HTMLElement);
     expect(linkB).toHaveAttribute("aria-expanded", "true");
     expect(linkA).toHaveAttribute("aria-expanded", "false");
+  });
+});
+
+describe("acceso al sistema central", () => {
+  it("la barra tiene un botón Ingresar que apunta al login del sistema", () => {
+    render(<Header />);
+    const login = screen.getByRole("link", { name: headerLogin.label });
+    expect(login).toHaveAttribute("href", headerLogin.href);
+    expect(headerLogin.href).toMatch(/^https:\/\/.+\/login$/);
   });
 });
