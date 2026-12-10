@@ -1,6 +1,6 @@
 "use client";
 
-import { SearchInput } from "@/components/ui/SearchInput";
+import { FilterToolbar } from "@/components/ui/FilterToolbar";
 import { SelectField } from "@/components/ui/FormFields";
 import { Button } from "@/components/ui/Button";
 import { useState } from "react";
@@ -48,51 +48,56 @@ export default function BibliotecaCatalog({ libros }: { libros: ILibro[] }) {
 
   return (
     <>
-      {/* Buscador y Filtros */}
+      {/* Buscador y Filtros (barra global compartida con Proyectos) */}
       <section className="bg-background py-8 border-b border-outline-variant/30">
         <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
-          <div className="mx-auto max-w-3xl space-y-4">
-            <SearchInput
-              aria-label="Buscar libros"
-              placeholder="Buscar por título, autor, o palabra clave..."
-              value={searchTerm}
-              onValueChange={setSearchTerm}
-              clearLabel="Borrar búsqueda"
-            />
-
-            {/* Dropdowns de Filtro */}
-            <div className="flex flex-col sm:flex-row gap-3">
-              <SelectField
-                aria-label="Filtrar por categoría"
-                value={selectedCategory}
-                onChange={(event) => setSelectedCategory(event.target.value)}
-              >
-                <option value="">Todas las categorías</option>
-                {categorias.map((category) => (
-                  <option key={category} value={category}>
-                    {category}
-                  </option>
-                ))}
-              </SelectField>
-              <SelectField
-                aria-label="Filtrar por año"
-                value={selectedYear}
-                onChange={(event) => setSelectedYear(event.target.value)}
-              >
-                <option value="">Todos los años</option>
-                {anios.map((year) => (
-                  <option key={year} value={year}>
-                    {year}
-                  </option>
-                ))}
-              </SelectField>
-              {isSearching && (
-                <Button onClick={clearFilters} variant="outline" icono="filter_alt_off">
+          <FilterToolbar
+            searchLabel="Buscar libros"
+            searchPlaceholder="Buscar por título, autor, o palabra clave..."
+            clearLabel="Borrar búsqueda"
+            query={searchTerm}
+            onQueryChange={setSearchTerm}
+            count={`${isSearching ? filteredLibros.length : libros.length} documento${(isSearching ? filteredLibros.length : libros.length) !== 1 ? "s" : ""}`}
+            filters={
+              <>
+                <div className="w-full sm:w-auto">
+                  <SelectField
+                    aria-label="Filtrar por categoría"
+                    value={selectedCategory}
+                    onChange={(event) => setSelectedCategory(event.target.value)}
+                  >
+                    <option value="">Todas las categorías</option>
+                    {categorias.map((category) => (
+                      <option key={category} value={category}>
+                        {category}
+                      </option>
+                    ))}
+                  </SelectField>
+                </div>
+                <div className="w-full sm:w-auto">
+                  <SelectField
+                    aria-label="Filtrar por año"
+                    value={selectedYear}
+                    onChange={(event) => setSelectedYear(event.target.value)}
+                  >
+                    <option value="">Todos los años</option>
+                    {anios.map((year) => (
+                      <option key={year} value={year}>
+                        {year}
+                      </option>
+                    ))}
+                  </SelectField>
+                </div>
+              </>
+            }
+            footer={
+              isSearching ? (
+                <Button size="sm" onClick={clearFilters} variant="outline" icono="filter_alt_off">
                   Limpiar
                 </Button>
-              )}
-            </div>
-          </div>
+              ) : undefined
+            }
+          />
         </div>
       </section>
 

@@ -1,5 +1,5 @@
 "use client";
-import { SearchInput } from "@/components/ui/SearchInput";
+import { FilterToolbar } from "@/components/ui/FilterToolbar";
 import { SelectField } from "@/components/ui/FormFields";
 import { Button } from "@/components/ui/Button";
 import { tiposProyecto, municipiosProyecto } from "@/data/projects";
@@ -23,19 +23,15 @@ export default function ProjectsFilter({
 }: Props) {
   const countText = `${total} proyecto${total !== 1 ? "s" : ""} encontrado${total !== 1 ? "s" : ""}`;
   return (
-    <div className="flex flex-col gap-6 rounded-3xl border border-outline-variant bg-surface-container-lowest p-6 shadow-sm">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        {/* Campo de búsqueda */}
-        <SearchInput
-          containerClassName="flex-1"
-          aria-label="Buscar proyectos"
-          value={filtros.busqueda}
-          onValueChange={(busqueda) => onChange({ ...filtros, busqueda })}
-          placeholder="Buscar proyecto por nombre, cooperante o palabra clave..."
-        />
-
-        {/* Selects de Tipo y Municipio */}
-        <div className="flex flex-wrap items-center gap-3">
+    <FilterToolbar
+      searchLabel="Buscar proyectos"
+      searchPlaceholder="Buscar proyecto por nombre, cooperante o palabra clave..."
+      clearLabel="Limpiar búsqueda"
+      query={filtros.busqueda}
+      onQueryChange={(busqueda) => onChange({ ...filtros, busqueda })}
+      count={countText}
+      filters={
+        <>
           <div className="w-full sm:w-auto">
             <label htmlFor="select-tipo" className="sr-only">
               Filtrar por tipo
@@ -54,7 +50,6 @@ export default function ProjectsFilter({
               ))}
             </SelectField>
           </div>
-
           <div className="w-full sm:w-auto">
             <label htmlFor="select-municipio" className="sr-only">
               Filtrar por municipio
@@ -73,12 +68,10 @@ export default function ProjectsFilter({
               ))}
             </SelectField>
           </div>
-        </div>
-      </div>
-
-      {/* Botones de filtro por Estado y contador */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-outline-variant/60 pt-4">
-        <div className="flex flex-wrap items-center gap-2">
+        </>
+      }
+      footer={
+        <>
           <span className="text-label-sm font-medium text-on-surface-variant mr-1">Estado:</span>
           {ESTADOS.map((est) => {
             const active = filtros.estado === est;
@@ -94,10 +87,8 @@ export default function ProjectsFilter({
               </Button>
             );
           })}
-        </div>
-
-        <div className="text-label-md font-semibold text-primary">{countText}</div>
-      </div>
-    </div>
+        </>
+      }
+    />
   );
 }

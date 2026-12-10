@@ -22,6 +22,7 @@ export { CanvasCropper } from "./CanvasCropper";
 export { TiltCard } from "./TiltCard";
 
 export { SearchInput } from "./SearchInput";
+export { FilterToolbar } from "./FilterToolbar";
 export { TextInput, SelectField, TextArea } from "./FormFields";
 export { IconButton } from "./IconButton";
 export { ControlButton } from "./ControlButton";
