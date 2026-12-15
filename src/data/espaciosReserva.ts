@@ -1,24 +1,26 @@
-/** Oferta de espacios de la Casa de Campo SEMTA Achocalla; otros usos se consultan con el equipo. */
+/** Oferta de espacios de la Casa de Campo SEMTA Achocalla. Datos reales del documento institucional. */
 export const espaciosReserva = [
   {
-    clave: "auditorio",
+    clave: "salon_principal",
     icono: "event_seat",
-    nombre: "Auditorio principal",
-    capacidad: "150 personas",
-    detalle: "Para congresos, asambleas y eventos institucionales de gran formato.",
+    nombre: "Salón principal",
+    capacidad: "160 personas",
+    detalle:
+      "Para congresos, asambleas y eventos de gran formato. Disponible todos los días del año.",
   },
   {
     clave: "sala",
     icono: "door_front",
     nombre: "Salas modulares",
-    capacidad: "35–80 personas · 5 salas disponibles",
-    detalle: "Salones para talleres, cursos y reuniones de trabajo (35, 35, 50 y 80 personas).",
+    capacidad: "35–80 personas · 4 salas disponibles",
+    detalle: "Salones para talleres, cursos y reuniones (1 × 80, 1 × 50, 2 × 35 personas).",
   },
   {
     clave: "hospedaje",
     icono: "hotel",
     nombre: "Hospedaje",
-    capacidad: "~120 personas",
-    detalle: "Bloques de literas (damas/varones) y cabañas para 2, 3, 4 y 5 personas.",
+    capacidad: "110 personas",
+    detalle:
+      "Bloques de literas (damas/varones) y cabañas con baño privado. Bs 50 por persona/noche.",
   },
 ];

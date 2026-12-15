@@ -38,11 +38,11 @@ export const callouts: CalloutItem[] = [
     icono: "cottage",
     chip: "Hospedaje & Eventos",
     descripcion:
-      "Central de Capacitación y Experimentación Agroecológica en el Valle de Achocalla, La Paz: 6 salas, hospedaje para ~120 personas y tienda agroecológica.",
+      "Infraestructura demostrativa fundada en 1986 en el Valle de Achocalla (3600 msnm), a 30 km de La Paz. 5 salas, 110 plazas de hospedaje, comedor y 3 hectáreas naturales.",
     checks: [
-      "6 salas y auditorio para 35 a 150 personas",
-      "Hospedaje en bloques de literas y cabañas familiares (~120 plazas)",
-      "Comedor para 120–130 personas con alimentación agroecológica",
+      "5 salas para 35 a 160 personas · disponible todos los días del año",
+      "110 plazas en bloques de literas y cabañas con baño privado",
+      "Vista panorámica al Illimani · canchas y senderos en 3 hectáreas",
     ],
     botones: [
       { text: "Conocer la Central Achocalla", path: "/casa-semta", tipo: "primary" },
