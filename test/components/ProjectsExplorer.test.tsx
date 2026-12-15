@@ -164,12 +164,25 @@ describe("ProjectsExplorer — renderizado inicial", () => {
     expect(container).toBeTruthy();
   });
 
-  it("muestra todas las cards al inicio (sin filtros)", () => {
+  it("muestra los primeros 3 proyectos al inicio y botón Ver todos (sin filtros)", async () => {
+    const user = userEvent.setup();
     render(<ProjectsExplorer projects={proyectosMock} />);
-    // Cada card muestra su título
+
+    // Los 3 primeros proyectos del mock deben estar visibles
     expect(screen.getByText(/Cosecha de Agua en Batallas/i)).toBeInTheDocument();
     expect(screen.getByText(/Bioinsumos Agroecológicos Achacachi/i)).toBeInTheDocument();
     expect(screen.getByText(/Bombeo Solar Patacamaya/i)).toBeInTheDocument();
+
+    // Los restantes NO deben estar aún visibles
+    expect(screen.queryByText(/Liderazgo Mujeres Tiwanaku/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Restauración Bofedales Colomi/i)).not.toBeInTheDocument();
+
+    // Debe existir el botón "Ver todos"
+    const botonVerTodos = screen.getByRole("button", { name: /Ver todos los proyectos/i });
+    expect(botonVerTodos).toBeInTheDocument();
+
+    // Al hacer clic se muestran todos
+    await user.click(botonVerTodos);
     expect(screen.getByText(/Liderazgo Mujeres Tiwanaku/i)).toBeInTheDocument();
     expect(screen.getByText(/Restauración Bofedales Colomi/i)).toBeInTheDocument();
   });
