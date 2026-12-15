@@ -34,19 +34,19 @@ export const callouts: CalloutItem[] = [
     ],
   },
   {
-    titulo: "Casa SEMTA: Espacio de Hospedaje y Encuentros",
+    titulo: "Casa de Campo SEMTA Achocalla: Hospedaje y Encuentros",
     icono: "cottage",
     chip: "Hospedaje & Eventos",
     descripcion:
-      "Alojamiento sostenible, auditorio equipado y áreas verdes en Sopocachi (La Paz) para talleres, investigadores y delegaciones.",
+      "Central de Capacitación y Experimentación Agroecológica en el Valle de Achocalla, La Paz: 6 salas, hospedaje para ~120 personas y tienda agroecológica.",
     checks: [
-      "Habitaciones confortables en zona residencial céntrica",
-      "Salas para conferencias, talleres y asambleas institucionales",
-      "Comedor con alimentación saludable e ingredientes agroecológicos",
+      "6 salas y auditorio para 35 a 150 personas",
+      "Hospedaje en bloques de literas y cabañas familiares (~120 plazas)",
+      "Comedor para 120–130 personas con alimentación agroecológica",
     ],
     botones: [
-      { text: "Conocer Casa SEMTA", path: "/casa-semta", tipo: "primary" },
-      { text: "Reservar sala", path: "/reservas", tipo: "ghost" },
+      { text: "Conocer la Central Achocalla", path: "/casa-semta", tipo: "primary" },
+      { text: "Reservar espacio", path: "/reservas", tipo: "ghost" },
     ],
   },
 ];

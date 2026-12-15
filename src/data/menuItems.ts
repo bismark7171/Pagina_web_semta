@@ -14,10 +14,10 @@ export const menuItems: INavItem[] = [
     ],
   },
   {
-    label: "Casa SEMTA",
+    label: "Casa de Campo Achocalla",
     href: "/casa-semta",
     children: [
-      { label: "Nuestro Espacio", href: "/casa-semta" },
+      { label: "Central Achocalla", href: "/casa-semta" },
       { label: "Reservar espacios", href: "/reservas" },
     ],
   },

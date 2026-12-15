@@ -31,6 +31,9 @@ export default function ProjectsExplorer({
   const [requestedTipo, setRequestedTipo] = useState(initialTipo);
   const [municipioFilter, setMunicipioFilter] = useState<string>("");
   const [selectedProject, setSelectedProject] = useState<IProject | null>(null);
+  // Cuántos proyectos mostrar cuando no hay filtros activos
+  const INICIAL = 3;
+  const [visibles, setVisibles] = useState(INICIAL);
 
   // Tipos únicos
   const tipos = useMemo(() => {
@@ -66,19 +69,9 @@ export default function ProjectsExplorer({
   // Filtrado
   const filtered = useMemo(() => {
     return allProjects.filter((p) => {
-      // Estado
-      if (estadoFilter !== "Todos" && p.estado !== estadoFilter) {
-        return false;
-      }
-      // Tipo
-      if (tipoFilter && p.tipo !== tipoFilter) {
-        return false;
-      }
-      // Municipio
-      if (municipioFilter && p.municipio !== municipioFilter) {
-        return false;
-      }
-      // Búsqueda
+      if (estadoFilter !== "Todos" && p.estado !== estadoFilter) return false;
+      if (tipoFilter && p.tipo !== tipoFilter) return false;
+      if (municipioFilter && p.municipio !== municipioFilter) return false;
       if (search.trim()) {
         const q = search.toLowerCase();
         const haystack = [
@@ -94,30 +87,40 @@ export default function ProjectsExplorer({
           .filter(Boolean)
           .join(" ")
           .toLowerCase();
-
-        if (!haystack.includes(q)) {
-          return false;
-        }
+        if (!haystack.includes(q)) return false;
       }
       return true;
     });
   }, [allProjects, estadoFilter, tipoFilter, municipioFilter, search]);
+
+  // ¿Hay algún filtro activo? → mostrar todos los resultados sin límite
+  const hayFiltros =
+    search.trim() !== "" || estadoFilter !== "Todos" || tipoFilter !== "" || municipioFilter !== "";
+
+  // Reset visibles cuando cambian los filtros
+  useEffect(() => {
+    setVisibles(INICIAL);
+  }, [search, estadoFilter, tipoFilter, municipioFilter]);
+
+  const proyectosVisibles = hayFiltros ? filtered : filtered.slice(0, visibles);
+  const hayMas = !hayFiltros && filtered.length > visibles;
 
   const handleResetFilters = () => {
     setSearch("");
     setEstadoFilter("Todos");
     setTipoFilter("");
     setMunicipioFilter("");
+    setVisibles(INICIAL);
   };
 
   const gallery = useMemo(
     () =>
-      filtered.map((project) => ({
+      proyectosVisibles.map((project) => ({
         imagen: project.imagen,
         alt: project.alt || project.titulo,
         caption: `${project.titulo} - ${project.municipio}`,
       })),
-    [filtered],
+    [proyectosVisibles],
   );
   return (
     <div className="space-y-8">
@@ -159,17 +162,33 @@ export default function ProjectsExplorer({
           </div>
         </div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((proj, idx) => (
-            <ProjectCard
-              key={proj.id}
-              project={proj}
-              onOpen={() => setSelectedProject(proj)}
-              gallery={gallery}
-              galleryIndex={idx}
-            />
-          ))}
-        </div>
+        <>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {proyectosVisibles.map((proj, idx) => (
+              <ProjectCard
+                key={proj.id}
+                project={proj}
+                onOpen={() => setSelectedProject(proj)}
+                gallery={gallery}
+                galleryIndex={idx}
+              />
+            ))}
+          </div>
+
+          {/* Botón "Ver más" — solo cuando no hay filtros y quedan proyectos ocultos */}
+          {hayMas && (
+            <div className="flex justify-center pt-4">
+              <Button
+                variant="outline"
+                size="md"
+                icono="expand_more"
+                onClick={() => setVisibles(filtered.length)}
+              >
+                Ver todos los proyectos ({filtered.length})
+              </Button>
+            </div>
+          )}
+        </>
       )}
 
       {/* Modal de Detalle / Ficha Técnica */}

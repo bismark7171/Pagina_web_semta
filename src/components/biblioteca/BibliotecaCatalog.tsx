@@ -9,14 +9,18 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import type { ILibro } from "@/types";
 
+// Máximo visible por sección sin filtros activos
+const INICIAL = 3;
+
 export default function BibliotecaCatalog({ libros }: { libros: ILibro[] }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedYear, setSelectedYear] = useState("");
+  const [verTodosDestacados, setVerTodosDestacados] = useState(false);
+  const [verTodosCatalogo, setVerTodosCatalogo] = useState(false);
 
   const term = searchTerm.toLowerCase().trim();
 
-  // Extract unique categories and years for filters
   const categorias = Array.from(new Set(libros.map((l) => l.categoria).filter(Boolean))).sort();
   const anios = Array.from(new Set(libros.map((l) => l.gestion).filter(Boolean))).sort(
     (a, b) => Number(b) - Number(a),
@@ -24,7 +28,6 @@ export default function BibliotecaCatalog({ libros }: { libros: ILibro[] }) {
 
   const isSearching = term !== "" || selectedCategory !== "" || selectedYear !== "";
 
-  // Filtrado
   const filteredLibros = libros.filter((l) => {
     const matchText =
       !term ||
@@ -33,12 +36,15 @@ export default function BibliotecaCatalog({ libros }: { libros: ILibro[] }) {
         .includes(term);
     const matchCategory = !selectedCategory || l.categoria === selectedCategory;
     const matchYear = !selectedYear || l.gestion === selectedYear;
-
     return matchText && matchCategory && matchYear;
   });
 
   const destacados = libros.filter((l) => l.esDestacado);
   const catalogo = libros.filter((l) => !l.esDestacado);
+
+  // Slices con límite
+  const destacadosVisibles = verTodosDestacados ? destacados : destacados.slice(0, INICIAL);
+  const catalogoVisible = verTodosCatalogo ? catalogo : catalogo.slice(0, INICIAL);
 
   const clearFilters = () => {
     setSearchTerm("");
@@ -135,16 +141,28 @@ export default function BibliotecaCatalog({ libros }: { libros: ILibro[] }) {
       ) : (
         /* Vista por defecto cuando no hay búsqueda */
         <>
-          {/* Destacados */}
           {destacados.length > 0 && (
             <section className="bg-background py-16">
               <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
                 <SectionLabel icono="star">Destacados</SectionLabel>
                 <div className="mt-8 grid gap-6 md:grid-cols-2">
-                  {destacados.map((libro) => (
+                  {destacadosVisibles.map((libro) => (
                     <DocumentoCard key={libro.id} libro={libro} destacado />
                   ))}
                 </div>
+                {/* Ver más destacados */}
+                {!verTodosDestacados && destacados.length > INICIAL && (
+                  <div className="flex justify-center pt-6">
+                    <Button
+                      variant="outline"
+                      size="md"
+                      icono="expand_more"
+                      onClick={() => setVerTodosDestacados(true)}
+                    >
+                      Ver todos los destacados ({destacados.length})
+                    </Button>
+                  </div>
+                )}
               </div>
             </section>
           )}
@@ -168,11 +186,25 @@ export default function BibliotecaCatalog({ libros }: { libros: ILibro[] }) {
               </div>
 
               {catalogo.length > 0 ? (
-                <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {catalogo.map((libro) => (
-                    <DocumentoCard key={libro.id} libro={libro} />
-                  ))}
-                </div>
+                <>
+                  <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {catalogoVisible.map((libro) => (
+                      <DocumentoCard key={libro.id} libro={libro} />
+                    ))}
+                  </div>
+                  {!verTodosCatalogo && catalogo.length > INICIAL && (
+                    <div className="flex justify-center pt-6">
+                      <Button
+                        variant="outline"
+                        size="md"
+                        icono="expand_more"
+                        onClick={() => setVerTodosCatalogo(true)}
+                      >
+                        Ver todos los documentos ({catalogo.length})
+                      </Button>
+                    </div>
+                  )}
+                </>
               ) : (
                 // Si todos son destacados, mostrar todos igual en grilla
                 <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
