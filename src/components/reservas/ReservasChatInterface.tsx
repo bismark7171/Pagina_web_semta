@@ -31,7 +31,13 @@ const DECISION_SHOWN_KEY = "semta.web.reservation.decision";
 // Cada cuánto se consulta si el administrador ya decidió.
 const STATUS_POLL_MS = 20_000;
 
-export default function ReservasChatInterface() {
+export default function ReservasChatInterface({
+  espacios = espaciosReserva,
+}: {
+  /** Espacios vigentes según SEMTA. */
+  espacios?: ReadonlyArray<{ nombre: string }>;
+}) {
+  const espaciosIniciales = useRef(espacios);
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputText, setInputText] = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -72,7 +78,7 @@ export default function ReservasChatInterface() {
         role: "assistant",
         content:
           "¡Hola! ¿Qué espacio necesitas?\n\n" +
-          espaciosReserva.map((espacio) => `• ${espacio.nombre}`).join("\n") +
+          espaciosIniciales.current.map((espacio) => `• ${espacio.nombre}`).join("\n") +
           "\n\n" +
           "Indica fecha y número de personas.",
         timestamp: new Date(),

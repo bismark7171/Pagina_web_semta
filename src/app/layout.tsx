@@ -43,6 +43,9 @@ export const metadata: Metadata = {
   },
 };
 
+// El pie muestra contacto y redes editables en SEMTA: regenerar cada 60 s en todas las páginas.
+export const revalidate = 60;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html

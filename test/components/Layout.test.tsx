@@ -15,6 +15,7 @@ import { headerCta } from "@/data/menuItems";
 
 vi.mock("@/lib/firebase", () => ({
   adminGetConfigSitio: vi.fn().mockResolvedValue({ contacto: null, redes: null }),
+  getConfigSitio: vi.fn().mockResolvedValue({ contacto: null, redes: null }),
 }));
 
 describe("Header", () => {

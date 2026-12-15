@@ -3,8 +3,7 @@ import ContactoForm from "@/components/forms/ContactoForm";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 
-import { footerContact } from "@/data/footer";
-import { getConfigContacto } from "@/lib/firebase";
+import { getSiteConfig, numeroWhatsApp } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "Contacto y Ubicación",
@@ -16,9 +15,7 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 export default async function ContactoPage() {
-  // Leer configuración dinámica desde Firebase
-  const configContacto = await getConfigContacto();
-  const contacto = configContacto || footerContact;
+  const { contacto } = await getSiteConfig();
   return (
     <div className="py-16 bg-background min-h-screen">
       <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
@@ -101,7 +98,7 @@ export default async function ContactoPage() {
                 </div>
               </div>
               <a
-                href={`https://wa.me/${(contacto.whatsapp || contacto.telefono).replace(/[^0-9]/g, "")}?text=Hola%20SEMTA,%20tengo%20una%20consulta`}
+                href={`https://wa.me/${numeroWhatsApp(contacto)}?text=Hola%20SEMTA,%20tengo%20una%20consulta`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-label-md font-bold text-white hover:bg-primary/90 transition-colors"

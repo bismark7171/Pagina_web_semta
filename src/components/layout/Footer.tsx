@@ -2,35 +2,15 @@ import React from "react";
 import Link from "next/link";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { Logo } from "@/components/ui/Logo";
-import { footerColumns, footerContact, footerSocials } from "@/data/footer";
+import { footerColumns } from "@/data/footer";
 import { siteDetails } from "@/data/siteDetails";
 import NewsletterForm from "./NewsletterForm";
-import { adminGetConfigSitio } from "@/lib/firebase";
+import { getSiteConfig } from "@/lib/siteConfig";
 
 export default async function Footer() {
   const currentYear = new Date().getFullYear();
 
-  // Admin SDK — consistente con ISR en todas las páginas
-  const { contacto, redes } = await adminGetConfigSitio();
-
-  // Usar config dinámica o fallback a datos estáticos
-  const contactoFinal = contacto || footerContact;
-
-  // Construir array de redes sociales activas desde config dinámica
-  const redesFinales = redes
-    ? ([
-        redes.facebook.activo && { name: "Facebook", href: redes.facebook.url, icon: "facebook" },
-        redes.twitter.activo && { name: "Twitter / X", href: redes.twitter.url, icon: "x" },
-        redes.youtube.activo && { name: "YouTube", href: redes.youtube.url, icon: "youtube" },
-        redes.instagram.activo && {
-          name: "Instagram",
-          href: redes.instagram.url,
-          icon: "instagram",
-        },
-        redes.linkedin.activo && { name: "LinkedIn", href: redes.linkedin.url, icon: "linkedin" },
-        redes.tiktok.activo && { name: "TikTok", href: redes.tiktok.url, icon: "tiktok" },
-      ].filter(Boolean) as Array<{ name: string; href: string; icon: string }>)
-    : footerSocials;
+  const { contacto, redes } = await getSiteConfig();
 
   return (
     <footer className="border-t border-bosque bg-bosque text-white transition-colors">
@@ -47,25 +27,27 @@ export default async function Footer() {
               <p className="flex items-center gap-2">
                 <MaterialIcon name="place" className="text-[18px] text-primary-fixed" />
                 <span>
-                  {contactoFinal.direccion}
-                  {contactoFinal.ciudad ? `, ${contactoFinal.ciudad}` : ""}
+                  {contacto.direccion}
+                  {contacto.ciudad ? `, ${contacto.ciudad}` : ""}
                 </span>
               </p>
               <p className="flex items-center gap-2">
                 <MaterialIcon name="phone" className="text-[18px] text-primary-fixed" />
-                <span>{contactoFinal.telefono}</span>
+                <span>{contacto.telefono}</span>
               </p>
               <p className="flex items-center gap-2">
                 <MaterialIcon name="mail" className="text-[18px] text-primary-fixed" />
-                <span>{contactoFinal.email}</span>
+                <span>{contacto.email}</span>
               </p>
             </div>
 
             <div className="flex gap-4 pt-2">
-              {redesFinales.map((social) => (
+              {redes.map((social) => (
                 <Link
                   key={social.name}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex size-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-primary-fixed hover:text-bosque"
                   aria-label={`Visitar nuestro ${social.name}`}
                 >

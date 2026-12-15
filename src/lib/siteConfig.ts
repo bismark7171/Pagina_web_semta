@@ -1,0 +1,68 @@
+/**
+ * Única fuente de contacto y redes del sitio. Se administran en SEMTA
+ * (Configuración web) y se guardan en Firestore `configuracion_sitio`.
+ *
+ * Lee con Admin SDK; si el servidor no tiene credenciales o falla, usa la
+ * lectura pública. Los datos estáticos solo cubren campos vacíos.
+ */
+import { adminGetConfigSitio, getConfigSitio } from "@/lib/firebase";
+import { footerContact } from "@/data/footer";
+import type { ConfigContacto, ConfigRedesSociales } from "@/lib/firebase/configWebService";
+
+export interface SiteSocial {
+  name: string;
+  href: string;
+  icon: string;
+}
+
+export interface SiteConfig {
+  contacto: ConfigContacto;
+  redes: SiteSocial[];
+}
+
+const REDES = [
+  ["facebook", "Facebook", "facebook"],
+  ["twitter", "Twitter / X", "x"],
+  ["youtube", "YouTube", "youtube"],
+  ["instagram", "Instagram", "instagram"],
+  ["linkedin", "LinkedIn", "linkedin"],
+  ["tiktok", "TikTok", "tiktok"],
+] as const;
+
+const CONTACTO_BASE: ConfigContacto = {
+  telefono: "",
+  whatsapp: "",
+  email: "",
+  direccion: "",
+  ciudad: "",
+  horario: "",
+  mapaUrl: "",
+  ...footerContact,
+};
+
+/** Solo redes activas y con enlace real: nunca se publica un "#". */
+function redesActivas(redes: ConfigRedesSociales | null): SiteSocial[] {
+  if (!redes) return [];
+  return REDES.flatMap(([key, name, icon]) => {
+    const red = redes[key];
+    const href = red?.url?.trim() ?? "";
+    return red?.activo && /^https?:\/\//i.test(href) ? [{ name, href, icon }] : [];
+  });
+}
+
+export async function getSiteConfig(): Promise<SiteConfig> {
+  let { contacto, redes } = await adminGetConfigSitio();
+  if (!contacto || !redes) {
+    const publica = await getConfigSitio();
+    contacto = contacto ?? publica.contacto;
+    redes = redes ?? publica.redes;
+  }
+
+  const conValor = Object.fromEntries(Object.entries(contacto ?? {}).filter(([, v]) => v));
+  return { contacto: { ...CONTACTO_BASE, ...conValor }, redes: redesActivas(redes) };
+}
+
+/** Número para enlaces wa.me (solo dígitos). */
+export function numeroWhatsApp(contacto: ConfigContacto): string {
+  return (contacto.whatsapp || contacto.telefono).replace(/\D/g, "");
+}

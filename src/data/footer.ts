@@ -44,20 +44,12 @@ export const footerContact: Pick<
   email: "info@semta.org.bo",
 };
 
-export const footerSocials = [
-  { name: "Facebook", href: "#", icon: "facebook" },
-  { name: "Twitter / X", href: "#", icon: "x" },
-  { name: "YouTube", href: "#", icon: "youtube" },
-  { name: "Instagram", href: "#", icon: "instagram" },
-];
-
 export const footerData = {
   heading: "SEMTA - Servicios Múltiples de Tecnologías Apropiadas",
   subheading:
     "Organización no gubernamental boliviana sin fines de lucro con Personería Jurídica reconocida. Trabajamos desde 1980 junto a comunidades andinas y valles en agroecología, microriego y tecnologías apropiadas.",
   columns: footerColumns,
   contact: footerContact,
-  socials: footerSocials,
 };
 
 export default footerColumns;

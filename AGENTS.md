@@ -28,3 +28,15 @@
 - El catálogo mantiene revalidación de 60s; nombres de municipios/cooperantes/tipos se consultan en servidor con caché de 1h.
 - Contacto y boletín solo confirman éxito si finaliza la persistencia; si Firebase Admin no está configurado, devuelven error recuperable.
 - `/reservas` ofrece el chat del agente; `/reservar` envía solicitud de contacto sin confirmar reserva.
+
+# Flujo de Trabajo en 4 Fases (Orquestación)
+
+Para tareas que toquen más de un archivo o código desconocido, usa este orden y delega:
+1. **Explorador** (`explorer`): mapea con `codegraph_codegraph_explore` y devuelve solo un resumen con rutas/líneas.
+2. **Arquitecto** (agente principal u `orchestrator`): define plan, riesgos y archivos exactos; pide confirmación antes de cambios grandes.
+3. **Implementador** (`implementer`): ejecuta el plan aprobado sin salirse del alcance.
+4. **Revisor** (`reviewer`): valida `git diff`, typecheck, lint y tests antes de cerrar.
+
+- Atajos: `/orquestar <tarea>`, `/explorar <tema>`, `/revisar`.
+- Memoria persistente: lee `docs/MEMORIA_PROYECTO.md` al iniciar tareas complejas y actualízala con decisiones/bugs confirmados.
+- Prohibido: lecturas masivas sin objetivo, repetir comandos fallidos a ciegas o cargar reglas que no apliquen.

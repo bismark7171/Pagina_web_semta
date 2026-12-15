@@ -5,13 +5,14 @@ import { DisclosureSection } from "@/components/ui/DisclosureSection";
 import ContactoForm from "@/components/forms/ContactoForm";
 import ReservasChatInterface from "@/components/reservas/ReservasChatInterface";
 import EspacioCard from "@/components/casa-semta/EspacioCard";
-import { espaciosReserva } from "@/data/espaciosReserva";
+import { getEspacios } from "@/lib/tarifas";
 export const metadata: Metadata = {
   title: "Reservar un espacio · Casa SEMTA",
   description:
     "Consulta disponibilidad de auditorio, salas y hospedaje. SEMTA revisará tu solicitud antes de confirmar la reserva.",
 };
-export default function ReservasPage() {
+export default async function ReservasPage() {
+  const espacios = await getEspacios();
   return (
     <>
       <PageHero
@@ -31,12 +32,12 @@ export default function ReservasPage() {
       <section className="bg-background py-8 sm:py-12">
         <div className="mx-auto w-full max-w-container-semta space-y-5 px-gutter-mobile sm:px-gutter-desktop">
           <div id="asistente" className="mx-auto max-w-3xl scroll-mt-24">
-            <ReservasChatInterface />
+            <ReservasChatInterface espacios={espacios} />
           </div>
           <div className="mx-auto max-w-3xl space-y-4">
             <DisclosureSection id="espacios" title="Ver espacios disponibles">
               <div className="grid gap-4 lg:grid-cols-3">
-                {espaciosReserva.map((espacio) => (
+                {espacios.map((espacio) => (
                   <EspacioCard key={espacio.nombre} espacio={espacio} />
                 ))}
               </div>
