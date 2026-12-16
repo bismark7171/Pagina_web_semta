@@ -25,7 +25,7 @@ describe("GlobalBackground", () => {
     const { container } = render(<GlobalBackground />);
     const layer = container.firstElementChild as HTMLElement;
     expect(layer).toHaveAttribute("aria-hidden", "true");
-    expect(layer.style.getPropertyValue("--site-bg-image")).toBe('url("/fondo-global.webp")');
+    expect(layer.style.backgroundImage).toContain("fondo-global.webp");
   });
 
   it("no renderiza nada si el fondo global está desactivado", () => {

@@ -53,39 +53,39 @@ describe("Lightbox — GaleriaEspacios", () => {
     const { container } = render(<GaleriaEspacios fotos={dosFotos} />);
     expect(container).toBeTruthy();
     expect(screen.getAllByRole("button").length).toBe(2);
-    expect(screen.getAllByLabelText(/Ampliar foto:/).length).toBe(2);
+    expect(screen.getAllByLabelText(/Ver imagen ampliada:/).length).toBe(2);
   });
 
   it("abre el dialogo al tocar una foto", () => {
     render(<GaleriaEspacios fotos={dosFotos} />);
     fireEvent.click(screen.getAllByRole("button")[0]);
-    expect(screen.getByLabelText("Imagen 1 de 2")).toBeInTheDocument();
+    expect(screen.getByText("1 / 2")).toBeInTheDocument();
   });
 
   it("avanza y retrocede entre imágenes", () => {
     render(<GaleriaEspacios fotos={dosFotos} />);
     fireEvent.click(screen.getAllByRole("button")[1]);
-    expect(screen.getByLabelText("Imagen 2 de 2")).toBeInTheDocument();
+    expect(screen.getByText("2 / 2")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByLabelText("Imagen anterior"));
-    expect(screen.getByLabelText("Imagen 1 de 2")).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText("Foto anterior"));
+    expect(screen.getByText("1 / 2")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByLabelText("Imagen siguiente"));
-    expect(screen.getByLabelText("Imagen 2 de 2")).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText("Foto siguiente"));
+    expect(screen.getByText("2 / 2")).toBeInTheDocument();
   });
 
   it("cierra con Escape", () => {
     render(<GaleriaEspacios fotos={dosFotos} />);
     fireEvent.click(screen.getAllByRole("button")[0]);
-    expect(screen.getByLabelText("Imagen 1 de 2")).toBeInTheDocument();
+    expect(screen.getByText("1 / 2")).toBeInTheDocument();
     fireEvent.keyDown(window, { key: "Escape" });
-    expect(screen.queryByLabelText("Imagen 1 de 2")).not.toBeInTheDocument();
+    expect(screen.queryByText("1 / 2")).not.toBeInTheDocument();
   });
 
   it("usa las fotos reales de Casa SEMTA sin errores", () => {
     const { container } = render(<GaleriaEspacios fotos={casaSemtaPhotogrid} />);
     fireEvent.click(screen.getAllByRole("button")[4]);
-    expect(screen.getByLabelText(`Imagen 5 de ${casaSemtaPhotogrid.length}`)).toBeInTheDocument();
+    expect(screen.getByText(`5 / ${casaSemtaPhotogrid.length}`)).toBeInTheDocument();
     expect(container).toBeTruthy();
   });
 });
@@ -94,7 +94,7 @@ describe("PhotoEssay — galería fotográfica", () => {
   it("muestra la foto destacada y las secundarias", () => {
     render(<PhotoEssay />);
     expect(screen.getByText(/Cosechando la lluvia/)).toBeInTheDocument();
-    expect(screen.getAllByLabelText(/Ampliar foto:/).length).toBeGreaterThanOrEqual(5);
+    expect(screen.getAllByLabelText(/Ver imagen ampliada:/).length).toBeGreaterThanOrEqual(5);
   });
 
   it("enlaza a las crónicas de noticias", () => {

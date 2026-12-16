@@ -11,7 +11,12 @@ describe("Organización de los recorridos públicos", () => {
     render(<NoticiasInstitucionales completo />);
     for (const noticia of noticias) {
       expect(screen.getByRole("heading", { name: noticia.titulo })).toBeInTheDocument();
-      expect(screen.getByText(noticia.resumen)).toBeInTheDocument();
+      if (noticia.contenido?.length) {
+        // El artículo completo reemplaza al resumen en la vista pública.
+        expect(screen.getByText(noticia.contenido[0])).toBeInTheDocument();
+      } else {
+        expect(screen.getByText(noticia.resumen)).toBeInTheDocument();
+      }
     }
     expect(screen.queryByRole("link", { name: "Explorar noticias" })).toBeNull();
   });
@@ -23,7 +28,7 @@ describe("Organización de los recorridos públicos", () => {
     expect(screen.queryByRole("link", { name: "Registrarme" })).toBeNull();
   });
   it("ofrece una entrada de reservas en Casa y mantiene visibles las funciones de Formación", () => {
-    const casa = menuItems.find((item) => item.label === "Casa de Campo Achocalla")!;
+    const casa = menuItems.find((item) => item.label === "Casa SEMTA")!;
     expect(casa.children?.map((item) => item.href)).toEqual(["/casa-semta", "/reservas"]);
     const links = menuItems.flatMap((item) => [
       item.href,
