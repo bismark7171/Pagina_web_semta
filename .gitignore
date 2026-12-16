@@ -52,3 +52,7 @@ next-env.d.ts
 # IA Local Context & Graph
 .codegraph/
 .claudeignore
+
+# Documentos de referencia — no van al repositorio
+"documentos de mejoras"/
+documentos\ de\ mejoras/

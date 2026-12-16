@@ -10,7 +10,7 @@ import { useImageViewer } from "@/components/ui";
 import { useCarousel } from "@/hooks/useCarousel";
 import { cn } from "@/lib/utils";
 
-const DURATION = 9000;
+const DURATION = 7000;
 
 // Variants para el reveal escalonado del texto (línea por línea)
 const containerVariants = {

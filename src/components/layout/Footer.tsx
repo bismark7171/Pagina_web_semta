@@ -44,18 +44,31 @@ export default async function Footer() {
               {siteDetails.siteDescription}
             </p>
 
-            {/* Mapa embebido OpenStreetMap — gratis, sin API key */}
-            <div className="overflow-hidden rounded-xl border border-white/10">
+            {/* Mapa — clic abre Google Maps, sin textos técnicos */}
+            <a
+              href={mapLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative block overflow-hidden rounded-xl border border-white/10 transition-opacity hover:opacity-90"
+              aria-label="Ver ubicación en Google Maps"
+            >
               <iframe
-                src={mapSrc}
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d951.5!2d-68.165!3d-16.610!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTbCsDM2JzM2LjAiUyA2OMKwMDknNTQuMCJX!5e0!3m2!1ses!2sbo!4v1234567890"
                 width="100%"
                 height="140"
                 loading="lazy"
-                title="Ubicación SEMTA en el mapa"
-                className="block w-full"
+                title="Ubicación SEMTA"
+                className="block w-full pointer-events-none"
                 style={{ border: 0 }}
+                allowFullScreen={false}
               />
-            </div>
+              {/* Overlay para bloquear interacción con el iframe y mostrar solo el mapa */}
+              <div className="absolute inset-0 flex items-end justify-end p-2">
+                <span className="rounded-full bg-black/60 px-2.5 py-1 text-label-xs text-white backdrop-blur-sm">
+                  Ver en Google Maps ↗
+                </span>
+              </div>
+            </a>
 
             <div className="space-y-2 text-body-xs text-white/80">
               <p className="flex items-start gap-2">
