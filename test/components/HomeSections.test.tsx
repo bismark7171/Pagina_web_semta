@@ -35,18 +35,18 @@ describe("HeroSlider", () => {
     // Click en el dot (último elemento con ese label, fuera de la barra md).
     const dots = screen.getAllByLabelText("Ir al slide 2");
     fireEvent.click(dots[dots.length - 1]);
-    // El contador muestra el slide actual: "02 — 03"
-    expect(screen.getByText(/02 — 03/)).toBeInTheDocument();
+    // El contador muestra el slide actual
+    expect(screen.getByText(/02 \/ 03/)).toBeInTheDocument();
   });
 
   it("avanza de slide automáticamente", () => {
     vi.useFakeTimers();
     render(<HeroSlider />);
-    expect(screen.getByText(/01 — 03/)).toBeInTheDocument();
+    expect(screen.getByText(/01 \/ 03/)).toBeInTheDocument();
     act(() => {
       vi.advanceTimersByTime(9000);
     });
-    expect(screen.getByText(/02 — 03/)).toBeInTheDocument();
+    expect(screen.getByText(/02 \/ 03/)).toBeInTheDocument();
     vi.useRealTimers();
   });
 });
@@ -108,17 +108,17 @@ describe("HomeNoticias", () => {
 
   it("muestra un enlace a /noticias", () => {
     render(<HomeNoticias />);
-    const enlace = screen.getByText("Explorar noticias").closest("a");
+    const enlace = screen.getByText(/Ver todas las noticias/i).closest("a");
     expect(enlace).not.toBeNull();
     expect(enlace).toHaveAttribute("href", "/noticias");
   });
 
-  it("muestra solo las 3 noticias más recientes", () => {
+  it("muestra las noticias más recientes en el home", () => {
     render(<HomeNoticias />);
-    expect(screen.getByText(/Custodios de Semillas/)).toBeInTheDocument();
-    expect(screen.getByText(/atajados familiares/)).toBeInTheDocument();
-    // La más antigua (walipinis, 2024-12-05) no debe aparecer.
-    expect(screen.queryByText(/walipinis/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/defensoras ambientales/i)).toBeInTheDocument();
+    expect(screen.getByText(/productos saludables/i)).toBeInTheDocument();
+    // La más antigua no debe aparecer en el home.
+    expect(screen.queryByText(/atajados familiares/i)).not.toBeInTheDocument();
   });
 });
 

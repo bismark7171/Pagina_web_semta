@@ -1,11 +1,10 @@
 import { Card } from "@/components/ui/Card";
 import type { Metadata } from "next";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { transparenciaDocs } from "@/data/transparencia";
-
 import EstadoBar from "@/components/transparencia/EstadoBar";
 import { getProyectosPublicos } from "@/lib/firebase/projectService";
 import { Button } from "@/components/ui/Button";
+import SectionHero from "@/components/ui/SectionHero";
 
 export const metadata: Metadata = {
   title: "Transparencia y Rendición Pública de Cuentas",
@@ -22,7 +21,6 @@ export default async function TransparenciaPage() {
   } catch {
     disponible = false;
   }
-  // Calcular distribución de estados de proyectos
   const distribucion: Record<string, number> = {};
   projects.forEach((p) => {
     const estado = p.estado || "Sin estado";
@@ -30,20 +28,14 @@ export default async function TransparenciaPage() {
   });
 
   return (
-    <div className="py-16 bg-background min-h-screen">
-      <div className="mx-auto w-full max-w-container-semta px-gutter-desktop space-y-16">
-        <div className="text-center max-w-3xl mx-auto">
-          <SectionLabel icono="verified_user">Rendición Institucional</SectionLabel>
-          <h1 className="mt-3 font-headline-xl text-3xl sm:text-4xl text-on-surface font-extrabold">
-            Transparencia y <span className="text-primary">Rendición de Cuentas</span>
-          </h1>
-          <p className="mt-4 text-body-md text-on-surface-variant leading-relaxed">
-            Nuestra labor se fundamenta en la honestidad y la probidad técnica. Ponemos a
-            disposición pública nuestros estados financieros auditados, memorias institucionales y
-            mecanismos de control social.
-          </p>
-        </div>
-
+    <div className="min-h-screen bg-background">
+      <SectionHero
+        icono="verified_user"
+        etiqueta="Rendición Institucional"
+        titulo="Transparencia y Rendición de Cuentas"
+        descripcion="Nuestra labor se fundamenta en la honestidad y la probidad técnica. Estados financieros auditados, memorias institucionales y mecanismos de control social."
+      />
+      <div className="mx-auto w-full max-w-container-semta px-gutter-desktop py-16 space-y-16">
         {/* KPIs */}
         <p className="text-body-sm text-on-surface-variant">
           Los indicadores financieros deben consultarse junto con los documentos institucionales que

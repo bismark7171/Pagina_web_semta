@@ -1,13 +1,13 @@
 "use client";
 import { ControlButton } from "@/components/ui/ControlButton";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { heroSlides } from "@/data/heroSlides";
 import { Button } from "@/components/ui/Button";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { useImageViewer } from "@/components/ui";
+import { useCarousel } from "@/hooks/useCarousel";
 import { cn } from "@/lib/utils";
 
 const DURATION = 9000;
@@ -28,11 +28,21 @@ const itemVariants = {
 };
 
 export default function HeroSlider() {
-  const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [playing, setPlaying] = useState(true);
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useReducedMotion() ?? false;
   const { openViewer } = useImageViewer();
+  const {
+    index: current,
+    goTo,
+    paused,
+    pause,
+    resume,
+  } = useCarousel({
+    length: heroSlides.length,
+    intervalMs: DURATION,
+    autoPlay: true,
+    loop: true,
+    reducedMotion,
+  });
 
   const handleOpenViewer = () => {
     openViewer({
@@ -45,23 +55,17 @@ export default function HeroSlider() {
     });
   };
 
-  useEffect(() => {
-    if (paused || !playing || reducedMotion) return;
-    const id = window.setInterval(() => setCurrent((c) => (c + 1) % heroSlides.length), DURATION);
-    return () => window.clearInterval(id);
-  }, [paused, playing, reducedMotion]);
-
-  const slide = heroSlides[current];
+  const slide = heroSlides[current]!;
 
   return (
     <section
       className="relative min-h-[92vh] overflow-hidden bg-bosque"
       style={{ position: "relative" }}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
+      onMouseEnter={pause}
+      onMouseLeave={resume}
+      onFocusCapture={pause}
       onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false);
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) resume();
       }}
     >
       {/* ── Imagen con efecto Ken Burns ─────────────────────────────────── */}
@@ -173,7 +177,7 @@ export default function HeroSlider() {
                 <ControlButton
                   key={i}
                   type="button"
-                  onClick={() => setCurrent(i)}
+                  onClick={() => goTo(i)}
                   aria-label={`Ir al slide ${i + 1}`}
                   className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-white/30"
                 >
@@ -200,7 +204,7 @@ export default function HeroSlider() {
                   <ControlButton
                     key={i}
                     type="button"
-                    onClick={() => setCurrent(i)}
+                    onClick={() => goTo(i)}
                     aria-label={`Ir al slide ${i + 1}`}
                     className={cn(
                       "size-2.5 rounded-full transition-all",
@@ -209,18 +213,10 @@ export default function HeroSlider() {
                   />
                 ))}
               </div>
-              <span className="ml-2 font-label-md text-white/70">
-                {(current + 1).toString().padStart(2, "0")} —{" "}
+              <span className="ml-2 font-label-md text-white/70" aria-hidden="true">
+                {(current + 1).toString().padStart(2, "0")} /{" "}
                 {heroSlides.length.toString().padStart(2, "0")}
               </span>
-              <ControlButton
-                type="button"
-                onClick={() => setPlaying((value) => !value)}
-                aria-label={playing ? "Pausar carrusel" : "Reanudar carrusel"}
-                className="min-h-11 rounded-full border border-white/30 px-3 text-label-sm text-white motion-reduce:hidden"
-              >
-                {playing ? "Pausar" : "Reanudar"}
-              </ControlButton>
             </div>
 
             {/* Scroll indicator — flecha pulsante */}
@@ -258,11 +254,11 @@ export default function HeroSlider() {
               <ControlButton
                 type="button"
                 onClick={handleOpenViewer}
-                aria-label="Ampliar fotografía con zoom y recorte"
+                aria-label="Ver imagen ampliada"
                 className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-label-xs font-semibold text-white/90 transition-colors hover:bg-white/25"
               >
                 <MaterialIcon name="zoom_in" className="text-[16px] text-primary-fixed" />
-                <span>Ampliar imagen</span>
+                <span>Ver imagen</span>
               </ControlButton>
             </div>
           </div>

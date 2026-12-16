@@ -142,7 +142,7 @@ export default function Header() {
           <Button
             href={headerLogin.href}
             target={headerLogin.target}
-            variant="primary"
+            variant="outline"
             size="sm"
             icono="login"
             className="hidden sm:inline-flex"

@@ -1,6 +1,14 @@
 /**
  * src/data/noticias.ts
  * Artículos y noticias institucionales de SEMTA.
+ *
+ * FASE 1: contenido estático con artículos reales.
+ * FASE 2 (pendiente): el equipo desde SEMTA central pega un link →
+ *   el sistema jala el contenido automáticamente desde Firebase.
+ *
+ * contenido[]: párrafos del artículo — se muestran directamente en /noticias
+ *   sin que el usuario tenga que salir de la página.
+ * Si contenido está vacío o ausente → solo se muestra el resumen.
  */
 
 export interface NoticiaItem {
@@ -11,52 +19,54 @@ export interface NoticiaItem {
   fecha: string; // ISO YYYY-MM-DD
   imagen: string;
   alt: string;
+  urlExterna?: string; // Fuente original (solo para atribución)
+  fuente?: string; // Nombre del medio externo
+  contenido?: string[]; // Párrafos completos del artículo
 }
 
 export const noticias: NoticiaItem[] = [
   {
-    id: "noticia-feria-semillas-2025",
-    titulo: "Encuentro Regional de Custodios de Semillas Nativas reúne a más de 20 comunidades",
+    id: "noticia-mujeres-escazu-2026",
+    titulo:
+      "Más de 20 defensoras ambientales se capacitan en herramientas legales bajo el Acuerdo de Escazú",
     resumen:
-      "Agricultoras y agricultores de Batallas, Achacachi y Tiwanaku intercambiaron más de 80 variedades nativas de papa, quinua y tarwi, fortaleciendo la soberanía alimentaria.",
-    categoria: "Biodiversidad",
-    fecha: "2025-03-28",
+      "Mujeres defensoras de derechos ambientales de La Paz, Potosí y Oruro participaron en un taller impulsado por SEMTA y LIDEMA para fortalecer sus herramientas legales frente a vulneraciones ambientales.",
+    categoria: "Gobernanza de Mujeres",
+    fecha: "2026-02-20",
     imagen:
-      "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=1200&q=80",
-    alt: "Feria comunitaria de intercambio de semillas nativas en el altiplano",
+      "https://sumandovoces.com.bo/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-20-at-09.58.39.jpeg",
+    alt: "Mujeres defensoras del medio ambiente en taller de capacitación legal - Foto: Sumando Voces",
+    urlExterna:
+      "https://sumandovoces.com.bo/mas-de-20-defensoras-ambientales-se-capacitan-en-herramientas-legales-y-de-proteccion-bajo-el-acuerdo-de-escazu/",
+    fuente: "Sumando Voces",
+    contenido: [
+      'Más de 20 mujeres defensoras de derechos ambientales de La Paz, Potosí y Oruro participaron en un taller de capacitación orientado a fortalecer sus herramientas legales y mecanismos de protección, en el marco del proyecto "Mujeres por Escazú en Bolivia: defensoras indígenas y rurales por la igualdad de género y la justicia ambiental".',
+      "La iniciativa busca equipar a las participantes con conocimientos jurídicos y una ruta crítica clara para encaminar denuncias por vulneraciones ambientales dentro del marco normativo boliviano, informó Daniel Poca, director de SEMTA.",
+      '"El objetivo principal es munirlas de herramientas legales y orientar cómo deben proceder cuando enfrentan afectaciones, para que esas vulneraciones sean canalizadas correctamente por la vía normativa y legal", explicó Poca.',
+      "Uno de los ejes centrales fue la socialización del Acuerdo de Escazú, tratado regional ratificado por Bolivia que garantiza el acceso a la información ambiental, la participación pública en la toma de decisiones y la protección de personas defensoras del medio ambiente.",
+      "El proyecto es ejecutado de manera conjunta por la Liga de Defensa del Medio Ambiente (LIDEMA) y SEMTA, con financiamiento del Gran Ducado de Luxembourg y el respaldo de ONU Mujeres. El proceso continuará en Cochabamba y concluirá en Santa Cruz, con el objetivo de capacitar a 60 mujeres en el eje central del país.",
+    ],
   },
   {
-    id: "noticia-cosecha-agua-mitigacion",
-    titulo: "Finaliza con éxito la instalación de 50 atajados familiares para cosecha de agua",
+    id: "noticia-productos-agroecologicos-semta",
+    titulo:
+      "SEMTA saca al mercado productos saludables desde su Central Agroecológica en Achocalla",
     resumen:
-      "Las obras benefician a familias de zonas áridas de Oruro que sufren los efectos prolongados de la sequía andina, garantizando agua para hortalizas y ganado.",
-    categoria: "Seguridad Hídrica",
-    fecha: "2025-02-14",
+      "La ONG produce y distribuye kale, zanahoria rallada, coleslaw, lechuga y espinaca desde sus carpas solares en Achocalla. Los productos ya están disponibles en Hipermaxi.",
+    categoria: "Agroecología",
+    fecha: "2025-11-10",
     imagen:
-      "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80",
-    alt: "Atajado familiar de agua de lluvia en el altiplano de Oruro",
-  },
-  {
-    id: "noticia-liderazgo-mujeres-agroecologicas",
-    titulo: "Graduación de la tercera cohorte de la Escuela de Lideresas Comunitarias",
-    resumen:
-      "45 lideresas indígenas concluyeron el ciclo formativo en gobernanza del agua, administración comunitaria y biopreparados en Casa SEMTA.",
-    categoria: "Liderazgo",
-    fecha: "2025-01-20",
-    imagen:
-      "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1200&q=80",
-    alt: "Lideresas campesinas recibiendo sus certificaciones en Casa SEMTA",
-  },
-  {
-    id: "noticia-invernaderos-bioclimaticos",
-    titulo: "Nuevas pruebas técnicas demuestran 14°C de diferencia térmica en walipinis",
-    resumen:
-      "El equipo técnico evaluó el comportamiento térmico de los invernaderos subterráneos frente a heladas de -8°C en el altiplano central.",
-    categoria: "Investigación",
-    fecha: "2024-12-05",
-    imagen:
-      "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80",
-    alt: "Medición de temperatura interior en invernadero walipini",
+      "https://sumandovoces.com.bo/wp-content/uploads/2025/01/WhatsApp-Image-2025-01-31-at-09.43.33-2048x1153.jpeg",
+    alt: "Productos agroecológicos de SEMTA - Foto: Sumando Voces",
+    urlExterna:
+      "https://sumandovoces.com.bo/semta-saca-al-mercado-productos-saludables-una-opcion-que-apuesta-por-la-agroecologia/",
+    fuente: "Sumando Voces",
+    contenido: [
+      "SEMTA inició la producción de verduras de forma agroecológica, limpia y libre de pesticidas en su Centro de Capacitación y Experimentación Agroecológica en Achocalla, con sede en el Valle de Achocalla, zona Mullacani.",
+      '"Esta iniciativa nació en la pandemia. Introdujimos el kale porque queríamos darle a la sociedad algo útil: una comida saludable, nutritiva y que fortalece el organismo", manifestó Daniel Poca, director ejecutivo de SEMTA.',
+      'Los productos de SEMTA ya han llegado a las estanterías de supermercados como Hipermaxi, algunos bajo la marca "Casa de Campo Achocalla". Se ofrece kale, zanahoria rallada, repollo picado (coleslaw), lechuga, acelga y espinaca. "Nuestra producción es limpia. Incluso el agua que utilizamos viene de una captación propia", destacó Poca.',
+      "Actualmente se producen 200 paquetes de 300 gr de verduras picadas por semana, distribuidos los martes y sábados. La organización tiene planes para habilitar puntos de entrega directa en la ciudad y participar en ferias como Ecotambo, Rodríguez y Sopocachi.",
+    ],
   },
 ];
 

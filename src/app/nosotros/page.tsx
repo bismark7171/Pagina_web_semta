@@ -1,10 +1,11 @@
 import Organigrama from "@/components/nosotros/Organigrama";
 import type { Metadata } from "next";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 import { nosotrosData, trayectoria, valores, indicadoresInstitucionales } from "@/data/nosotros";
 import { Card } from "@/components/ui/Card";
 import { getMetricasImpacto, formatearMetrica } from "@/lib/firebase/metricsService";
+import SectionHero from "@/components/ui/SectionHero";
 
 export const metadata: Metadata = {
   title: "Nosotros · Trayectoria y Equipo",
@@ -12,14 +13,11 @@ export const metadata: Metadata = {
     "Más de cuatro décadas acompañando a comunidades campesinas e indígenas de Bolivia en soberanía alimentaria, agua y tecnologías apropiadas.",
 };
 
-// ISR: regenerar métricas cada 60 segundos
 export const revalidate = 60;
 
 export default async function NosotrosPage() {
-  // ✅ Obtener métricas reales de Firestore
   const metricas = await getMetricasImpacto();
 
-  // Construir indicadores con datos reales
   const indicadoresReales = [
     {
       icono: "schedule",
@@ -43,29 +41,22 @@ export default async function NosotrosPage() {
       icono: "groups",
       valor: metricas.totalFamiliasBeneficiadas
         ? formatearMetrica(metricas.totalFamiliasBeneficiadas, true)
-        : indicadoresInstitucionales[3].valor, // Fallback al valor estático
+        : indicadoresInstitucionales[3].valor,
       label: "Familias",
       detalle: metricas.totalFamiliasBeneficiadas
         ? "Beneficiadas directamente"
         : indicadoresInstitucionales[3].detalle,
     },
   ];
+
   return (
     <div className="bg-background">
-      {/* Hero institucional */}
-      <section className="bg-bosque py-20 text-white">
-        <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
-          <SectionLabel icono="history" className="text-primary-fixed">
-            Desde 1982 en Bolivia
-          </SectionLabel>
-          <h1 className="mt-4 max-w-3xl font-headline-xl text-3xl sm:text-5xl font-extrabold leading-tight">
-            Más de 40 años junto a los pueblos originarios
-          </h1>
-          <p className="mt-6 max-w-2xl text-body-lg text-white/80 leading-relaxed">
-            {nosotrosData.resumen}
-          </p>
-        </div>
-      </section>
+      <SectionHero
+        icono="history_edu"
+        etiqueta="Desde 1982 en Bolivia"
+        titulo="Más de 40 años junto a los pueblos originarios"
+        descripcion={nosotrosData.resumen}
+      />
 
       {/* Misión y Visión */}
       <section className="py-20 bg-background">

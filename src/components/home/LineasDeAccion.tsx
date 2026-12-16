@@ -70,7 +70,7 @@ const LINEAS_ACCION: LineaAccion[] = [
   },
   {
     id: "liderazgo-mujeres",
-    titulo: "Gobernanza & Liderazgo de Mujeres",
+    titulo: "Gobernanza y Liderazgo de Mujeres",
     descripcion:
       "Formación técnica, económica y organizativa de lideresas campesinas para el control soberano de los bienes comunes y cadenas de valor.",
     icono: "diversity_3",

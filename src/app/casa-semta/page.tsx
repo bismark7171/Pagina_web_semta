@@ -9,9 +9,9 @@ import { Button } from "@/components/ui/Button";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 
 export const metadata: Metadata = {
-  title: "Casa SEMTA · Sopocachi",
+  title: "Casa de Campo SEMTA Achocalla",
   description:
-    "Espacios bioclimáticos para eventos, hospedaje solidario y bioinsumos agroecológicos en La Paz, Bolivia.",
+    "Infraestructura demostrativa agroecológica fundada en 1986 en el Valle de Achocalla (3600 msnm), a 30 km de La Paz. Salas para 160 personas, hospedaje para 110, comedor y 3 hectáreas naturales.",
 };
 
 export default function CasaSemtaPage() {
@@ -61,7 +61,8 @@ export default function CasaSemtaPage() {
           <div className="text-center max-w-2xl mx-auto mb-14">
             <SectionLabel icono="help">Preguntas Frecuentes</SectionLabel>
             <h2 className="mt-3 font-headline-xl text-on-surface">
-              Todo lo que necesitas saber sobre <span className="text-primary">Casa SEMTA</span>
+              Todo lo que necesitas saber sobre{" "}
+              <span className="text-primary">Casa de Campo SEMTA Achocalla</span>
             </h2>
           </div>
           <CasaFaq />

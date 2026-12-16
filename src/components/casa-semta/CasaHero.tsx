@@ -22,16 +22,16 @@ export default function CasaHero() {
 
       <div className="relative z-10 mx-auto flex min-h-[80vh] w-full max-w-container-semta flex-col justify-end px-gutter-mobile pb-12 pt-20 sm:px-gutter-desktop sm:pb-24 sm:pt-32">
         <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-label-md font-semibold uppercase tracking-wider text-white backdrop-blur">
-          <MaterialIcon name="storefront" className="text-[1.1em] text-primary-fixed" />
-          Casa SEMTA · Sopocachi
+          <MaterialIcon name="cottage" className="text-[1.1em] text-primary-fixed" />
+          Casa de Campo SEMTA · Achocalla
         </span>
 
         <h1 className="mt-5 max-w-3xl font-display break-words text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-[56px]">
-          Un corazón <span className="text-primary-fixed">agroecológico</span> en La Paz
+          Naturaleza, aprendizaje y <span className="text-primary-fixed">encuentro colectivo</span>
         </h1>
         <p className="mt-4 max-w-xl text-body-lg leading-relaxed text-white/80">
-          Espacios bioclimáticos para talleres y eventos, tienda de bio-insumos campesinos y
-          programas de capacitación abiertos a la ciudadanía.
+          Infraestructura demostrativa agroecológica desde 1986 en el Valle de Achocalla. Salas para
+          eventos, hospedaje, comedor y 3 hectáreas de vegetación natural con vista al Illimani.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center gap-3 text-label-md text-white/85">

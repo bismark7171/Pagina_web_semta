@@ -211,7 +211,6 @@ h6 {
 .aliados-pista {
   animation: semta-aliados 45s linear infinite;
 }
-.aliados-pista[data-pausado="true"],
 .aliados-ventana:hover .aliados-pista,
 .aliados-ventana:focus-within .aliados-pista {
   animation-play-state: paused;
@@ -220,8 +219,7 @@ h6 {
   .aliados-pista {
     animation: none;
   }
-  .aliados-copia,
-  .aliados-pausa {
+  .aliados-copia {
     display: none;
   }
   .aliados-ventana {
@@ -233,4 +231,41 @@ h6 {
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+/* ─── Fondo global del sitio ──────────────────────────────────────────────── */
+/* Una sola imagen configurable en src/data/siteBackground.ts.                 */
+/* La capa vive detrás del contenido (-z-10) y las superficies base dejan      */
+/* pasar la imagen; las tarjetas y paneles conservan su fondo propio.          */
+.site-background {
+  background-color: var(--background);
+}
+
+.site-background__image {
+  position: absolute;
+  inset: 0;
+  background-image: var(--site-bg-image, none);
+  background-position: var(--site-bg-position, center);
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: blur(var(--site-bg-blur, 0px));
+  /* Evita bordes claros cuando hay desenfoque. */
+  transform: scale(1.04);
+}
+
+.site-background__overlay {
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(
+    in srgb,
+    var(--background) calc(var(--site-bg-overlay, 0.9) * 100%),
+    transparent
+  );
+}
+
+/* Deja ver el fondo a través de las superficies base (página y cuerpo). */
+html[data-global-bg] body,
+html[data-global-bg] .bg-background,
+html[data-global-bg] .bg-surface {
+  background-color: transparent;
 }

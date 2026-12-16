@@ -1,9 +1,5 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
 import { aliados } from "@/data/cooperantes";
-import { Button } from "@/components/ui/Button";
 
 function Logos({ copia = false }: { copia?: boolean }) {
   return (
@@ -32,31 +28,19 @@ function Logos({ copia = false }: { copia?: boolean }) {
 }
 
 export default function CooperantesCarousel() {
-  const [pausado, setPausado] = useState(false);
   return (
     <section className="bg-bosque py-16" aria-label="Instituciones cooperantes">
       <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-label-caps font-bold uppercase tracking-wider text-primary-fixed">
-            Cooperantes y Aliados Internacionales
-          </p>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="aliados-pausa !text-white hover:!bg-white/10"
-            aria-pressed={pausado}
-            onClick={() => setPausado(!pausado)}
-          >
-            {pausado ? "Reanudar logos" : "Pausar logos"}
-          </Button>
-        </div>
+        <p className="mb-8 text-label-caps font-bold uppercase tracking-wider text-primary-fixed">
+          Cooperantes y Aliados Internacionales
+        </p>
         <div
           className="aliados-ventana overflow-hidden rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-fixed"
           tabIndex={0}
           role="group"
           aria-label="Logos de los aliados"
         >
-          <div className="aliados-pista flex w-max gap-4" data-pausado={pausado}>
+          <div className="aliados-pista flex w-max gap-4">
             <Logos />
             <Logos copia />
           </div>

@@ -5,10 +5,11 @@ import { siteDetails } from "@/data/siteDetails";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/layout/BackToTop";
-
 import { ThemeProvider, ThemeScript } from "@/components/layout/ThemeProvider";
 import { ImageViewerProvider } from "@/components/ui/ImageViewerContext";
 import { Toaster } from "sonner";
+import { GlobalBackground } from "@/components/layout/GlobalBackground";
+import { siteBackground } from "@/data/siteBackground";
 
 const bodyFont = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const displayFont = Plus_Jakarta_Sans({
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="es"
       className={`${bodyFont.variable} ${displayFont.variable} scroll-smooth`}
+      data-global-bg={siteBackground.enabled ? "true" : undefined}
       suppressHydrationWarning
     >
       <head>
@@ -62,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       >
         <ThemeProvider>
           <ImageViewerProvider>
+            <GlobalBackground />
             <Header />
             <main id="main-content" className="flex-1">
               {children}

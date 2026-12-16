@@ -10,7 +10,7 @@ export const footerColumns = [
       { label: "Quiénes Somos", href: "/nosotros" },
       { label: "Proyectos en Territorio", href: "/proyectos" },
       { label: "Transparencia y Cuentas", href: "/transparencia" },
-      { label: "Casa SEMTA (Sopocachi)", href: "/casa-semta" },
+      { label: "Casa de Campo Achocalla", href: "/casa-semta" },
       { label: "Pasantías 340h", href: "/pasantias" },
     ],
   },

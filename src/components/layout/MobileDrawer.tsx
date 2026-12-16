@@ -143,18 +143,18 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
                 </nav>
 
                 <div className="mt-auto flex flex-col gap-3 border-t border-outline-variant px-6 py-5">
+                  <Button href={headerCta.href} icono="mail" className="w-full" onClick={onClose}>
+                    {headerCta.label}
+                  </Button>
                   <Button
                     href={headerLogin.href}
                     target={headerLogin.target}
-                    variant="primary"
+                    variant="outline"
                     icono="login"
                     className="w-full"
                     onClick={onClose}
                   >
                     {headerLogin.label}
-                  </Button>
-                  <Button href={headerCta.href} icono="mail" className="w-full" onClick={onClose}>
-                    {headerCta.label}
                   </Button>
                 </div>
               </DialogPanel>

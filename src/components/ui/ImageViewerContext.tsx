@@ -6,7 +6,6 @@ import { Lightbox, type LightboxFoto } from "./Lightbox";
 export interface OpenViewerOptions {
   fotos: LightboxFoto[];
   indiceInicial?: number;
-  enableCropper?: boolean;
 }
 
 interface ImageViewerContextType {
@@ -48,14 +47,13 @@ export function ImageViewerProvider({ children }: { children: React.ReactNode })
   );
 }
 
+const noopViewer: ImageViewerContextType = {
+  openViewer: () => {},
+  closeViewer: () => {},
+  isOpen: false,
+};
+
 export function useImageViewer() {
   const context = useContext(ImageViewerContext);
-  if (!context) {
-    return {
-      openViewer: () => {},
-      closeViewer: () => {},
-      isOpen: false,
-    };
-  }
-  return context;
+  return context ?? noopViewer;
 }

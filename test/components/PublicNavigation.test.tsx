@@ -23,7 +23,7 @@ describe("Organización de los recorridos públicos", () => {
     expect(screen.queryByRole("link", { name: "Registrarme" })).toBeNull();
   });
   it("ofrece una entrada de reservas en Casa y mantiene visibles las funciones de Formación", () => {
-    const casa = menuItems.find((item) => item.label === "Casa SEMTA")!;
+    const casa = menuItems.find((item) => item.label === "Casa de Campo Achocalla")!;
     expect(casa.children?.map((item) => item.href)).toEqual(["/casa-semta", "/reservas"]);
     const links = menuItems.flatMap((item) => [
       item.href,

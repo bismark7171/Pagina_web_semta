@@ -2,7 +2,7 @@
  * MapaBolivia.tsx
  * Wrapper con next/dynamic + ssr: false para el mapa Leaflet.
  *
- * Leaflet accede a `window` → explota en SSR si se importa directo.
+ * Leaflet accede a `window` y explota en SSR si se importa directo.
  * next/dynamic con ssr:false garantiza que solo se carga en el browser.
  *
  * PATRÓN OBLIGATORIO para cualquier librería que use window/document:
@@ -34,7 +34,7 @@ const defaultMunicipios: MunicipioMapa[] = (() => {
   }));
 })();
 
-// Carga diferida — no afecta el LCP de la página principal
+// Carga diferida: no afecta el LCP de la página principal
 const MapaBoliviaInner = dynamic(() => import("./MapaBoliviaInner"), {
   ssr: false,
   loading: () => (
@@ -42,7 +42,7 @@ const MapaBoliviaInner = dynamic(() => import("./MapaBoliviaInner"), {
     <div className="flex h-[420px] items-center justify-center rounded-2xl bg-surface-container animate-pulse">
       <div className="text-center">
         <MaterialIcon name="map" className="text-[40px] text-on-surface-variant/30" />
-        <p className="mt-2 text-body-sm text-on-surface-variant/50">Cargando mapa…</p>
+        <p className="mt-2 text-body-sm text-on-surface-variant/50">Cargando mapa...</p>
       </div>
     </div>
   ),
@@ -88,7 +88,7 @@ export default function MapaBolivia({ municipios = defaultMunicipios, className 
             Usa dos dedos para mover el mapa
           </p>
           <p className="mt-3 hidden text-label-md text-on-surface-variant/60 sm:block">
-            Mantén presionado y arrastra para navegar · Usa los botones +/− para zoom
+            Mantén presionado y arrastra para navegar. Usa los botones +/− para zoom.
           </p>
         </div>
       </div>

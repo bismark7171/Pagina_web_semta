@@ -1,12 +1,12 @@
-import type { INavItem } from "@/types";
+﻿import type { INavItem } from "@/types";
 
 export const menuItems: INavItem[] = [
   { label: "Inicio", href: "/" },
-  { label: "Proyectos", href: "/proyectos" },
   {
-    label: "Líneas de Acción",
-    href: "/#lineas-de-accion",
+    label: "Proyectos",
+    href: "/proyectos",
     children: [
+      { label: "Banco de Proyectos", href: "/proyectos" },
       { label: "Seguridad Hídrica", href: "/#agua-riego" },
       { label: "Agroecología", href: "/#agroecologia" },
       { label: "Tecnologías Solares", href: "/#energias-renovables" },
@@ -14,26 +14,23 @@ export const menuItems: INavItem[] = [
     ],
   },
   {
-    label: "Casa de Campo Achocalla",
+    label: "Formación",
+    href: "/cursos",
+    children: [
+      { label: "Cursos y Certificaciones", href: "/cursos" },
+      { label: "Pasantías 340h", href: "/pasantias" },
+      { label: "Verificar Certificado", href: "/verificar-certificado" },
+      { label: "Biblioteca Digital", href: "/biblioteca" },
+    ],
+  },
+  { label: "Noticias", href: "/noticias" },
+  {
+    label: "Casa SEMTA",
     href: "/casa-semta",
     children: [
       { label: "Central Achocalla", href: "/casa-semta" },
       { label: "Reservar espacios", href: "/reservas" },
     ],
-  },
-  { label: "Biblioteca", href: "/biblioteca" },
-  {
-    label: "Formación",
-    href: "/cursos",
-    children: [
-      { label: "Cursos y Certificaciones", href: "/cursos" },
-      { label: "Verificar Certificado", href: "/verificar-certificado" },
-      { label: "Pasantías 340h", href: "/pasantias" },
-    ],
-  },
-  {
-    label: "Noticias",
-    href: "/noticias",
   },
   {
     label: "Nosotros",

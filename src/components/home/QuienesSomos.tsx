@@ -1,4 +1,4 @@
-import { ZoomableImage } from "@/components/ui/ZoomableImage";
+﻿import { ZoomableImage } from "@/components/ui/ZoomableImage";
 import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { nosotrosData } from "@/data/nosotros";

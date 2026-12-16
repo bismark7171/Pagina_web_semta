@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ProjectsExplorer from "@/components/projects/ProjectsExplorer";
 import { projects as fallbackProjects } from "@/data/projects";
 import { getPublicProjectCatalog } from "@/lib/firebase/publicProjectCatalog";
+import SectionHero from "@/components/ui/SectionHero";
 
 export const metadata: Metadata = {
   title: "Proyectos de Impacto Territorial",
@@ -9,30 +10,29 @@ export const metadata: Metadata = {
     "Catálogo de iniciativas ejecutadas y activas de SEMTA en seguridad hídrica, agroecología y energías renovables en Bolivia.",
 };
 
-// ISR: regenerar cada 60 segundos en segundo plano
-// Cualquier cambio en SEMTA aparece en la web en menos de 1 minuto
 export const revalidate = 60;
 
 export default async function ProyectosPage() {
-  // ✅ Cargar proyectos públicos desde Firebase
   let projects = fallbackProjects;
 
   try {
     const proyectosFirebase = await getPublicProjectCatalog();
     if (proyectosFirebase.length > 0) {
-      // Adaptar proyectos de Firebase al formato esperado por ProjectsExplorer
       projects = proyectosFirebase.map((entry) => entry.project);
-      console.log(`✅ Cargados ${projects.length} proyectos públicos desde Firebase`);
-    } else {
-      console.log("ℹ️ No hay proyectos públicos, usando datos de fallback");
     }
   } catch (error) {
-    console.error("❌ Error cargando proyectos de Firebase, usando fallback:", error);
+    console.error("Error cargando proyectos de Firebase, usando fallback:", error);
   }
 
   return (
-    <div className="py-12 bg-background min-h-screen">
-      <div className="mx-auto max-w-container-semta px-gutter-desktop">
+    <div className="min-h-screen bg-background">
+      <SectionHero
+        icono="map"
+        etiqueta="Iniciativas SEMTA"
+        titulo="Proyectos de Impacto Territorial"
+        descripcion="Catálogo de iniciativas ejecutadas y activas en seguridad hídrica, agroecología, tecnologías solares y gobernanza comunitaria en Bolivia."
+      />
+      <div className="mx-auto max-w-container-semta px-gutter-desktop py-12">
         <ProjectsExplorer projects={projects} />
       </div>
     </div>

@@ -99,18 +99,17 @@ export function ZoomableImage({
       {badge && <div className="absolute left-3 top-3 z-10">{badge}</div>}
       {children && <div className="relative z-10">{children}</div>}
 
-      {/* Botón flotante accesible de Ampliar / Zoom */}
+      {/* Botón discreto para ampliar (el clic en la imagen también abre) */}
       {showHoverButton && (
         <ControlButton
           type="button"
           onClick={handleOpen}
           onKeyDown={handleKeyDown}
-          aria-label={`Ampliar foto: ${alt}`}
-          title="Ver en alta resolución con zoom y recorte"
-          className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1.5 text-label-xs font-semibold text-white shadow-md backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-black/80 focus-visible:ring-2 focus-visible:ring-primary opacity-90 sm:opacity-0 sm:group-hover/zoom:opacity-100"
+          aria-label={`Ver imagen ampliada: ${alt}`}
+          title="Ver imagen ampliada"
+          className="absolute bottom-3 right-3 z-20 grid size-10 place-items-center rounded-full bg-black/45 text-white shadow-md backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-black/70 focus-visible:ring-2 focus-visible:ring-primary opacity-90 sm:opacity-0 sm:group-hover/zoom:opacity-100"
         >
-          <MaterialIcon name="zoom_in" className="text-[16px] text-primary-fixed" />
-          <span>Zoom</span>
+          <MaterialIcon name="zoom_in" className="text-[20px]" />
         </ControlButton>
       )}
 

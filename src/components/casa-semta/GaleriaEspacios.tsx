@@ -20,7 +20,7 @@ export default function GaleriaEspacios({ fotos }: Props) {
         <ControlButton
           type="button"
           onClick={() => setIndice(0)}
-          aria-label={`Ampliar foto: ${principal.alt}`}
+          aria-label={`Ver imagen ampliada: ${principal.alt}`}
           className="group relative col-span-2 row-span-2 aspect-square cursor-zoom-in overflow-hidden rounded-3xl md:aspect-auto"
           style={{ position: "relative" }}
         >
@@ -37,7 +37,7 @@ export default function GaleriaEspacios({ fotos }: Props) {
             key={f.imagen}
             type="button"
             onClick={() => setIndice(i + 1)}
-            aria-label={`Ampliar foto: ${f.alt}`}
+            aria-label={`Ver imagen ampliada: ${f.alt}`}
             className="group relative aspect-square cursor-zoom-in overflow-hidden rounded-2xl"
             style={{ position: "relative" }}
           >

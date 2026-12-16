@@ -31,12 +31,9 @@ describe("CasaHero", () => {
 
   it("muestra el título principal", () => {
     render(<CasaHero />);
-    // El h1 está dividido en texto + <span>agroecológico</span>, así que
-    // buscamos por rol/heading y validamos el contenido normalizado.
     const h1 = screen.getByRole("heading", { level: 1 });
-    expect(h1.textContent).toContain("agroecológico");
-    expect(h1.textContent).toContain("Un corazón");
-    expect(h1.textContent).toContain("en La Paz");
+    expect(h1.textContent).toContain("encuentro colectivo");
+    expect(h1.textContent).toContain("Naturaleza, aprendizaje");
   });
 
   it("muestra los botones de acción", () => {
@@ -45,9 +42,9 @@ describe("CasaHero", () => {
     expect(screen.getByText("Agenda de Talleres")).toBeInTheDocument();
   });
 
-  it("muestra la dirección de casa también en métricas", () => {
+  it("muestra la dirección de Achocalla en el hero", () => {
     render(<CasaHero />);
-    expect(screen.getByText(/Av\. Ecuador 2450/)).toBeInTheDocument();
+    expect(screen.getByText(/Mullacani/)).toBeInTheDocument();
   });
 });
 
