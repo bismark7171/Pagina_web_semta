@@ -2,6 +2,7 @@
 
 import { allowPublicSubmission } from "@/lib/services/publicSubmissionLimit";
 import { getAdminDb, isFirebaseAdminConfigured } from "@/lib/firebase/admin";
+import { guardarMensajePublico, puedeGuardarSinClaves } from "@/lib/firebase/mensajesPublicos";
 
 export async function enviarMensajeContacto(formData: {
   nombre: string;
@@ -31,7 +32,8 @@ export async function enviarMensajeContacto(formData: {
       return { success: false, error: "Por favor, completa los campos requeridos." };
     }
 
-    if (!isFirebaseAdminConfigured()) {
+    const conClaves = isFirebaseAdminConfigured();
+    if (!conClaves && !puedeGuardarSinClaves()) {
       return {
         success: false,
         error:
@@ -41,14 +43,14 @@ export async function enviarMensajeContacto(formData: {
 
     if (!allowPublicSubmission("contact"))
       return { success: false, error: "Espera un minuto antes de volver a enviar." };
-    const db = getAdminDb();
 
     // Guardar en la colección 'mensajes_contacto'
-    await db.collection("mensajes_contacto").add({
-      ...clean,
-      fechaEnvio: new Date().toISOString(),
-      leido: false,
-    });
+    const nuevo = { ...clean, fechaEnvio: new Date().toISOString(), leido: false as const };
+    if (conClaves) {
+      await getAdminDb().collection("mensajes_contacto").add(nuevo);
+    } else {
+      await guardarMensajePublico(nuevo);
+    }
 
     return { success: true };
   } catch (error) {

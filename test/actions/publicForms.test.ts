@@ -9,6 +9,12 @@ const mocks = vi.hoisted(() => ({
   collection: vi.fn(),
   add: vi.fn(),
   get: vi.fn(),
+  sinClaves: vi.fn(),
+  publico: vi.fn(),
+}));
+vi.mock("@/lib/firebase/mensajesPublicos", () => ({
+  puedeGuardarSinClaves: mocks.sinClaves,
+  guardarMensajePublico: mocks.publico,
 }));
 vi.mock("@/lib/firebase/admin", () => ({
   getAdminDb: mocks.db,
@@ -39,6 +45,7 @@ const forms = [
 beforeEach(() => {
   vi.clearAllMocks();
   mocks.configured.mockReturnValue(true);
+  mocks.sinClaves.mockReturnValue(false);
   mocks.db.mockReturnValue({ collection: mocks.collection });
   mocks.collection.mockReturnValue({
     add: mocks.add,
@@ -102,4 +109,18 @@ it("solo persiste los campos de contacto permitidos", async () => {
 it("la creación atómica rechaza una suscripción concurrente", async () => {
   mocks.add.mockRejectedValueOnce({ code: 6 });
   expect((await subscribeToNewsletter(newsletter())).success).toBe(false);
+});
+
+it("sin claves de servidor, contacto se guarda con la configuración pública", async () => {
+  mocks.configured.mockReturnValue(false);
+  mocks.sinClaves.mockReturnValue(true);
+  expect((await enviarMensajeContacto(contact)).success).toBe(true);
+  expect(mocks.db).not.toHaveBeenCalled();
+  expect(mocks.publico.mock.calls[0][0]).toMatchObject({ email: contact.email, leido: false });
+});
+it("sin claves de servidor, un rechazo de Firestore no confirma éxito", async () => {
+  mocks.configured.mockReturnValue(false);
+  mocks.sinClaves.mockReturnValue(true);
+  mocks.publico.mockRejectedValueOnce(new Error("rechazado"));
+  expect((await enviarMensajeContacto(contact)).success).toBe(false);
 });
