@@ -25,8 +25,7 @@ export default function CasaSemtaPage() {
           <div className="text-center max-w-2xl mx-auto mb-14">
             <SectionLabel icono="room_service">Nuestros Servicios</SectionLabel>
             <h2 className="mt-3 font-headline-xl text-on-surface">
-              Espacios pensados para el{" "}
-              <span className="text-primary">encuentro y aprendizaje</span>
+              Espacios pensados para el encuentro y aprendizaje
             </h2>
             <p className="mt-3 text-body-md text-on-surface-variant">
               Instalaciones adaptadas para organizaciones sociales, instituciones educativas,
@@ -47,9 +46,7 @@ export default function CasaSemtaPage() {
         <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
           <div className="mb-12">
             <SectionLabel icono="photo_library">Recorrido Fotográfico</SectionLabel>
-            <h2 className="mt-3 font-headline-xl text-on-surface">
-              Conoce nuestros <span className="text-primary">ambientes</span>
-            </h2>
+            <h2 className="mt-3 font-headline-xl text-on-surface">Conoce nuestros ambientes</h2>
           </div>
           <GaleriaEspacios fotos={casaSemtaPhotogrid} />
         </div>

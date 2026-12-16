@@ -75,9 +75,7 @@ export default function PhotoEssay({
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>
             <SectionLabel icono="photo_library">Galería temática</SectionLabel>
-            <h2 className="mt-3 font-headline-xl text-on-surface">
-              Historias desde el <span className="text-primary">Territorio</span>
-            </h2>
+            <h2 className="mt-3 font-headline-xl text-on-surface">Historias desde el Territorio</h2>
             <p className="mt-2 max-w-xl text-body-lg text-on-surface-variant">
               Imágenes de referencia sobre agroecología, agua y tecnologías apropiadas.
             </p>
@@ -93,7 +91,7 @@ export default function PhotoEssay({
         {/* Grilla fotográfica con ZoomableImage encapsulado */}
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-12">
           {/* Foto Principal Destacada (7 columnas) */}
-          <div className="group relative flex flex-col overflow-hidden rounded-3xl border border-outline-variant bg-surface md:col-span-7">
+          <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface md:col-span-7">
             <ZoomableImage
               src={destacada.imagen}
               alt={destacada.alt}
@@ -113,9 +111,7 @@ export default function PhotoEssay({
               }
             />
             <div className="p-6">
-              <span className="text-label-caps uppercase tracking-wider text-primary">
-                {destacada.comunidad}
-              </span>
+              <span className="text-label-sm text-primary">{destacada.comunidad}</span>
               <h3 className="mt-1 font-headline-md text-on-surface">{destacada.titulo}</h3>
               <p className="mt-1 text-body-sm text-on-surface-variant">{destacada.alt}</p>
             </div>

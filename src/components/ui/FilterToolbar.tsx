@@ -36,7 +36,7 @@ export function FilterToolbar({
   return (
     <div
       role="search"
-      className={`flex flex-col gap-6 rounded-3xl border border-outline-variant bg-surface-container-lowest p-6 shadow-sm ${className}`}
+      className={`flex flex-col gap-6 rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 shadow-sm ${className}`}
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <SearchInput

@@ -340,7 +340,7 @@ export default function VoiceCallInterface() {
   if (browserSupport === "not-supported") {
     return (
       <div className="flex min-h-[600px] items-center justify-center p-8">
-        <div className="max-w-md space-y-4 rounded-3xl border border-error bg-error-container/10 p-8 text-center">
+        <div className="max-w-md space-y-4 rounded-2xl border border-error bg-error-container/10 p-8 text-center">
           <MaterialIcon name="error" className="mx-auto text-6xl text-error" />
           <h2 className="font-headline-md text-error">Navegador no compatible</h2>
           <p className="text-body-md text-on-error-container">
@@ -366,7 +366,7 @@ export default function VoiceCallInterface() {
     <div className="flex flex-col items-center space-y-6 p-6 lg:p-8">
       <div className="w-full max-w-3xl space-y-6">
         {/* Control de micrófono */}
-        <div className="flex flex-col items-center space-y-6 rounded-3xl border border-outline-variant bg-surface-container-lowest p-8">
+        <div className="flex flex-col items-center space-y-6 rounded-2xl border border-outline-variant bg-surface-container-lowest p-8">
           <ControlButton
             onClick={isListening ? stopListening : startListening}
             disabled={isProcessing || isSpeaking}
@@ -424,7 +424,7 @@ export default function VoiceCallInterface() {
         </div>
 
         {/* Historial de conversación */}
-        <div className="rounded-3xl border border-outline-variant bg-surface-container-lowest">
+        <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest">
           <div className="border-b border-outline-variant p-5">
             <h3 className="font-headline-sm text-on-surface">Historial de llamada</h3>
           </div>
@@ -471,7 +471,7 @@ export default function VoiceCallInterface() {
 
         {/* Información */}
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-3xl border border-outline-variant bg-surface-container-lowest p-6">
+          <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-6">
             <div className="flex items-start gap-3">
               <MaterialIcon
                 name="check_circle"
@@ -484,7 +484,7 @@ export default function VoiceCallInterface() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-outline-variant bg-surface-container-lowest p-6">
+          <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-6">
             <div className="flex items-start gap-3">
               <MaterialIcon name="shield" className="mt-0.5 shrink-0 text-[22px] text-primary" />
               <div className="text-body-sm leading-relaxed text-on-surface-variant">

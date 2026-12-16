@@ -14,7 +14,7 @@ export interface FadeInProps {
 export function FadeIn({
   children,
   delay = 0,
-  duration = 0.5,
+  duration = 0.35,
   direction = "up",
   className = "",
 }: FadeInProps) {
@@ -22,13 +22,13 @@ export function FadeIn({
   const getInitialOffset = () => {
     switch (direction) {
       case "up":
-        return { y: 20, x: 0 };
+        return { y: 8, x: 0 };
       case "down":
-        return { y: -20, x: 0 };
+        return { y: -8, x: 0 };
       case "left":
-        return { x: 20, y: 0 };
+        return { x: 8, y: 0 };
       case "right":
-        return { x: -20, y: 0 };
+        return { x: -8, y: 0 };
       case "none":
       default:
         return { x: 0, y: 0 };

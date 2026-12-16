@@ -21,7 +21,7 @@ export default function DashboardKpis({ kpis }: Props) {
       {kpis.map((kpi) => (
         <div
           key={kpi.label}
-          className="flex flex-col rounded-3xl border border-outline-variant bg-surface-container-lowest p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-card-semta"
+          className="flex flex-col rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-card-semta"
         >
           <div className="flex items-center justify-between">
             <span className={`grid size-12 place-items-center rounded-2xl ${kpi.color}`}>

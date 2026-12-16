@@ -156,7 +156,7 @@ export default function SubirComprobanteForm({ reservaId }: Props) {
   // ── Loading ───────────────────────────────────────────────────
   if (cargando) {
     return (
-      <div className="flex min-h-64 items-center justify-center rounded-3xl border border-outline-variant bg-surface-container-lowest p-8">
+      <div className="flex min-h-64 items-center justify-center rounded-2xl border border-outline-variant bg-surface-container-lowest p-8">
         <div className="text-center">
           <div className="mx-auto mb-4 size-10 animate-spin rounded-full border-4 border-primary border-t-transparent" />
           <p className="text-body-md text-on-surface-variant">
@@ -170,7 +170,7 @@ export default function SubirComprobanteForm({ reservaId }: Props) {
   // ── Éxito ─────────────────────────────────────────────────────
   if (exito) {
     return (
-      <div className="rounded-3xl border border-outline-variant bg-surface-container-lowest p-8 text-center">
+      <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-8 text-center">
         <div className="mx-auto mb-4 flex size-20 items-center justify-center rounded-full bg-primary/10">
           <MaterialIcon name="check_circle" className="text-5xl text-primary" />
         </div>
@@ -192,7 +192,7 @@ export default function SubirComprobanteForm({ reservaId }: Props) {
   // ── Error fatal de carga (sin reserva Y sin posibilidad de subir) ───
   if (!cargando && !reserva && error && !exito) {
     return (
-      <div className="rounded-3xl border border-error bg-error-container/10 p-8 text-center">
+      <div className="rounded-2xl border border-error bg-error-container/10 p-8 text-center">
         <MaterialIcon name="error" className="mx-auto mb-3 text-5xl text-error" />
         <p className="text-body-md text-on-error-container">{error}</p>
       </div>
@@ -204,7 +204,7 @@ export default function SubirComprobanteForm({ reservaId }: Props) {
     <div className="space-y-6">
       {/* Resumen de la reserva */}
       {reserva && (
-        <div className="rounded-3xl border border-outline-variant bg-surface-container-lowest p-6">
+        <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-6">
           <div className="mb-4 flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-full bg-primary/10">
               <MaterialIcon name="calendar_today" className="text-[20px] text-primary" />
@@ -246,7 +246,7 @@ export default function SubirComprobanteForm({ reservaId }: Props) {
       )}
 
       {/* Instrucciones paso a paso */}
-      <div className="rounded-3xl border border-outline-variant bg-surface-container-lowest p-6">
+      <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-6">
         <p className="mb-4 font-title-sm text-on-surface">¿Cómo pagar?</p>
         <ol className="space-y-3 text-body-sm text-on-surface-variant">
           <li className="flex items-start gap-3">
@@ -271,7 +271,7 @@ export default function SubirComprobanteForm({ reservaId }: Props) {
       </div>
 
       {/* QR de pago */}
-      <div className="rounded-3xl border border-outline-variant bg-surface-container-lowest p-6">
+      <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-6">
         <div className="mb-4 flex items-center gap-3">
           <div className="flex size-10 items-center justify-center rounded-full bg-primary/10">
             <MaterialIcon name="qr_code" className="text-[20px] text-primary" />
@@ -303,7 +303,7 @@ export default function SubirComprobanteForm({ reservaId }: Props) {
       </div>
 
       {/* Subir comprobante */}
-      <div className="rounded-3xl border border-outline-variant bg-surface-container-lowest p-6">
+      <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-6">
         <div className="mb-4 flex items-center gap-3">
           <div className="flex size-10 items-center justify-center rounded-full bg-primary/10">
             <MaterialIcon name="upload_file" className="text-[20px] text-primary" />

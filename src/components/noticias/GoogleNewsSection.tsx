@@ -38,7 +38,7 @@ export async function GoogleNewsSection({ compact = false }: { compact?: boolean
                 href={item.link}
                 target={item.link.startsWith("http") ? "_blank" : undefined}
                 rel={item.link.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="group flex flex-col overflow-hidden rounded-3xl border border-outline-variant bg-surface-container transition-all duration-300 hover:-translate-y-1 hover:shadow-card-semta"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container transition-all duration-300 hover:-translate-y-1 hover:shadow-card-semta"
               >
                 {imageSrc ? (
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-container-highest">

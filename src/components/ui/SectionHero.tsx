@@ -39,7 +39,7 @@ export function PageHero({ icono, etiqueta, titulo, descripcion }: PageHeroProps
             <MaterialIcon name={icono} className="text-[32px] text-white" />
           </span>
           <div>
-            <p className="text-label-caps uppercase tracking-widest text-white/70">{etiqueta}</p>
+            <p className="text-label-sm text-white/70">{etiqueta}</p>
             <h1 className="mt-1 font-headline-xl text-3xl font-extrabold text-white sm:text-4xl">
               {titulo}
             </h1>

@@ -5,10 +5,10 @@ import { MaterialIcon } from "@/components/ui/MaterialIcon";
 export default function HomeCta() {
   return (
     <section className="bg-background px-gutter-mobile py-14 sm:px-gutter-desktop sm:py-20">
-      <div className="relative mx-auto max-w-container-semta overflow-hidden rounded-3xl bg-gradient-to-br from-bosque to-primary-container px-5 py-12 text-white sm:px-10 sm:py-16">
+      <div className="relative mx-auto max-w-container-semta overflow-hidden rounded-2xl bg-gradient-to-br from-bosque to-primary-container px-5 py-12 text-white sm:px-10 sm:py-16">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.08),transparent_50%)] pointer-events-none" />
         <div className="relative mx-auto w-full max-w-container-semta text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-label-caps uppercase tracking-wider text-primary-fixed">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-label-sm text-primary-fixed">
             <MaterialIcon name="handshake" className="text-[16px]" />
             Alianzas con Propósito
           </span>

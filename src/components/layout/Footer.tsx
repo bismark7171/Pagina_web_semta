@@ -5,7 +5,7 @@ import { Logo } from "@/components/ui/Logo";
 import { footerColumns } from "@/data/footer";
 import { siteDetails } from "@/data/siteDetails";
 import NewsletterForm from "./NewsletterForm";
-import { getSiteConfig } from "@/lib/siteConfig";
+import { getSiteConfig, numeroWhatsApp } from "@/lib/siteConfig";
 
 // Redes de respaldo — se muestran si Firebase no tiene URLs configuradas
 const REDES_FALLBACK = [
@@ -22,13 +22,16 @@ const REDES_FALLBACK = [
 
 export default async function Footer() {
   const currentYear = new Date().getFullYear();
-  const { contacto, redes } = await getSiteConfig();
-  // Usar redes de Firebase si tienen URLs válidas, si no usar el fallback completo
-  const redesMostrar = redes.length > 0 ? redes : REDES_FALLBACK;
+  const { contacto, redes, redesDefinidas } = await getSiteConfig();
+  // SEMTA manda: si ya guardó sus redes se muestran solo las activas (aunque sea ninguna).
+  // El respaldo solo aplica mientras nunca se haya configurado nada.
+  const redesMostrar = redesDefinidas ? redes : REDES_FALLBACK;
+  const whatsapp = numeroWhatsApp(contacto);
+  const ciudad =
+    contacto.ciudad && !contacto.direccion.toLowerCase().includes(contacto.ciudad.toLowerCase())
+      ? contacto.ciudad
+      : "";
 
-  // Coordenadas de SEMTA Achocalla (zona Mullacani) para OpenStreetMap
-  const mapSrc =
-    "https://www.openstreetmap.org/export/embed.html?bbox=-68.1800,-16.6200,-68.1500,-16.6000&layer=mapnik&marker=-16.6100,-68.1650";
   const mapLink =
     contacto.mapaUrl ||
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contacto.direccion || "Achocalla La Paz Bolivia")}`;
@@ -78,26 +81,50 @@ export default async function Footer() {
                 />
                 <span>
                   {contacto.direccion}
-                  {contacto.ciudad ? `, ${contacto.ciudad}` : ""}
+                  {ciudad ? `, ${ciudad}` : ""}
                 </span>
               </p>
-              <Link
-                href={mapLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ml-6 inline-flex items-center gap-1 text-primary-fixed underline underline-offset-2 hover:text-white transition-colors"
-              >
-                <MaterialIcon name="open_in_new" className="text-[13px]" />
-                Ver en Google Maps
-              </Link>
-              <p className="flex items-center gap-2">
-                <MaterialIcon name="phone" className="shrink-0 text-[16px] text-primary-fixed" />
-                <span>{contacto.telefono}</span>
-              </p>
-              <p className="flex items-center gap-2">
-                <MaterialIcon name="mail" className="shrink-0 text-[16px] text-primary-fixed" />
-                <span>{contacto.email}</span>
-              </p>
+              {contacto.telefono && (
+                <p className="flex items-center gap-2">
+                  <MaterialIcon name="phone" className="shrink-0 text-[16px] text-primary-fixed" />
+                  <a
+                    href={`tel:${contacto.telefono.replace(/[^\d+]/g, "")}`}
+                    className="hover:underline"
+                  >
+                    {contacto.telefono}
+                  </a>
+                </p>
+              )}
+              {whatsapp && (
+                <p className="flex items-center gap-2">
+                  <MaterialIcon name="chat" className="shrink-0 text-[16px] text-primary-fixed" />
+                  <a
+                    href={`https://wa.me/${whatsapp}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline"
+                  >
+                    WhatsApp {contacto.whatsapp || contacto.telefono}
+                  </a>
+                </p>
+              )}
+              {contacto.email && (
+                <p className="flex items-center gap-2">
+                  <MaterialIcon name="mail" className="shrink-0 text-[16px] text-primary-fixed" />
+                  <a href={`mailto:${contacto.email}`} className="hover:underline">
+                    {contacto.email}
+                  </a>
+                </p>
+              )}
+              {contacto.horario && (
+                <p className="flex items-center gap-2">
+                  <MaterialIcon
+                    name="schedule"
+                    className="shrink-0 text-[16px] text-primary-fixed"
+                  />
+                  <span>{contacto.horario}</span>
+                </p>
+              )}
             </div>
 
             {/* Redes sociales */}

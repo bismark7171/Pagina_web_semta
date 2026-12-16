@@ -149,7 +149,7 @@ export default function ProjectsExplorer({
       />
       {/* Grilla de Resultados */}
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-3xl border border-outline-variant bg-surface-container-lowest p-12 text-center">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-outline-variant bg-surface-container-lowest p-12 text-center">
           <MaterialIcon name="search_off" className="text-[48px] text-on-surface-variant/40" />
           <h3 className="mt-4 font-headline-md text-on-surface">Sin resultados</h3>
           <p className="mt-2 text-body-sm text-on-surface-variant">

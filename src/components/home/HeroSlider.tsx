@@ -125,7 +125,7 @@ export default function HeroSlider() {
               {/* Chip */}
               <motion.span
                 variants={itemVariants}
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-label-md font-semibold uppercase tracking-wider text-white backdrop-blur"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-label-md font-semibold text-white backdrop-blur"
               >
                 <span className="size-2 rounded-full bg-primary-fixed" />
                 {slide.chip}
@@ -247,9 +247,7 @@ export default function HeroSlider() {
               <MaterialIcon name={slide.captionIcono} className="text-[22px]" />
             </span>
             <div>
-              <p className="font-label-caps uppercase tracking-wider text-white/60">
-                {slide.captionTitulo}
-              </p>
+              <p className="font-label-caps text-white/60">{slide.captionTitulo}</p>
               <p className="mt-1 text-body-md font-medium leading-snug">{slide.captionTexto}</p>
               <ControlButton
                 type="button"

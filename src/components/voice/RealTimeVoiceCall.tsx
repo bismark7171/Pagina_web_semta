@@ -269,7 +269,7 @@ export default function RealTimeVoiceCall({ onClose }: RealTimeVoiceCallProps) {
   };
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-outline-variant bg-surface-container-lowest text-on-surface shadow-lg">
+    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-lowest text-on-surface shadow-lg">
       {/* Header */}
       <div className="bg-primary p-6 text-white">
         <div className="flex justify-between items-center">

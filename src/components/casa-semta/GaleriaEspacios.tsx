@@ -21,7 +21,7 @@ export default function GaleriaEspacios({ fotos }: Props) {
           type="button"
           onClick={() => setIndice(0)}
           aria-label={`Ver imagen ampliada: ${principal.alt}`}
-          className="group relative col-span-2 row-span-2 aspect-square cursor-zoom-in overflow-hidden rounded-3xl md:aspect-auto"
+          className="group relative col-span-2 row-span-2 aspect-square cursor-zoom-in overflow-hidden rounded-2xl md:aspect-auto"
           style={{ position: "relative" }}
         >
           <Image

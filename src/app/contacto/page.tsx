@@ -26,7 +26,7 @@ export default async function ContactoPage() {
       <div className="mx-auto w-full max-w-container-semta px-gutter-desktop py-16 grid gap-12 lg:grid-cols-[1fr_1.3fr]">
         {/* Información directa */}
         <div className="space-y-8">
-          <div className="rounded-3xl border border-outline-variant bg-surface-container-lowest p-8 shadow-sm space-y-6">
+          <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-8 shadow-sm space-y-6">
             <h2 className="font-headline-md text-xl font-bold text-on-surface">
               Oficina Central y Casa SEMTA
             </h2>
@@ -78,7 +78,7 @@ export default async function ContactoPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-primary/20 bg-primary/5 p-6">
+          <div className="rounded-2xl border border-primary/20 bg-primary/5 p-6">
             <div className="flex items-center gap-3">
               <MaterialIcon name="support_agent" className="text-3xl text-primary" />
               <div>

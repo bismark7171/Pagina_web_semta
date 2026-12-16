@@ -35,7 +35,7 @@ export default function ImpactMetrics({
             <div className="max-w-xl">
               <SectionLabel icono="monitoring">Impacto Verificable</SectionLabel>
               <h2 className="mt-4 font-headline-xl text-on-surface">
-                Resultados que se miden en <span className="text-primary">territorio</span>
+                Resultados que se miden en territorio
               </h2>
               <p className="mt-3 text-body-lg text-on-surface-variant">
                 Información institucional y datos del catálogo público de SEMTA. Consulta los
@@ -48,8 +48,8 @@ export default function ImpactMetrics({
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {metrics.map((m, i) => (
             <FadeIn key={m.titulo} delay={i * 0.12}>
-              <TiltCard maxDeg={3} className="h-full rounded-3xl">
-                <article className="group h-full rounded-3xl border border-outline-variant bg-surface-container-lowest p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-semta">
+              <TiltCard maxDeg={3} className="h-full rounded-2xl">
+                <article className="group h-full rounded-2xl border border-outline-variant bg-surface-container-lowest p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-semta">
                   <div className="flex items-center justify-between">
                     <span className="relative grid size-14 place-items-center rounded-2xl bg-primary-container/15 text-primary transition-all duration-300 group-hover:bg-primary-container group-hover:text-on-primary-container group-hover:scale-110 group-hover:rotate-3 shadow-sm">
                       <span className="absolute inset-0 rounded-2xl bg-primary/10 animate-ping opacity-20 pointer-events-none" />

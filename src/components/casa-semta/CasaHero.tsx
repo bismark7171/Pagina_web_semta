@@ -21,7 +21,7 @@ export default function CasaHero() {
       </div>
 
       <div className="relative z-10 mx-auto flex min-h-[80vh] w-full max-w-container-semta flex-col justify-end px-gutter-mobile pb-12 pt-20 sm:px-gutter-desktop sm:pb-24 sm:pt-32">
-        <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-label-md font-semibold uppercase tracking-wider text-white backdrop-blur">
+        <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-label-md font-semibold text-white backdrop-blur">
           <MaterialIcon name="cottage" className="text-[1.1em] text-primary-fixed" />
           Casa de Campo SEMTA · Achocalla
         </span>

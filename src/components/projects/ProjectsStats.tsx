@@ -53,7 +53,7 @@ export default function ProjectsStats({ proyectos = [], total }: Props) {
           {STATS.map((stat) => (
             <div
               key={stat.label}
-              className="flex items-center gap-4 rounded-3xl border border-outline-variant bg-surface p-5 shadow-sm"
+              className="flex items-center gap-4 rounded-2xl border border-outline-variant bg-surface p-5 shadow-sm"
             >
               <span className={`grid size-12 place-items-center rounded-2xl ${stat.color}`}>
                 <MaterialIcon name={stat.icono} className="text-[24px]" />

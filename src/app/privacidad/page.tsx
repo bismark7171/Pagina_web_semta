@@ -4,8 +4,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 
 export const metadata: Metadata = {
   title: "Política de Privacidad",
-  description:
-    "Cómo SEMTA protege tus datos personales en nuestra web y canales de contacto.",
+  description: "Cómo SEMTA protege tus datos personales en nuestra web y canales de contacto.",
 };
 
 const bloques = [
@@ -40,7 +39,10 @@ export default function PrivacidadPage() {
   return (
     <>
       <PageHero
-        crumbs={[{ label: "Inicio", href: "/" }, { label: "Privacidad", href: "/privacidad" }]}
+        crumbs={[
+          { label: "Inicio", href: "/" },
+          { label: "Privacidad", href: "/privacidad" },
+        ]}
         badge={{ icono: "privacy_tip", text: "Legal" }}
         titulo={
           <>
@@ -57,7 +59,7 @@ export default function PrivacidadPage() {
             {bloques.map((b) => (
               <article
                 key={b.titulo}
-                className="rounded-3xl border border-outline-variant bg-surface-container-lowest p-7"
+                className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-7"
               >
                 <h2 className="font-headline-md text-on-surface">{b.titulo}</h2>
                 <p className="mt-3 text-body-md leading-relaxed text-on-surface-variant">
@@ -67,9 +69,8 @@ export default function PrivacidadPage() {
             ))}
           </div>
           <p className="mt-8 text-body-sm text-on-surface-variant">
-            Última actualización: septiembre de 2026. Este sitio cumple la Ley
-            General de Derechos Humanos del Pueblo Boliviano y la normativa de
-            protección de datos personales.
+            Última actualización: septiembre de 2026. Este sitio cumple la Ley General de Derechos
+            Humanos del Pueblo Boliviano y la normativa de protección de datos personales.
           </p>
         </div>
       </section>

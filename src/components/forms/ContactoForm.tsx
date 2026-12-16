@@ -62,7 +62,7 @@ export default function ContactoForm({
 
   if (sent) {
     return (
-      <div className="flex flex-col items-center rounded-3xl border border-primary/30 bg-primary/5 px-8 py-16 text-center">
+      <div className="flex flex-col items-center rounded-2xl border border-primary/30 bg-primary/5 px-8 py-16 text-center">
         <span className="grid size-16 place-items-center rounded-full bg-primary text-on-primary">
           <MaterialIcon name="check" className="text-[32px]" />
         </span>

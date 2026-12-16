@@ -18,6 +18,11 @@ export interface SiteSocial {
 export interface SiteConfig {
   contacto: ConfigContacto;
   redes: SiteSocial[];
+  /**
+   * true cuando SEMTA ya guardó la configuración de redes. Entonces `redes` es la
+   * verdad (aunque esté vacía); solo si es false el sitio puede usar un respaldo.
+   */
+  redesDefinidas: boolean;
 }
 
 const REDES = [
@@ -59,7 +64,11 @@ export async function getSiteConfig(): Promise<SiteConfig> {
   }
 
   const conValor = Object.fromEntries(Object.entries(contacto ?? {}).filter(([, v]) => v));
-  return { contacto: { ...CONTACTO_BASE, ...conValor }, redes: redesActivas(redes) };
+  return {
+    contacto: { ...CONTACTO_BASE, ...conValor },
+    redes: redesActivas(redes),
+    redesDefinidas: redes !== null,
+  };
 }
 
 /** Número para enlaces wa.me (solo dígitos). */

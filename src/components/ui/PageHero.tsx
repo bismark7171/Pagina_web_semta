@@ -41,7 +41,7 @@ export function PageHero({ crumbs, badge, titulo, descripcion, children }: PageH
           </nav>
         )}
         {badge && (
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-label-caps uppercase tracking-wider text-primary-fixed backdrop-blur-sm">
+          <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-label-sm text-primary-fixed backdrop-blur-sm">
             <MaterialIcon name={badge.icono} className="text-[18px]" />
             {badge.text}
           </span>

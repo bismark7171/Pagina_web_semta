@@ -17,7 +17,7 @@ export default function VerificarCertificado() {
       <form
         action={VERIFICADOR_SEMTA}
         method="get"
-        className="rounded-3xl border border-outline-variant bg-surface-container-lowest p-6 shadow-card-semta sm:p-8"
+        className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 shadow-card-semta sm:p-8"
       >
         <label
           htmlFor="vc-codigo"

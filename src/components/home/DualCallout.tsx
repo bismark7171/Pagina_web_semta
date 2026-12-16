@@ -27,7 +27,7 @@ export default function DualCallout() {
                   className="absolute -right-6 -bottom-6 text-[180px] opacity-[0.08]"
                 />
 
-                <span className="inline-flex w-fit items-center gap-2 rounded-full bg-black/15 px-4 py-1.5 text-label-xs font-bold uppercase tracking-wider">
+                <span className="inline-flex w-fit items-center gap-2 rounded-full bg-black/15 px-4 py-1.5 text-label-xs font-bold">
                   {c.chip}
                 </span>
 

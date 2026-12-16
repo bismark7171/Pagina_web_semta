@@ -266,7 +266,7 @@ export default function ReservasChatInterface({
   };
 
   return (
-    <div className="flex h-[520px] sm:h-[640px] w-full min-w-0 flex-col rounded-3xl border border-outline-variant bg-surface-container-lowest shadow-lg">
+    <div className="flex h-[520px] sm:h-[640px] w-full min-w-0 flex-col rounded-2xl border border-outline-variant bg-surface-container-lowest shadow-lg">
       {/* Header */}
       <div className="flex items-center gap-3 rounded-t-3xl border-b border-outline-variant bg-primary-container/10 p-5">
         <div className="grid size-12 place-items-center rounded-2xl bg-primary text-on-primary">

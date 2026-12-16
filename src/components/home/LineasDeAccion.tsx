@@ -95,7 +95,7 @@ export default function LineasDeAccion() {
             <div>
               <SectionLabel icono="category">Pilares de Acción</SectionLabel>
               <h2 className="mt-3 font-headline-xl text-on-surface">
-                Nuestras <span className="text-primary">Líneas Estratégicas</span>
+                Nuestras Líneas Estratégicas
               </h2>
               <p className="mt-2 max-w-xl text-body-lg text-on-surface-variant">
                 Respuestas concretas y comprobadas en territorio frente a la crisis climática

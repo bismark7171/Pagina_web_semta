@@ -10,7 +10,7 @@ export function Card({ hoverable = false, className, children, ...props }: CardP
   return (
     <div
       className={cn(
-        "rounded-3xl border border-outline-variant bg-surface-container-lowest transition-[box-shadow,transform,border-color] duration-300 motion-reduce:transition-none",
+        "rounded-2xl border border-outline-variant bg-surface-container-lowest transition-[box-shadow,transform,border-color] duration-300 motion-reduce:transition-none",
         hoverable && "motion-safe:hover:-translate-y-1 hover:shadow-card-semta",
         className,
       )}

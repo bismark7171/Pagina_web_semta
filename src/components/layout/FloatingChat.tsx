@@ -16,7 +16,7 @@ export default function FloatingChat() {
   return (
     <div className="fixed bottom-6 right-6 z-40">
       {isOpen && (
-        <div className="mb-3 w-72 rounded-3xl border border-outline-variant bg-surface-container-lowest p-5 shadow-2xl animate-fade-in text-on-surface">
+        <div className="mb-3 w-72 rounded-2xl border border-outline-variant bg-surface-container-lowest p-5 shadow-2xl animate-fade-in text-on-surface">
           <div className="flex items-center justify-between pb-3 border-b border-outline-variant">
             <div className="flex items-center gap-2">
               <span className="size-3 rounded-full bg-primary animate-pulse" />

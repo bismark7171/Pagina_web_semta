@@ -13,7 +13,7 @@ export default function NotFound() {
         aria-hidden="true"
       />
       <div className="mx-auto flex w-full max-w-container-semta flex-col items-center px-gutter-desktop text-center">
-        <span className="grid size-20 place-items-center rounded-3xl bg-white/10">
+        <span className="grid size-20 place-items-center rounded-2xl bg-white/10">
           <MaterialIcon name="sentiment_dissatisfied" className="text-[44px] text-primary-fixed" />
         </span>
         <p className="mt-6 font-display-lg text-7xl font-extrabold tracking-tight">404</p>

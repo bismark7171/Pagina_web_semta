@@ -17,18 +17,18 @@ export default function QuienesSomos() {
               src={fotoComunidad.imagen}
               alt={fotoComunidad.alt}
               aspectRatioClass="aspect-[4/3]"
-              className="rounded-3xl shadow-md"
+              className="rounded-2xl shadow-md"
               sizes="(min-width: 1024px) 50vw, 100vw"
             />
           </FadeIn>
 
           <FadeIn delay={0.12}>
             <div>
-              <span className="rounded-full bg-primary/10 px-3 py-1 text-label-caps uppercase tracking-wider text-primary">
+              <span className="rounded-full bg-primary/10 px-3 py-1 text-label-sm text-primary">
                 Quiénes somos
               </span>
               <h2 className="mt-4 font-headline-xl text-on-surface">
-                {anios}+ años <span className="text-primary">en el territorio</span>
+                {anios}+ años en el territorio
               </h2>
               <p className="mt-4 text-body-lg leading-relaxed text-on-surface-variant">
                 {nosotrosData.resumen}

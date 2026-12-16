@@ -18,7 +18,7 @@ export default function ErrorPage({
   return (
     <section className="flex min-h-[70vh] flex-col items-center justify-center bg-surface-container-lowest py-20 text-center">
       <div className="mx-auto flex max-w-md flex-col items-center px-4">
-        <span className="grid size-20 place-items-center rounded-3xl bg-error-container/20 text-error">
+        <span className="grid size-20 place-items-center rounded-2xl bg-error-container/20 text-error">
           <MaterialIcon name="error_outline" className="text-[44px]" />
         </span>
 

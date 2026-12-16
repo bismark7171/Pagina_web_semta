@@ -57,13 +57,11 @@ export default function MapaBolivia({ municipios = defaultMunicipios, className 
   return (
     <section className={className}>
       <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
-        <div className="rounded-3xl border border-outline-variant bg-surface-container-lowest p-6 shadow-card-semta sm:p-8">
+        <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 shadow-card-semta sm:p-8">
           <div className="mb-6 flex items-start justify-between gap-4">
             <div>
               <SectionLabel icono="map">Cobertura territorial</SectionLabel>
-              <h2 className="mt-2 font-headline-xl text-on-surface">
-                Presencia SEMTA <span className="text-primary">en Bolivia</span>
-              </h2>
+              <h2 className="mt-2 font-headline-xl text-on-surface">Presencia SEMTA en Bolivia</h2>
               <p className="mt-1 text-body-sm text-on-surface-variant">
                 {municipios.length} municipio{municipios.length !== 1 ? "s" : ""} con proyectos
                 activos o concluidos

@@ -25,7 +25,7 @@ export function Modal({ open, onClose, title, titulo, className, children }: Mod
       <div className="fixed inset-0 flex items-center justify-center overflow-y-auto p-4 sm:p-6">
         <DialogPanel
           className={cn(
-            "relative w-full max-h-[90vh] overflow-y-auto rounded-3xl border border-outline-variant bg-surface-container-lowest p-6 sm:p-8 shadow-2xl",
+            "relative w-full max-h-[90vh] overflow-y-auto rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 sm:p-8 shadow-2xl",
             className,
           )}
         >

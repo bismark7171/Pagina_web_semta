@@ -40,6 +40,27 @@ describe("getSiteConfig (configuración editable en SEMTA)", () => {
   });
 
   it("sin datos no publica redes falsas", async () => {
-    expect((await getSiteConfig()).redes).toEqual([]);
+    const config = await getSiteConfig();
+    expect(config.redes).toEqual([]);
+    expect(config.redesDefinidas).toBe(false); // el pie puede usar su respaldo
+  });
+
+  it("si SEMTA desactiva todas las redes, quedan vacías y definidas (sin respaldo)", async () => {
+    admin.mockResolvedValue({
+      contacto: null,
+      redes: {
+        facebook: red(false, "https://facebook.com/x"),
+        youtube: red(false, ""),
+        instagram: red(false, ""),
+        linkedin: red(false, ""),
+        twitter: red(false, ""),
+        tiktok: red(false, ""),
+      },
+    });
+
+    const config = await getSiteConfig();
+
+    expect(config.redes).toEqual([]);
+    expect(config.redesDefinidas).toBe(true);
   });
 });

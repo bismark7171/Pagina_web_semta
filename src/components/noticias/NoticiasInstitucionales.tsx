@@ -35,7 +35,7 @@ export default function NoticiasInstitucionales({ completo = false }: { completo
         <FadeIn>
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <span className="rounded-full bg-primary/10 px-3 py-1 text-label-caps uppercase tracking-wider text-primary">
+              <span className="rounded-full bg-primary/10 px-3 py-1 text-label-sm text-primary">
                 Archivo institucional
               </span>
               <h2 className="mt-4 font-headline-xl text-on-surface">

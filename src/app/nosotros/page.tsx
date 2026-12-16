@@ -95,7 +95,7 @@ export default async function NosotrosPage() {
           <div className="text-center max-w-2xl mx-auto mb-14">
             <SectionLabel icono="verified">Principios Rectores</SectionLabel>
             <h2 className="mt-3 break-words font-headline-xl text-on-surface">
-              Nuestros <span className="text-primary">Valores Fundamentales</span>
+              Nuestros Valores Fundamentales
             </h2>
           </div>
 
@@ -138,7 +138,7 @@ export default async function NosotrosPage() {
           <div className="text-center max-w-2xl mx-auto mb-14">
             <SectionLabel icono="timeline">Línea de Tiempo</SectionLabel>
             <h2 className="mt-3 break-words font-headline-xl text-on-surface">
-              Hitos de nuestra <span className="text-primary">trayectoria</span>
+              Hitos de nuestra trayectoria
             </h2>
           </div>
 

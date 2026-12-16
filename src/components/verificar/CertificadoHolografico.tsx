@@ -152,7 +152,7 @@ export function CertificadoHolografico({
           transform: `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
           transition: "transform 0.12s ease-out",
         }}
-        className="relative w-full overflow-hidden rounded-3xl border border-primary/40 bg-gradient-to-br from-emerald-900 via-primary to-emerald-950 p-7 text-white shadow-2xl transition-shadow select-none"
+        className="relative w-full overflow-hidden rounded-2xl border border-primary/40 bg-gradient-to-br from-emerald-900 via-primary to-emerald-950 p-7 text-white shadow-2xl transition-shadow select-none"
       >
         {/* Capa de destello holográfico que sigue al cursor */}
         <div

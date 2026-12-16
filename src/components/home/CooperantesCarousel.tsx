@@ -31,7 +31,7 @@ export default function CooperantesCarousel() {
   return (
     <section className="bg-bosque py-16" aria-label="Instituciones cooperantes">
       <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
-        <p className="mb-8 text-label-caps font-bold uppercase tracking-wider text-primary-fixed">
+        <p className="mb-8 text-label-sm font-bold text-primary-fixed">
           Cooperantes y Aliados Internacionales
         </p>
         <div

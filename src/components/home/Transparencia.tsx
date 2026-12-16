@@ -8,7 +8,7 @@ export default function Transparencia() {
   return (
     <section className="bg-background py-20">
       <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
-        <div className="rounded-3xl border border-outline-variant bg-surface-container-lowest p-8 lg:p-12 shadow-card-semta">
+        <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-8 lg:p-12 shadow-card-semta">
           <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
             <div>
               <SectionLabel icono="verified_user">Rendición Pública</SectionLabel>
