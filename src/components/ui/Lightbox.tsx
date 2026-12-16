@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Dialog } from "@headlessui/react";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
+import { useCarousel } from "@/hooks/useCarousel";
 
 export interface LightboxFoto {
   imagen: string;
@@ -19,7 +20,16 @@ export interface LightboxProps {
 }
 
 export function Lightbox({ fotos, indiceInicial, onClose }: LightboxProps) {
-  const [indice, setIndice] = useState(indiceInicial);
+  const {
+    index: indice,
+    next,
+    prev,
+  } = useCarousel({
+    length: fotos.length,
+    initialIndex: indiceInicial,
+    autoPlay: false,
+    loop: true,
+  });
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [isPanning, setIsPanning] = useState(false);
@@ -37,9 +47,6 @@ export function Lightbox({ fotos, indiceInicial, onClose }: LightboxProps) {
   useEffect(() => {
     resetZoom();
   }, [indice, resetZoom]);
-
-  const prev = useCallback(() => setIndice((i) => (i - 1 + fotos.length) % fotos.length), [fotos]);
-  const next = useCallback(() => setIndice((i) => (i + 1) % fotos.length), [fotos]);
 
   const handleZoomIn = () => setZoom((z) => Math.min(z + 0.5, 4));
   const handleZoomOut = () => {

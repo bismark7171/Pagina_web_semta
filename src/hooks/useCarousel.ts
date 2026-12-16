@@ -2,9 +2,18 @@
 
 import { useCallback, useEffect, useState } from "react";
 
+/** Normaliza un índice al rango válido del carrusel. */
+function clampIndex(i: number, length: number, loop: boolean) {
+  if (length <= 0) return 0;
+  if (loop) return ((i % length) + length) % length;
+  return Math.min(Math.max(i, 0), length - 1);
+}
+
 export interface UseCarouselOptions {
   /** Cantidad de slides/elementos. */
   length: number;
+  /** Índice inicial (útil para abrir un visor en una foto concreta). */
+  initialIndex?: number;
   /** Intervalo de autoavance en ms. */
   intervalMs?: number;
   /** Inicia reproduciendo automáticamente. */
@@ -36,23 +45,17 @@ export interface UseCarouselResult {
  */
 export function useCarousel({
   length,
+  initialIndex = 0,
   intervalMs = 5000,
   autoPlay = true,
   loop = true,
   reducedMotion = false,
 }: UseCarouselOptions): UseCarouselResult {
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() => clampIndex(initialIndex, length, loop));
   const [paused, setPaused] = useState(false);
   const [playing, setPlaying] = useState(autoPlay);
 
-  const clamp = useCallback(
-    (i: number) => {
-      if (length <= 0) return 0;
-      if (loop) return ((i % length) + length) % length;
-      return Math.min(Math.max(i, 0), length - 1);
-    },
-    [length, loop],
-  );
+  const clamp = useCallback((i: number) => clampIndex(i, length, loop), [length, loop]);
 
   const goTo = useCallback((i: number) => setIndex(clamp(i)), [clamp]);
 
