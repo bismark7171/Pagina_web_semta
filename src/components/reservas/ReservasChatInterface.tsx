@@ -4,7 +4,7 @@ import { TextInput } from "@/components/ui/FormFields";
 import { ControlButton } from "@/components/ui/ControlButton";
 
 import { espaciosReserva } from "@/data/espaciosReserva";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import {
   getReservationStatus,
   sendReservationMessage,
@@ -12,6 +12,7 @@ import {
 import { uploadReceiptImage } from "@/lib/services/imageUploadService";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { useHumanActivity } from "@/hooks/useHumanActivity";
+import { GuiaReserva, resumenReserva, type DatosReserva } from "./GuiaReserva";
 
 interface Message {
   role: "user" | "assistant";
@@ -37,7 +38,6 @@ export default function ReservasChatInterface({
   /** Espacios vigentes según SEMTA. */
   espacios?: ReadonlyArray<{ nombre: string }>;
 }) {
-  const espaciosIniciales = useRef(espacios);
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputText, setInputText] = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -55,6 +55,12 @@ export default function ReservasChatInterface({
 
   const messagesViewportRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  // Botones de reserva: se ocultan si el cliente prefiere escribir o ya reservó.
+  const [guiaVisible, setGuiaVisible] = useState(true);
+  const mostrarFinal = useCallback(() => {
+    const viewport = messagesViewportRef.current;
+    if (viewport) viewport.scrollTop = viewport.scrollHeight;
+  }, []);
 
   // Hook de detección de actividad humana (para la protección heurística)
   const humanActivity = useHumanActivity();
@@ -67,6 +73,7 @@ export default function ReservasChatInterface({
         const value = JSON.parse(stored);
         if (typeof value.reserva_id === "string" && typeof value.receipt_token === "string") {
           reservationRef.current = value;
+          setGuiaVisible(false);
         }
       }
     } catch {
@@ -76,11 +83,7 @@ export default function ReservasChatInterface({
     setMessages([
       {
         role: "assistant",
-        content:
-          "¡Hola! ¿Qué espacio necesita?\n\n" +
-          espaciosIniciales.current.map((espacio) => `• ${espacio.nombre}`).join("\n") +
-          "\n\n" +
-          "Indique la fecha y el número de personas.",
+        content: "¡Hola! Elija una opción para reservar. Si prefiere, también puede escribir.",
         timestamp: new Date(),
       },
     ]);
@@ -127,7 +130,7 @@ export default function ReservasChatInterface({
   useEffect(() => {
     const viewport = messagesViewportRef.current;
     if (viewport) viewport.scrollTop = viewport.scrollHeight;
-  }, [messages]);
+  }, [messages, isTyping]);
 
   const handleImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -148,12 +151,13 @@ export default function ReservasChatInterface({
     setError(null);
   };
 
-  const sendMessage = async () => {
-    if ((!inputText.trim() && !selectedImage) || sendingRef.current) {
+  const sendMessage = async (guiado?: DatosReserva) => {
+    if ((!guiado && !inputText.trim() && !selectedImage) || sendingRef.current) {
       return;
     }
+    const imagen = guiado ? null : selectedImage;
 
-    if (selectedImage && !reservationRef.current) {
+    if (imagen && !reservationRef.current) {
       setError("Primero solicita una reserva en este chat antes de adjuntar el comprobante.");
       return;
     }
@@ -164,30 +168,37 @@ export default function ReservasChatInterface({
       let imageUrl: string | undefined;
 
       // Si hay imagen, subirla primero a Cloudinary
-      if (selectedImage) {
+      if (imagen) {
         setIsUploading(true);
-        imageUrl = await uploadReceiptImage(selectedImage);
+        imageUrl = await uploadReceiptImage(imagen);
         setIsUploading(false);
       }
 
       // Mensaje del usuario
       const userMessage: Message = {
         role: "user",
-        content: inputText.trim() || (imageUrl ? "Comprobante de pago" : ""),
+        content: guiado
+          ? `Confirmar reserva\n${resumenReserva(guiado)}`
+          : inputText.trim() || (imageUrl ? "Comprobante de pago" : ""),
         imageUrl,
         timestamp: new Date(),
       };
 
       setMessages((prev) => [...prev, userMessage]);
       setIsTyping(true);
-      setInputText("");
-      setSelectedImage(null);
-      setPreviewUrl(null);
+      if (!guiado) {
+        setInputText("");
+        setSelectedImage(null);
+        setPreviewUrl(null);
+        if (!imageUrl) setGuiaVisible(false);
+      }
 
       // Construir payload con actividad humana (para capa heurística)
       const payload: Record<string, unknown> = {
         sessionId,
-        message: userMessage.content,
+        // Con botones los datos van completos en `datos_previos`; el texto es neutro
+        // para que la IA no los reinterprete.
+        message: guiado ? "Confirmar reserva" : userMessage.content,
         type: imageUrl ? "image" : "text",
         human_fingerprint: {
           mouseMovements: humanActivity.mouseMovements,
@@ -213,7 +224,8 @@ export default function ReservasChatInterface({
         },
       };
 
-      if (!imageUrl && datosRef.current) payload.datos_previos = datosRef.current;
+      if (guiado) payload.datos_previos = guiado;
+      else if (!imageUrl && datosRef.current) payload.datos_previos = datosRef.current;
 
       if (imageUrl) {
         payload.imageUrl = imageUrl;
@@ -232,8 +244,10 @@ export default function ReservasChatInterface({
         }
       }
 
-      if (typeof data.reserva_id === "string") datosRef.current = undefined;
-      else if (data.datos) datosRef.current = data.datos;
+      if (typeof data.reserva_id === "string") {
+        datosRef.current = undefined;
+        setGuiaVisible(false);
+      } else if (data.datos) datosRef.current = data.datos;
 
       // Mensaje del asistente — incluye el QR si el agente lo devuelve
       const assistantMessage: Message = {
@@ -340,6 +354,30 @@ export default function ReservasChatInterface({
           </div>
         ))}
 
+        {messages.length > 0 &&
+          (guiaVisible ? (
+            <GuiaReserva
+              espacios={espacios}
+              ocupado={isTyping || isUploading}
+              onConfirmar={sendMessage}
+              onAvance={mostrarFinal}
+            />
+          ) : (
+            <div className="flex justify-center">
+              <ControlButton
+                type="button"
+                disabled={isTyping || isUploading}
+                onClick={() => {
+                  datosRef.current = undefined;
+                  setGuiaVisible(true);
+                }}
+                className="min-h-11 rounded-full border border-primary px-4 py-2 text-body-sm font-semibold text-primary hover:bg-primary-container/20"
+              >
+                Reservar con opciones
+              </ControlButton>
+            </div>
+          ))}
+
         {isTyping && (
           <div className="flex justify-start">
             <div className="rounded-2xl border border-outline-variant bg-surface-container px-5 py-3">
@@ -429,7 +467,7 @@ export default function ReservasChatInterface({
           <ControlButton
             type="button"
             aria-label="Enviar mensaje"
-            onClick={sendMessage}
+            onClick={() => sendMessage()}
             disabled={(!inputText.trim() && !selectedImage) || isUploading || isTyping}
             className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary text-on-primary shadow-md transition-all hover:bg-primary/90 hover:shadow-lg disabled:opacity-50"
           >
