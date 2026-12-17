@@ -93,4 +93,35 @@ describe("Chat de reservas: aviso de la decisión del administrador", () => {
     });
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it("avisa el rechazo de otra reserva aunque ya haya mostrado una aprobación", async () => {
+    const otra = { reserva_id: "reservaDos", receipt_token: "u".repeat(72) };
+    sessionStorage.setItem("semta.web.reservation.pending", JSON.stringify([STORED, otra]));
+    let decidida = false;
+    const fetchMock = vi.fn().mockImplementation(async (_url, init) => {
+      const { reserva_id } = JSON.parse(init.body);
+      if (reserva_id === STORED.reserva_id) {
+        return respuesta({ estado: "aprobada", final: true, mensaje: "Reserva CONFIRMADA" });
+      }
+      return respuesta(
+        decidida
+          ? { estado: "rechazada", final: true, mensaje: "Su reserva no fue aprobada." }
+          : { estado: "verificacion_pendiente", final: false, mensaje: null },
+      );
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<ReservasChatInterface />);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(100);
+    });
+    expect(screen.getByText("Reserva CONFIRMADA")).toBeTruthy();
+
+    decidida = true;
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(20_100);
+    });
+    expect(screen.getByText("Su reserva no fue aprobada.")).toBeTruthy();
+    expect(screen.getAllByText("Reserva CONFIRMADA")).toHaveLength(1);
+  });
 });

@@ -29,8 +29,24 @@ const FUNCTION_URL = `${SUPABASE_URL}/functions/v1/chat-web`;
 const STATUS_URL = `${SUPABASE_URL}/functions/v1/estado-reserva`;
 // Reserva cuya decisión (aprobada/rechazada) ya se mostró en este navegador.
 const DECISION_SHOWN_KEY = "semta.web.reservation.decision";
+// Reservas de esta pestaña que todavía esperan la decisión.
+const PENDING_KEY = "semta.web.reservation.pending";
 // Cada cuánto se consulta si el administrador ya decidió.
 const STATUS_POLL_MS = 20_000;
+
+type Credencial = { reserva_id: string; receipt_token: string };
+
+const esCredencial = (v: unknown): v is Credencial =>
+  typeof (v as Credencial)?.reserva_id === "string" &&
+  typeof (v as Credencial)?.receipt_token === "string";
+
+function guardarPendientes(lista: Credencial[]) {
+  try {
+    sessionStorage.setItem(PENDING_KEY, JSON.stringify(lista));
+  } catch {
+    /* Se conserva en memoria durante esta sesión. */
+  }
+}
 
 export default function ReservasChatInterface({
   espacios = espaciosReserva,
@@ -51,6 +67,7 @@ export default function ReservasChatInterface({
   const datosRef = useRef<unknown>(undefined);
   const reservationRef = useRef<{ reserva_id: string; receipt_token: string } | null>(null);
   const sendingRef = useRef(false);
+  const pendientesRef = useRef<Credencial[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   const messagesViewportRef = useRef<HTMLDivElement>(null);
@@ -76,6 +93,15 @@ export default function ReservasChatInterface({
           setGuiaVisible(false);
         }
       }
+      const lista = sessionStorage.getItem(PENDING_KEY);
+      if (lista) {
+        pendientesRef.current = (JSON.parse(lista) as unknown[]).filter(esCredencial);
+      } else {
+        const actual = reservationRef.current;
+        if (actual && sessionStorage.getItem(DECISION_SHOWN_KEY) !== actual.reserva_id) {
+          pendientesRef.current = [actual];
+        }
+      }
     } catch {
       /* El chat sigue funcionando si el almacenamiento está bloqueado. */
     }
@@ -90,34 +116,37 @@ export default function ReservasChatInterface({
   }, []);
 
   // Las reservas del chat web no tienen WhatsApp: cuando el administrador
-  // aprueba o rechaza, el chat lo avisa aquí. Se consulta cada 20 s solo con
-  // la pestaña visible y se detiene al mostrar la decisión.
+  // aprueba o rechaza, el chat lo avisa aquí. Se consulta cada 20 s solo con la
+  // pestaña visible, por cada reserva que aún no tiene decisión.
   useEffect(() => {
     let active = true;
+    let consultando = false;
     const check = async () => {
-      const reservation = reservationRef.current;
-      if (!reservation || document.visibilityState === "hidden") return;
-      try {
-        if (sessionStorage.getItem(DECISION_SHOWN_KEY) === reservation.reserva_id) return;
-      } catch {
-        /* Sin almacenamiento: puede repetirse el aviso tras recargar. */
-      }
-      try {
-        const status = await getReservationStatus(STATUS_URL, reservation);
-        if (!active || !status.final || !status.mensaje) return;
+      if (consultando || document.visibilityState === "hidden") return;
+      consultando = true;
+      for (const reservation of [...pendientesRef.current]) {
         try {
-          sessionStorage.setItem(DECISION_SHOWN_KEY, reservation.reserva_id);
+          const status = await getReservationStatus(STATUS_URL, reservation);
+          if (!active) break;
+          if (!status.final || !status.mensaje) continue;
+          pendientesRef.current = pendientesRef.current.filter(
+            (p) => p.reserva_id !== reservation.reserva_id,
+          );
+          guardarPendientes(pendientesRef.current);
+          try {
+            sessionStorage.setItem(DECISION_SHOWN_KEY, reservation.reserva_id);
+          } catch {
+            /* ignorado */
+          }
+          setMessages((prev) => [
+            ...prev,
+            { role: "assistant", content: status.mensaje as string, timestamp: new Date() },
+          ]);
         } catch {
-          /* ignorado */
+          /* Sin red o error temporal: se reintenta en el siguiente ciclo. */
         }
-        setMessages((prev) => [
-          ...prev,
-          { role: "assistant", content: status.mensaje as string, timestamp: new Date() },
-        ]);
-        window.clearInterval(timer);
-      } catch {
-        /* Sin red o error temporal: se reintenta en el siguiente ciclo. */
       }
+      consultando = false;
     };
     const timer = window.setInterval(check, STATUS_POLL_MS);
     void check();
@@ -237,6 +266,11 @@ export default function ReservasChatInterface({
 
       if (typeof data.reserva_id === "string" && typeof data.receipt_token === "string") {
         reservationRef.current = { reserva_id: data.reserva_id, receipt_token: data.receipt_token };
+        pendientesRef.current = [
+          ...pendientesRef.current.filter((p) => p.reserva_id !== data.reserva_id),
+          reservationRef.current,
+        ];
+        guardarPendientes(pendientesRef.current);
         try {
           sessionStorage.setItem("semta.web.reservation", JSON.stringify(reservationRef.current));
         } catch {
