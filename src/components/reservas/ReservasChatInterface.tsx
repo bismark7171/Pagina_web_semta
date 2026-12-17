@@ -77,10 +77,10 @@ export default function ReservasChatInterface({
       {
         role: "assistant",
         content:
-          "¡Hola! ¿Qué espacio necesitas?\n\n" +
+          "¡Hola! ¿Qué espacio necesita?\n\n" +
           espaciosIniciales.current.map((espacio) => `• ${espacio.nombre}`).join("\n") +
           "\n\n" +
-          "Indica fecha y número de personas.",
+          "Indique la fecha y el número de personas.",
         timestamp: new Date(),
       },
     ]);
@@ -173,7 +173,7 @@ export default function ReservasChatInterface({
       // Mensaje del usuario
       const userMessage: Message = {
         role: "user",
-        content: inputText.trim() || (imageUrl ? "📸 Comprobante de pago" : ""),
+        content: inputText.trim() || (imageUrl ? "Comprobante de pago" : ""),
         imageUrl,
         timestamp: new Date(),
       };
