@@ -47,7 +47,7 @@ export const footerContact: Pick<
 export const footerData = {
   heading: "SEMTA - Servicios Múltiples de Tecnologías Apropiadas",
   subheading:
-    "Organización no gubernamental boliviana sin fines de lucro con Personería Jurídica reconocida. Trabajamos desde 1980 junto a comunidades andinas y valles en agroecología, microriego y tecnologías apropiadas.",
+    "Organización no gubernamental boliviana sin fines de lucro con Personería Jurídica reconocida. Trabajamos desde 1982 junto a comunidades andinas y valles en agroecología, microriego y tecnologías apropiadas.",
   columns: footerColumns,
   contact: footerContact,
 };

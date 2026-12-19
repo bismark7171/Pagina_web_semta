@@ -3,12 +3,11 @@ import { ControlButton } from "@/components/ui/ControlButton";
 
 import React, { useState } from "react";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
-import { siteDetails } from "@/data/siteDetails";
 
-export default function FloatingChat() {
+export default function FloatingChat({ numero }: { numero: string }) {
   const [isOpen, setIsOpen] = useState(false);
 
-  const whatsappNumber = siteDetails.contacto.whatsapp?.replace(/[^0-9]/g, "") || "59171500000";
+  const whatsappNumber = numero;
   const defaultMessage = encodeURIComponent(
     "Hola SEMTA, quisiera consultar información sobre sus proyectos, biblioteca o talleres.",
   );

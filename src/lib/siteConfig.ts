@@ -73,5 +73,7 @@ export async function getSiteConfig(): Promise<SiteConfig> {
 
 /** Número para enlaces wa.me (solo dígitos). */
 export function numeroWhatsApp(contacto: ConfigContacto): string {
-  return (contacto.whatsapp || contacto.telefono).replace(/\D/g, "");
+  const digitos = (contacto.whatsapp || contacto.telefono).replace(/\D/g, "");
+  // Celular boliviano de 8 dígitos guardado sin código de país: wa.me lo necesita.
+  return digitos.length === 8 && /^[67]/.test(digitos) ? `591${digitos}` : digitos;
 }

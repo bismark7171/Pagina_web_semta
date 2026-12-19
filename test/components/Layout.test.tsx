@@ -105,25 +105,32 @@ describe("Footer", () => {
 
 describe("FloatingChat", () => {
   it("renderiza sin errores", () => {
-    const { container } = render(<FloatingChat />);
+    const { container } = render(<FloatingChat numero="59179199735" />);
     expect(container).toBeTruthy();
   });
 
   it("muestra el botón flotante", () => {
-    render(<FloatingChat />);
+    render(<FloatingChat numero="59179199735" />);
     expect(screen.getByLabelText("Atención directa por WhatsApp")).toBeInTheDocument();
   });
 
   it("abre el panel al hacer click", () => {
-    render(<FloatingChat />);
+    render(<FloatingChat numero="59179199735" />);
     const btn = screen.getByLabelText("Atención directa por WhatsApp");
     fireEvent.click(btn);
     expect(screen.getByText("Atención SEMTA")).toBeInTheDocument();
     expect(screen.getByText("Chatear por WhatsApp")).toBeInTheDocument();
   });
 
+  it("el enlace de WhatsApp usa el número configurado en SEMTA", () => {
+    render(<FloatingChat numero="59179199735" />);
+    fireEvent.click(screen.getByLabelText("Atención directa por WhatsApp"));
+    const enlace = screen.getByText("Chatear por WhatsApp").closest("a");
+    expect(enlace?.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/59179199735\?text=/);
+  });
+
   it("cierra el panel con el botón de cerrar", async () => {
-    render(<FloatingChat />);
+    render(<FloatingChat numero="59179199735" />);
     fireEvent.click(screen.getByLabelText("Atención directa por WhatsApp"));
     const btn = screen.getByLabelText("Cerrar chat");
     fireEvent.click(btn);

@@ -1,6 +1,7 @@
 "use client";
 import { ControlButton } from "@/components/ui/ControlButton";
 
+import { useRef } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { heroSlides } from "@/data/heroSlides";
@@ -33,6 +34,8 @@ export default function HeroSlider() {
   const {
     index: current,
     goTo,
+    next,
+    prev,
     paused,
     pause,
     resume,
@@ -57,12 +60,37 @@ export default function HeroSlider() {
 
   const slide = heroSlides[current]!;
 
+  // Deslizar con el dedo (móvil): solo gestos claramente horizontales, para no
+  // interferir con el desplazamiento vertical de la página.
+  const toque = useRef<{ x: number; y: number } | null>(null);
+  const alTocar = (e: React.TouchEvent) => {
+    const t = e.touches[0];
+    toque.current = t ? { x: t.clientX, y: t.clientY } : null;
+  };
+  const alSoltar = (e: React.TouchEvent) => {
+    const inicio = toque.current;
+    const t = e.changedTouches[0];
+    toque.current = null;
+    if (!inicio || !t) return;
+    const dx = t.clientX - inicio.x;
+    const dy = t.clientY - inicio.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0) next();
+      else prev();
+    }
+  };
+
+  // En pantallas táctiles el "mouseenter" simulado dejaba el carrusel detenido para
+  // siempre tras el primer toque: la pausa por cursor solo aplica al mouse real.
+  const esMouse = (e: React.PointerEvent) => e.pointerType === "mouse";
   return (
     <section
       className="relative min-h-[92vh] overflow-hidden bg-bosque"
       style={{ position: "relative" }}
-      onMouseEnter={pause}
-      onMouseLeave={resume}
+      onPointerEnter={(e) => esMouse(e) && pause()}
+      onPointerLeave={(e) => esMouse(e) && resume()}
+      onTouchStart={alTocar}
+      onTouchEnd={alSoltar}
       onFocusCapture={pause}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) resume();
@@ -199,7 +227,8 @@ export default function HeroSlider() {
 
             {/* Dots + contador */}
             <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1.5">
+              {/* Puntos solo en móvil: en escritorio la navegación son las barras. */}
+              <div className="flex items-center gap-1.5 md:hidden">
                 {heroSlides.map((_, i) => (
                   <ControlButton
                     key={i}

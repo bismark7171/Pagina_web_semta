@@ -112,9 +112,14 @@ export default function LineasDeAccion() {
           </div>
         </FadeIn>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Móvil: se desliza de lado (scroll-snap); desde sm vuelve a la cuadrícula. */}
+        <div className="-mx-gutter-mobile mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-gutter-mobile pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
           {LINEAS_ACCION.map((linea, index) => (
-            <FadeIn key={linea.id} delay={index * 0.1}>
+            <FadeIn
+              key={linea.id}
+              delay={index * 0.1}
+              className="w-[82%] shrink-0 snap-center sm:w-auto sm:shrink"
+            >
               <div id={linea.id} className="h-full scroll-mt-32">
                 <Card
                   hoverable

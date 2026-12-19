@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import HomeFeaturedProject from "@/components/home/HomeFeaturedProject";
 import HeroSlider from "@/components/home/HeroSlider";
 import LineasDeAccion from "@/components/home/LineasDeAccion";
@@ -9,6 +10,10 @@ import HomeCta from "@/components/home/HomeCta";
 import QuienesSomos from "@/components/home/QuienesSomos";
 import HomeNoticias from "@/components/home/HomeNoticias";
 import { adminGetMunicipiosConProyectos } from "@/lib/firebase/adminProjectService";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 // ISR: las visitas pueden regenerar los datos públicos tras el intervalo de caché.
 export const revalidate = 60;

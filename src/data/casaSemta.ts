@@ -195,6 +195,56 @@ export const casaSemtaFaq = [
     icono: "place",
     color: "text-secondary",
   },
+  {
+    pregunta: "¿Qué normas hay y se permite el alcohol?",
+    respuesta:
+      "Está prohibido el consumo de bebidas alcohólicas. Pedimos respetar las normas de urbanidad y no alejarse mucho del área central. Las mascotas se permiten bajo compromiso de cuidado.",
+    icono: "gavel",
+    color: "text-tertiary",
+  },
+  {
+    pregunta: "¿Cómo se paga y cuál es la política de reserva?",
+    respuesta:
+      "Se acepta efectivo, depósito en cuenta y QR. Para reservar se requiere al menos el 50% del importe de la cotización. Al agendar necesitamos las fechas, la cantidad de personas y si requieres alimentación y/o hospedaje.",
+    icono: "payments",
+    color: "text-primary",
+  },
+  {
+    pregunta: "¿Es un lugar seguro?",
+    respuesta:
+      "Es un ambiente cerrado y contamos con cámaras en el ingreso, botiquín de primeros auxilios y personal responsable y de apoyo en el lugar.",
+    icono: "shield",
+    color: "text-secondary",
+  },
+  {
+    pregunta: "¿Qué se puede hacer y ver en la Casa y sus alrededores?",
+    respuesta:
+      "Puedes realizar caminatas y observar la producción en carpas solares. El valle ofrece una vista del Illimani y pequeños bosques de eucalipto, pino, álamo y kiswara. Cerca de la Casa se encuentra el segundo lago de Achocalla.",
+    icono: "hiking",
+    color: "text-tertiary",
+  },
+  {
+    pregunta: "¿Cuál es la historia de la Casa de Campo SEMTA?",
+    respuesta:
+      "En 1986 se inició la construcción de la Central de Capacitación y Experimentación Agroecológica. Su finalidad fue desarrollar actividades de producción, investigación-experimentación, capacitación y difusión en condiciones locales, alejándose del funcionamiento de una clásica «granja piloto». Todas las actividades se enmarcan en la agroecología y la autogestión.",
+    icono: "history_edu",
+    color: "text-primary",
+  },
+  {
+    pregunta: "¿Por qué canales y en qué horario puedo consultar?",
+    respuesta:
+      "Por WhatsApp (79199735, 65589433 o 73028499) y por Messenger, todos los días, a cualquier hora. También estamos en Facebook como «Casa de Campo Semta Achocalla».",
+    icono: "support_agent",
+    color: "text-secondary",
+  },
+];
+
+/** Opiniones de quienes visitaron la Casa (sin nombre propio). */
+export const casaSemtaOpiniones = [
+  {
+    texto: "Lugar amplio, acogedor, buena temperatura.",
+    autor: "Visitantes de la Casa SEMTA",
+  },
 ];
 
 export default casaSemtaServicios;

@@ -3,7 +3,7 @@ import CasaHero from "@/components/casa-semta/CasaHero";
 import ServicioCard from "@/components/casa-semta/ServicioCard";
 import GaleriaEspacios from "@/components/casa-semta/GaleriaEspacios";
 import CasaFaq from "@/components/casa-semta/CasaFaq";
-import { casaSemtaServicios, casaSemtaPhotogrid } from "@/data/casaSemta";
+import { casaSemtaServicios, casaSemtaPhotogrid, casaSemtaOpiniones } from "@/data/casaSemta";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Button } from "@/components/ui/Button";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
@@ -49,6 +49,23 @@ export default function CasaSemtaPage() {
             <h2 className="mt-3 font-headline-xl text-on-surface">Conoce nuestros ambientes</h2>
           </div>
           <GaleriaEspacios fotos={casaSemtaPhotogrid} />
+        </div>
+      </section>
+
+      {/* Opiniones de visitantes */}
+      <section className="py-16">
+        <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
+          <div className="mx-auto max-w-2xl text-center">
+            <SectionLabel icono="format_quote">Quienes nos visitan</SectionLabel>
+            {casaSemtaOpiniones.map((o) => (
+              <figure key={o.texto} className="mt-6">
+                <blockquote className="font-headline-lg text-on-surface">“{o.texto}”</blockquote>
+                <figcaption className="mt-3 text-body-sm text-on-surface-variant">
+                  {o.autor}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -3,11 +3,22 @@
  * Información institucional y metadatos globales del sitio SEMTA.
  */
 
+/**
+ * Dirección pública del sitio. Orden: NEXT_PUBLIC_SITE_URL (si se define a mano),
+ * el dominio de producción que Vercel entrega solo en cada despliegue y, como
+ * último respaldo, el dominio institucional. Así sitemap, robots y la vista previa
+ * al compartir siempre apuntan al sitio que realmente está publicado.
+ */
+const dominioVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (dominioVercel ? `https://${dominioVercel}` : "https://semta-bolivia.org");
+
 export const siteDetails = {
   siteName: "SEMTA",
   siteDescription:
     "40+ años fortaleciendo la resiliencia agroecológica comunitaria, la seguridad hídrica y las tecnologías apropiadas en el Altiplano y Valles de Bolivia.",
-  siteUrl: "https://semta-bolivia.org",
+  siteUrl,
   metadata: {
     title: "SEMTA · Tecnologías Apropiadas y Agroecología Comunitaria en Bolivia",
     description:

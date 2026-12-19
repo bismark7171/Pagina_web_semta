@@ -6,6 +6,7 @@ import ProjectModal from "@/components/projects/ProjectModal";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Button } from "@/components/ui/Button";
+import { normalizarMayusculas } from "@/lib/textFormat";
 
 export default function ProjectSpotlight({
   project,
@@ -31,7 +32,7 @@ export default function ProjectSpotlight({
             <div className="mt-6">
               <h3 className="font-semibold text-primary">Objetivo registrado</h3>
               <p className="mt-2 whitespace-pre-line break-words text-body-md text-on-surface-variant">
-                {objetivo}
+                {normalizarMayusculas(objetivo)}
               </p>
             </div>
           )}
@@ -39,7 +40,7 @@ export default function ProjectSpotlight({
             <div className="mt-6">
               <h3 className="font-semibold text-primary">Resultados registrados</h3>
               <p className="mt-2 whitespace-pre-line break-words text-body-md text-on-surface-variant">
-                {resultados}
+                {normalizarMayusculas(resultados)}
               </p>
             </div>
           )}
