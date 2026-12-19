@@ -23,7 +23,9 @@ if [ $? -ne 0 ]; then
 fi
 
 echo "🏗️  [pre-push] Verificando build de producción..."
-npm run build
+# Se construye en una carpeta aparte (.next-push) para no pisar el .next del
+# servidor de desarrollo (`npm run dev`): así subir a GitHub nunca rompe el local.
+SEMTA_BUILD_DIR=.next-push npm run build
 
 if [ $? -ne 0 ]; then
   echo "❌ [pre-push] Build falló. Push cancelado."
