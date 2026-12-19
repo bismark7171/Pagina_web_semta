@@ -28,7 +28,7 @@ export const heroSlides: HeroSlide[] = [
   {
     imagen:
       "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=2000&q=85",
-    alt: "Comunidades andinas cosechando cultivos nativos en el altiplano boliviano",
+    alt: "Imagen referencial: comunidades andinas cosechando cultivos nativos en el altiplano boliviano",
     chip: "Agroecología Andina",
     titulo: "Agua, producción sostenible y comunidades con futuro",
     descripcion:
@@ -47,7 +47,7 @@ export const heroSlides: HeroSlide[] = [
   {
     imagen:
       "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=2000&q=85",
-    alt: "Sistemas de captación de agua y riego tecnificado en zonas rurales",
+    alt: "Imagen referencial: sistemas de captación de agua y riego tecnificado en zonas rurales",
     chip: "Seguridad Hídrica",
     titulo: "Cosecha de agua y tecnologías limpias para el cambio climático",
     descripcion:
@@ -66,7 +66,7 @@ export const heroSlides: HeroSlide[] = [
   {
     imagen:
       "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=2000&q=85",
-    alt: "Mujeres líderes comunitarias en talleres de formación agroecológica",
+    alt: "Imagen referencial: mujeres líderes comunitarias en talleres de formación agroecológica",
     chip: "Equidad de Género",
     titulo: "Mujeres campesinas liderando la gestión de recursos y microempresas",
     descripcion:

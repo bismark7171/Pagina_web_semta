@@ -28,7 +28,7 @@ const LINEAS_ACCION: LineaAccion[] = [
     icono: "water_drop",
     imagen:
       "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80",
-    alt: "Atajado y sistema de captación de agua en el altiplano boliviano",
+    alt: "Imagen referencial: atajado y sistema de captación de agua en el altiplano boliviano",
     enlace: "/proyectos?tipo=Agua%20y%20Riego",
     items: [
       "Atajados familiares con geomembrana",
@@ -44,7 +44,7 @@ const LINEAS_ACCION: LineaAccion[] = [
     icono: "grass",
     imagen:
       "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=800&q=80",
-    alt: "Parcela agroecológica diversificada con hortalizas andinas",
+    alt: "Imagen referencial: parcela agroecológica diversificada con hortalizas andinas",
     enlace: "/proyectos?tipo=Agroecolog%C3%ADa",
     items: [
       "Biofábricas y caldos minerales locales",
@@ -60,7 +60,7 @@ const LINEAS_ACCION: LineaAccion[] = [
     icono: "solar_power",
     imagen:
       "https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=800&q=80",
-    alt: "Sistema de bombeo solar fotovoltaico en comunidad rural",
+    alt: "Imagen referencial: sistema de bombeo solar fotovoltaico en comunidad rural",
     enlace: "/proyectos?tipo=Tecnolog%C3%ADas%20Solares",
     items: [
       "Bombeo solar de agua subterránea",
@@ -76,7 +76,7 @@ const LINEAS_ACCION: LineaAccion[] = [
     icono: "diversity_3",
     imagen:
       "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80",
-    alt: "Asamblea comunitaria de lideresas indígenas en el altiplano",
+    alt: "Imagen referencial: asamblea comunitaria de lideresas indígenas en el altiplano",
     enlace: "/proyectos?tipo=Liderazgo%20de%20Mujeres",
     items: [
       "Escuelas de lideresas comunitarias",

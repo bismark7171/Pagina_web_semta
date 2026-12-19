@@ -14,7 +14,7 @@ export const casaSemtaServicios: IServicioCasa[] = [
       "Cinco ambientes para cursos, seminarios, campamentos, talleres, encuentros, cumpleaños y matrimonios en el Valle de Achocalla, con vista panorámica al Illimani.",
     imagen:
       "https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=1200&q=80",
-    alt: "Sala de conferencias y reuniones en Casa de Campo SEMTA Achocalla",
+    alt: "Imagen referencial: sala de conferencias y reuniones en Casa de Campo SEMTA Achocalla",
     badgeIcono: "meeting_room",
     badgeTexto: "Eventos & Talleres",
     checks: [
@@ -32,7 +32,7 @@ export const casaSemtaServicios: IServicioCasa[] = [
       "Alojamiento para 110 personas entre bloques de literas y cabañas, con baños privados en cabañas, wifi, parqueo y comedor para todo el grupo.",
     imagen:
       "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80",
-    alt: "Hospedaje en bloques y cabañas de la Casa de Campo SEMTA Achocalla",
+    alt: "Imagen referencial: hospedaje en bloques y cabañas de la Casa de Campo SEMTA Achocalla",
     badgeIcono: "hotel",
     badgeTexto: "Alojamiento",
     checks: [
@@ -50,7 +50,7 @@ export const casaSemtaServicios: IServicioCasa[] = [
       "Cocina equipada y comedor para grupos. Menú completo del día con productos frescos y agroecológicos. Se facilita contacto para transporte.",
     imagen:
       "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=80",
-    alt: "Comedor y cocina de la Casa de Campo SEMTA Achocalla",
+    alt: "Imagen referencial: comedor y cocina de la Casa de Campo SEMTA Achocalla",
     badgeIcono: "restaurant",
     badgeTexto: "Alimentación",
     checks: [
@@ -68,7 +68,7 @@ export const casaSemtaServicios: IServicioCasa[] = [
       "Tres hectáreas con vegetación natural, vista al Illimani, carpas solares demostrativas, cancha de fútbol 8, beach volley y senderos para caminata.",
     imagen:
       "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    alt: "Áreas verdes y carpas solares de la Casa de Campo SEMTA Achocalla",
+    alt: "Imagen referencial: áreas verdes y carpas solares de la Casa de Campo SEMTA Achocalla",
     badgeIcono: "park",
     badgeTexto: "Recreación & Naturaleza",
     checks: [
@@ -86,31 +86,31 @@ export const casaSemtaPhotogrid: ICasaPhoto[] = [
   {
     imagen:
       "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=85",
-    alt: "Vista general de la Casa de Campo SEMTA en el valle de Achocalla",
+    alt: "Imagen referencial: vista general de la Casa de Campo SEMTA en el valle de Achocalla",
     caption: "Casa de Campo SEMTA Achocalla · fundada en 1986",
   },
   {
     imagen:
       "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80",
-    alt: "Salón principal para 160 personas en Casa de Campo SEMTA Achocalla",
+    alt: "Imagen referencial: salón principal para 160 personas en Casa de Campo SEMTA Achocalla",
     caption: "Salón principal · capacidad 160 personas",
   },
   {
     imagen:
       "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80",
-    alt: "Cabañas con baño privado y bloques de hospedaje de la Casa de Campo SEMTA",
+    alt: "Imagen referencial: cabañas con baño privado y bloques de hospedaje de la Casa de Campo SEMTA",
     caption: "Hospedaje · 110 personas en bloques y cabañas",
   },
   {
     imagen:
       "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80",
-    alt: "Comedor y cocina equipada de la Casa de Campo SEMTA Achocalla",
+    alt: "Imagen referencial: comedor y cocina equipada de la Casa de Campo SEMTA Achocalla",
     caption: "Comedor y cocina · menú completo del día",
   },
   {
     imagen:
       "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
-    alt: "Carpas solares y áreas verdes de la Casa de Campo SEMTA Achocalla",
+    alt: "Imagen referencial: carpas solares y áreas verdes de la Casa de Campo SEMTA Achocalla",
     caption: "3 hectáreas · carpas solares, canchas y senderos",
   },
 ];
@@ -118,7 +118,7 @@ export const casaSemtaPhotogrid: ICasaPhoto[] = [
 export const casaSemtaHero = {
   imagen:
     "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=85",
-  alt: "Vista panorámica de la Casa de Campo SEMTA Achocalla con el Illimani al fondo",
+  alt: "Imagen referencial: vista panorámica de la Casa de Campo SEMTA Achocalla con el Illimani al fondo",
   direccion:
     "Zona Mullacani (cerca al segundo lago), Achocalla, La Paz · 3600 msnm · 30 km al sur de La Paz",
   horario: "Todos los días del año · fines de semana y feriados incluidos",

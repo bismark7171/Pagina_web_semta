@@ -26,8 +26,7 @@ export const siteDetails = {
   },
   contacto: {
     email: "contacto@semta-bolivia.org",
-    telefono: "+591 2 2412345",
-    whatsapp: "+591 71512345",
+    whatsapp: "79199735",
     direccion: "Av. Ecuador 2450, Sopocachi, La Paz - Bolivia",
     horario: "Lunes a Viernes: 08:30 – 17:00",
   },

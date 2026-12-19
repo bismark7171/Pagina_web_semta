@@ -40,7 +40,8 @@ export const footerContact: Pick<
 > &
   Partial<import("@/lib/firebase/configWebService").ConfigContacto> = {
   direccion: "Av. Ecuador 2450, Sopocachi, La Paz - Bolivia",
-  telefono: "+591 2 2412345",
+  telefono: "",
+  whatsapp: "79199735",
   email: "info@semta.org.bo",
 };
 

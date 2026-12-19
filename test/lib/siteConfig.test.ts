@@ -34,7 +34,8 @@ describe("getSiteConfig (configuración editable en SEMTA)", () => {
     const { contacto, redes } = await getSiteConfig();
 
     expect(contacto.email).toBe("nuevo@semta.org.bo");
-    expect(contacto.telefono).not.toBe(""); // un campo vacío cae al valor base
+    expect(contacto.direccion).not.toBe(""); // un campo vacío cae al valor base
+    expect(contacto.telefono).toBe(""); // ya no hay teléfono de ejemplo de respaldo
     expect(numeroWhatsApp(contacto)).toBe("59170000000");
     expect(redes.map((r) => r.name)).toEqual(["Facebook"]); // solo activas y con enlace real
   });

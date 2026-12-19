@@ -26,7 +26,7 @@ const bloques = [
   {
     titulo: "Tus derechos",
     cuerpo:
-      "Podés solicitar acceso, rectificación, cancelación u oposición de tus datos escribiendo a info@semta.org.bo con el asunto «Datos Personales». Respondemos dentro de los 10 días hábiles.",
+      "Puede solicitar acceso, rectificación, cancelación u oposición de tus datos escribiendo a info@semta.org.bo con el asunto «Datos Personales». Respondemos dentro de los 10 días hábiles.",
   },
   {
     titulo: "Seguridad",
