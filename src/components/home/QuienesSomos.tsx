@@ -2,10 +2,11 @@
 import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { nosotrosData } from "@/data/nosotros";
+import { aniosTrayectoria } from "@/lib/trayectoria";
 import { casaSemtaPhotogrid } from "@/data/casaSemta";
 
 export default function QuienesSomos() {
-  const anios = new Date().getFullYear() - nosotrosData.fundacion;
+  const anios = aniosTrayectoria();
   const fotoComunidad = casaSemtaPhotogrid[4];
 
   return (

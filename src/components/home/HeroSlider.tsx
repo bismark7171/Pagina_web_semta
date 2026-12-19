@@ -228,18 +228,25 @@ export default function HeroSlider() {
             {/* Dots + contador */}
             <div className="flex items-center gap-3">
               {/* Puntos solo en móvil: en escritorio la navegación son las barras. */}
-              <div className="flex items-center gap-1.5 md:hidden">
+              <div className="flex items-center md:hidden">
                 {heroSlides.map((_, i) => (
                   <ControlButton
                     key={i}
                     type="button"
                     onClick={() => goTo(i)}
                     aria-label={`Ir al slide ${i + 1}`}
-                    className={cn(
-                      "size-2.5 rounded-full transition-all",
-                      i === current ? "scale-125 bg-primary" : "bg-white/40 hover:bg-white/70",
-                    )}
-                  />
+                    className="group -mx-1 grid size-11 place-items-center"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "size-2.5 rounded-full transition-all",
+                        i === current
+                          ? "scale-125 bg-primary"
+                          : "bg-white/40 group-hover:bg-white/70",
+                      )}
+                    />
+                  </ControlButton>
                 ))}
               </div>
               <span className="ml-2 font-label-md text-white/70" aria-hidden="true">

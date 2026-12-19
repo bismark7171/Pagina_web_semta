@@ -1,3 +1,5 @@
+import { aniosTrayectoria } from "@/lib/trayectoria";
+
 /**
  * src/data/siteDetails.ts
  * Información institucional y metadatos globales del sitio SEMTA.
@@ -16,13 +18,11 @@ const siteUrl =
 
 export const siteDetails = {
   siteName: "SEMTA",
-  siteDescription:
-    "40+ años fortaleciendo la resiliencia agroecológica comunitaria, la seguridad hídrica y las tecnologías apropiadas en el Altiplano y Valles de Bolivia.",
+  siteDescription: `${aniosTrayectoria()}+ años fortaleciendo la resiliencia agroecológica comunitaria, la seguridad hídrica y las tecnologías apropiadas en el Altiplano y Valles de Bolivia.`,
   siteUrl,
   metadata: {
     title: "SEMTA · Tecnologías Apropiadas y Agroecología Comunitaria en Bolivia",
-    description:
-      "40+ años fortaleciendo la resiliencia agroecológica comunitaria, la seguridad hídrica y las tecnologías apropiadas en el Altiplano y Valles de Bolivia.",
+    description: `${aniosTrayectoria()}+ años fortaleciendo la resiliencia agroecológica comunitaria, la seguridad hídrica y las tecnologías apropiadas en el Altiplano y Valles de Bolivia.`,
   },
   contacto: {
     email: "contacto@semta-bolivia.org",

@@ -174,7 +174,7 @@ export default function LineasDeAccion() {
                     <div className="mt-auto pt-8">
                       <Link
                         href={linea.enlace}
-                        className="inline-flex items-center gap-2 text-label-sm font-bold uppercase tracking-wider text-primary transition-all group-hover:gap-3"
+                        className="inline-flex items-center gap-2 text-label-sm font-bold uppercase tracking-wider text-primary transition-all group-hover:gap-3 max-md:min-h-11"
                       >
                         <span>Ver proyectos</span>
                         <MaterialIcon name="arrow_forward" className="text-[18px]" />

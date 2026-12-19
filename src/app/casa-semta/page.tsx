@@ -47,6 +47,10 @@ export default function CasaSemtaPage() {
           <div className="mb-12">
             <SectionLabel icono="photo_library">Recorrido Fotográfico</SectionLabel>
             <h2 className="mt-3 font-headline-xl text-on-surface">Conoce nuestros ambientes</h2>
+            <p className="mt-3 max-w-2xl text-body-sm text-on-surface-variant">
+              Las fotografías de esta galería son referenciales. Estamos incorporando imágenes
+              reales de la Casa; para ver los ambientes actuales, consúltenos por WhatsApp.
+            </p>
           </div>
           <GaleriaEspacios fotos={casaSemtaPhotogrid} />
         </div>

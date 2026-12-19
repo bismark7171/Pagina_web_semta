@@ -14,6 +14,7 @@
 import dynamic from "next/dynamic";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
+import { CargarAlVer } from "@/components/ui/CargarAlVer";
 import { projects } from "@/data/projects";
 import type { MunicipioMapa } from "./MapaBoliviaInner";
 
@@ -34,18 +35,22 @@ const defaultMunicipios: MunicipioMapa[] = (() => {
   }));
 })();
 
-// Carga diferida: no afecta el LCP de la página principal
-const MapaBoliviaInner = dynamic(() => import("./MapaBoliviaInner"), {
-  ssr: false,
-  loading: () => (
-    // Skeleton mientras carga el JS de Leaflet
+// Mismo aspecto mientras el mapa espera ser visible y mientras descarga su JS.
+function MapaCargando() {
+  return (
     <div className="flex h-[420px] items-center justify-center rounded-2xl bg-surface-container animate-pulse">
       <div className="text-center">
         <MaterialIcon name="map" className="text-[40px] text-on-surface-variant/30" />
         <p className="mt-2 text-body-sm text-on-surface-variant/50">Cargando mapa...</p>
       </div>
     </div>
-  ),
+  );
+}
+
+// Carga diferida: no afecta el LCP de la página principal
+const MapaBoliviaInner = dynamic(() => import("./MapaBoliviaInner"), {
+  ssr: false,
+  loading: () => <MapaCargando />,
 });
 
 interface Props {
@@ -77,9 +82,13 @@ export default function MapaBolivia({ municipios = defaultMunicipios, className 
           </div>
 
           {/* Mapa */}
-          <div className="relative min-h-[420px] w-full overflow-hidden rounded-2xl">
+          {/* El mapa (Leaflet, ~145 kB) solo se carga al acercarse: no pesa en la primera pantalla. */}
+          <CargarAlVer
+            className="relative min-h-[420px] w-full overflow-hidden rounded-2xl"
+            placeholder={<MapaCargando />}
+          >
             <MapaBoliviaInner municipios={municipios} />
-          </div>
+          </CargarAlVer>
 
           {/* Nota mobile */}
           <p className="mt-3 text-label-md text-on-surface-variant/60 sm:hidden">

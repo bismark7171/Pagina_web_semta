@@ -11,10 +11,12 @@ export interface ImpactMetric {
   footer: string;
 }
 
+import { aniosTrayectoria } from "@/lib/trayectoria";
+
 export const impactMetrics: ImpactMetric[] = [
   {
     icono: "nature_people",
-    valor: "40+",
+    valor: `${aniosTrayectoria()}+`,
     titulo: "Años de trabajo continuo",
     descripcion:
       "Cuatro décadas de investigación aplicada, diálogo de saberes y acción territorial en Bolivia.",

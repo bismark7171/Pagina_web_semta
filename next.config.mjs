@@ -26,6 +26,17 @@ const nextConfig = {
       },
     ],
   },
+  async headers() {
+    // Encabezados que no cambian el comportamiento del sitio. El micrófono queda
+    // permitido solo para este dominio porque /llamar usa llamadas de voz.
+    const seguridad = [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=()" },
+    ];
+    return [{ source: "/:path*", headers: seguridad }];
+  },
   webpack: (config, { dev }) => {
     if (dev) {
       config.cache = false;

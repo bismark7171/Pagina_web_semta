@@ -3,8 +3,10 @@
  * Contenido institucional sobre historia, misión, valores y trayectoria de SEMTA.
  */
 
+import { ANIO_FUNDACION } from "@/lib/trayectoria";
+
 export const nosotrosData = {
-  fundacion: 1982,
+  fundacion: ANIO_FUNDACION,
   resumen:
     "Somos una organización no gubernamental boliviana comprometida con la soberanía alimentaria, la seguridad hídrica y el desarrollo agroecológico integral de los pueblos originarios.",
   enfoque:

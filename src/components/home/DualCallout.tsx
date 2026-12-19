@@ -13,9 +13,13 @@ export default function DualCallout() {
   return (
     <section className="bg-background py-20">
       <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="-mx-gutter-mobile flex snap-x snap-mandatory gap-4 overflow-x-auto px-gutter-mobile pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:grid lg:grid-cols-2 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0">
           {callouts.map((c, i) => (
-            <FadeIn key={c.titulo} delay={i * 0.12}>
+            <FadeIn
+              key={c.titulo}
+              delay={i * 0.12}
+              className="w-[88%] shrink-0 snap-center lg:w-auto lg:shrink"
+            >
               <article
                 className={cn(
                   "relative flex h-full flex-col overflow-hidden rounded-[2rem] p-8 lg:p-10 transition-all duration-300 hover:shadow-lg",

@@ -53,7 +53,7 @@ export default async function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               className="group relative block overflow-hidden rounded-xl border border-white/10 transition-opacity hover:opacity-90"
-              aria-label="Ver ubicación en Google Maps"
+              aria-label="Ver en Google Maps: ubicación de SEMTA"
             >
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d951.5!2d-68.165!3d-16.610!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTbCsDM2JzM2LjAiUyA2OMKwMDknNTQuMCJX!5e0!3m2!1ses!2sbo!4v1234567890"
@@ -147,9 +147,9 @@ export default async function Footer() {
           {/* Columnas de navegación */}
           {footerColumns.map((col) => (
             <div key={col.title}>
-              <h4 className="font-headline-sm text-label-caps uppercase tracking-wider text-primary-fixed">
+              <h3 className="font-headline-sm text-label-caps uppercase tracking-wider text-primary-fixed">
                 {col.title}
-              </h4>
+              </h3>
               <ul className="mt-4 space-y-2.5">
                 {col.links.map((link) => (
                   <li key={link.href}>

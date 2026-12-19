@@ -37,8 +37,8 @@ const variantStyles: Record<ButtonVariant, string> = {
 
 const sizeStyles: Record<ButtonSize, string> = {
   sm: "px-3.5 py-1.5 text-label-sm gap-1.5 rounded-xl",
-  md: "px-5 py-2.5 text-label-md gap-2 rounded-xl",
-  lg: "px-7 py-3 text-label-lg gap-2.5 rounded-xl",
+  md: "px-5 py-2.5 text-label-md gap-2 rounded-xl max-md:min-h-11",
+  lg: "px-7 py-3 text-label-lg gap-2.5 rounded-xl max-md:min-h-11",
 };
 
 export function Button({

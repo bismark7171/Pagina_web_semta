@@ -45,9 +45,13 @@ export default function ImpactMetrics({
           </div>
         </FadeIn>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="-mx-gutter-mobile mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-gutter-mobile pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
           {metrics.map((m, i) => (
-            <FadeIn key={m.titulo} delay={i * 0.12}>
+            <FadeIn
+              key={m.titulo}
+              delay={i * 0.12}
+              className="w-[84%] shrink-0 snap-center md:w-auto md:shrink"
+            >
               <TiltCard maxDeg={3} className="h-full rounded-2xl">
                 <article className="group h-full rounded-2xl border border-outline-variant bg-surface-container-lowest p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-semta">
                   <div className="flex items-center justify-between">

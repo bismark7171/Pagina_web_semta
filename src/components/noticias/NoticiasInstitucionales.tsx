@@ -53,7 +53,11 @@ export default function NoticiasInstitucionales({ completo = false }: { completo
         {/* Lista vertical — artículo completo visible directamente */}
         <div className="mt-10 flex flex-col gap-16">
           {visibles.map((n, i) => (
-            <FadeIn key={n.id} delay={i * 0.08}>
+            <FadeIn
+              key={n.id}
+              delay={i * 0.08}
+              className={!completo && i > 0 ? "hidden md:block" : undefined}
+            >
               <article className="grid gap-8 lg:grid-cols-[1fr_1.6fr]">
                 {/* Imagen */}
                 <div className="w-full">

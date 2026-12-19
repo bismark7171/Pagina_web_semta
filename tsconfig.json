@@ -39,7 +39,8 @@
     "**/*.ts",
     "**/*.tsx",
     ".next-review/types/**/*.ts",
-    ".next-push/types/**/*.ts"
+    ".next-push/types/**/*.ts",
+    ".next-fase3/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",
