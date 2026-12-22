@@ -129,8 +129,8 @@ export interface IServicioCasa {
   alt: string;
   badgeIcono: string;
   badgeTexto: string;
-  modalidadLabel: string;
-  modalidad: string;
+  modalidadLabel?: string;
+  modalidad?: string;
   checks: string[];
 }
 

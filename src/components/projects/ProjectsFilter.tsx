@@ -11,6 +11,8 @@ interface Props {
   total: number;
   municipios?: string[];
   tipos?: string[];
+  /** Estados que sí tienen proyectos; los vacíos no se ofrecen. */
+  estados?: string[];
   allValue?: string;
 }
 export default function ProjectsFilter({
@@ -19,6 +21,7 @@ export default function ProjectsFilter({
   total,
   municipios = municipiosProyecto,
   tipos = tiposProyecto,
+  estados,
   allValue = "Todos",
 }: Props) {
   const countText = `${total} proyecto${total !== 1 ? "s" : ""} encontrado${total !== 1 ? "s" : ""}`;
@@ -73,7 +76,7 @@ export default function ProjectsFilter({
       footer={
         <>
           <span className="text-label-sm font-medium text-on-surface-variant mr-1">Estado:</span>
-          {ESTADOS.map((est) => {
+          {ESTADOS.filter((e) => !estados || e === "Todos" || estados.includes(e)).map((est) => {
             const active = filtros.estado === est;
             return (
               <Button

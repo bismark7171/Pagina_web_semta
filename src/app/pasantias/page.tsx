@@ -1,4 +1,4 @@
-import { Card } from "@/components/ui/Card";
+import { Card, CardIcon } from "@/components/ui/Card";
 import type { Metadata } from "next";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { Button } from "@/components/ui/Button";
@@ -22,10 +22,8 @@ export default function PasantiasPage() {
 
       <div className="max-w-4xl mx-auto space-y-10 px-gutter-desktop py-16">
         <div className="grid gap-6 md:grid-cols-3">
-          <Card className="p-6 shadow-sm">
-            <span className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary mb-4">
-              <MaterialIcon name="agriculture" className="text-2xl" />
-            </span>
+          <Card hoverable className="p-6 shadow-sm">
+            <CardIcon name="agriculture" className="mb-4" />
             <h2 className="font-bold text-lg text-on-surface">Agronomía y Agroecología</h2>
             <p className="mt-2 text-body-sm text-on-surface-variant leading-relaxed">
               Bioinsumos, manejo de suelos, cultivos andinos resilientes y microclimas en
@@ -33,10 +31,8 @@ export default function PasantiasPage() {
             </p>
           </Card>
 
-          <Card className="p-6 shadow-sm">
-            <span className="grid size-12 place-items-center rounded-2xl bg-secondary/10 text-secondary mb-4">
-              <MaterialIcon name="water_drop" className="text-2xl" />
-            </span>
+          <Card hoverable className="p-6 shadow-sm">
+            <CardIcon name="water_drop" tono="secondary" className="mb-4" />
             <h2 className="font-bold text-lg text-on-surface">Recursos Hídricos</h2>
             <p className="mt-2 text-body-sm text-on-surface-variant leading-relaxed">
               Diseño de atajados, cosecha de agua de lluvia, microriego por goteo y monitoreo de
@@ -44,10 +40,8 @@ export default function PasantiasPage() {
             </p>
           </Card>
 
-          <Card className="p-6 shadow-sm">
-            <span className="grid size-12 place-items-center rounded-2xl bg-tertiary/10 text-tertiary mb-4">
-              <MaterialIcon name="groups" className="text-2xl" />
-            </span>
+          <Card hoverable className="p-6 shadow-sm">
+            <CardIcon name="groups" tono="tertiary" className="mb-4" />
             <h2 className="font-bold text-lg text-on-surface">Ciencias Sociales</h2>
             <p className="mt-2 text-body-sm text-on-surface-variant leading-relaxed">
               Gobernanza comunitaria del agua, liderazgo de mujeres campesinas y documentación de

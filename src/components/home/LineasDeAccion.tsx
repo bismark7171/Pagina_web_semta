@@ -5,7 +5,7 @@ import Link from "next/link";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { ZoomableImage } from "@/components/ui/ZoomableImage";
-import { Card } from "@/components/ui/Card";
+import { Card, CardIcon } from "@/components/ui/Card";
 import { FadeIn } from "@/components/ui/FadeIn";
 
 interface LineaAccion {
@@ -123,7 +123,7 @@ export default function LineasDeAccion() {
               <div id={linea.id} className="h-full scroll-mt-32">
                 <Card
                   hoverable
-                  className="group relative h-full flex flex-col overflow-hidden border-0 bg-surface-container-lowest transition-all duration-300 hover:-translate-y-2 hover:shadow-xl rounded-[2rem]"
+                  className="group relative h-full flex flex-col overflow-hidden border-0 bg-surface-container-lowest rounded-[2rem]"
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-green-50 to-emerald-50 opacity-0 transition-opacity duration-300 group-hover:opacity-100 pointer-events-none" />
 
@@ -144,9 +144,7 @@ export default function LineasDeAccion() {
 
                   <div className="relative z-10 flex flex-1 flex-col p-8">
                     <div className="flex items-center gap-4">
-                      <span className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:scale-110 shadow-sm">
-                        <MaterialIcon name={linea.icono} className="text-[24px]" />
-                      </span>
+                      <CardIcon name={linea.icono} />
                       <h3 className="font-headline-sm font-bold text-on-surface leading-tight transition-colors group-hover:text-primary">
                         {linea.titulo}
                       </h3>

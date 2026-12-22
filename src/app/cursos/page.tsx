@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import CursoCard from "@/components/cursos/CursoCard";
-import { cursosFallback } from "@/data/cursos";
+import CursosCarousel from "@/components/cursos/CursosCarousel";
 import { Button } from "@/components/ui/Button";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { getCursosPublicos } from "@/lib/firebase/cursosService";
 import { adaptCurso } from "@/lib/firebase/cursosAdapter";
+import { getSiteConfig } from "@/lib/siteConfig";
+import type { ICurso } from "@/types";
 import SectionHero from "@/components/ui/SectionHero";
 
 export const metadata: Metadata = {
@@ -16,15 +17,15 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 export default async function CursosPage() {
-  let cursos = cursosFallback;
+  // Solo cursos publicados en SEMTA; nunca cursos de ejemplo.
+  let cursos: ICurso[] = [];
+  const { contacto } = await getSiteConfig();
 
   try {
     const cursosFirebase = await getCursosPublicos();
-    if (cursosFirebase.length > 0) {
-      cursos = cursosFirebase.map(adaptCurso);
-    }
+    cursos = cursosFirebase.map(adaptCurso);
   } catch (error) {
-    console.error("Error cargando cursos de Firebase, usando fallback:", error);
+    console.error("Error cargando cursos de Firebase:", error);
   }
 
   return (
@@ -46,11 +47,19 @@ export default async function CursosPage() {
             Programa de Pasantías (340h)
           </Button>
         </div>
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {cursos.map((curso) => (
-            <CursoCard key={curso.id} curso={curso} />
-          ))}
-        </div>
+        {cursos.length > 0 ? (
+          <CursosCarousel cursos={cursos} email={contacto.email} />
+        ) : (
+          <div className="py-12 text-center">
+            <h2 className="font-headline-lg text-on-surface">Próximos cursos en preparación</h2>
+            <p className="mx-auto mt-3 max-w-xl text-body-md text-on-surface-variant">
+              Todavía no hay cursos publicados. Escríbanos para conocer las próximas fechas.
+            </p>
+            <Button href="/contacto" className="mt-6">
+              Escríbenos
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );

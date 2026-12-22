@@ -42,21 +42,23 @@ export default function ServicioCard({ servicio }: { servicio: IServicioCasa }) 
           ))}
         </ul>
 
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-outline-variant pt-4">
-          <div>
-            <p className="text-label-caps uppercase tracking-wider text-on-surface-variant">
-              {servicio.modalidadLabel}
-            </p>
-            <p className="text-label-lg font-semibold text-on-surface">{servicio.modalidad}</p>
+        {servicio.modalidad && (
+          <div className="mt-auto flex items-center justify-between gap-3 border-t border-outline-variant pt-4">
+            <div>
+              <p className="text-label-caps uppercase tracking-wider text-on-surface-variant">
+                {servicio.modalidadLabel}
+              </p>
+              <p className="text-label-lg font-semibold text-on-surface">{servicio.modalidad}</p>
+            </div>
+            <Link
+              href="/reservas"
+              aria-label={`Reservar: ${servicio.titulo}`}
+              className="grid size-11 place-items-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-on-primary"
+            >
+              <MaterialIcon name="arrow_forward" className="text-[22px]" />
+            </Link>
           </div>
-          <Link
-            href="/reservas"
-            aria-label={`Reservar: ${servicio.titulo}`}
-            className="grid size-11 place-items-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-on-primary"
-          >
-            <MaterialIcon name="arrow_forward" className="text-[22px]" />
-          </Link>
-        </div>
+        )}
       </div>
     </Card>
   );

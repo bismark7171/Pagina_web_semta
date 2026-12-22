@@ -14,16 +14,23 @@ import { useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Modal } from "@/components/ui/Modal";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
-import { Card, CardTitle, CardDescription } from "@/components/ui/Card";
+import { Card, CardIcon, CardTitle, CardDescription } from "@/components/ui/Card";
 import { ZoomableImage } from "@/components/ui/ZoomableImage";
+import { footerContact } from "@/data/footer";
 import type { ILibro } from "@/types";
 
 interface Props {
   libro: ILibro;
   destacado?: boolean;
+  /** Correo de SEMTA (Configuración web) para solicitar documentos sin PDF. */
+  email?: string;
 }
 
-export default function DocumentoCard({ libro, destacado = false }: Props) {
+export default function DocumentoCard({
+  libro,
+  destacado = false,
+  email = footerContact.email,
+}: Props) {
   const [detalleAbierto, setDetalleAbierto] = useState(false);
   const detalleButton = useRef<HTMLButtonElement>(null);
   const cerrarDetalle = () => {
@@ -48,7 +55,7 @@ export default function DocumentoCard({ libro, destacado = false }: Props) {
     </a>
   ) : (
     <a
-      href={`mailto:info@semta.org.bo?subject=${encodeURIComponent(
+      href={`mailto:${email}?subject=${encodeURIComponent(
         "Solicitud de documento: " + libro.titulo,
       )}`}
       className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-primary/10 px-5 py-2.5 text-label-md font-semibold text-primary transition-colors hover:bg-primary hover:text-on-primary"
@@ -69,7 +76,7 @@ export default function DocumentoCard({ libro, destacado = false }: Props) {
           <ZoomableImage
             src={portadaFinal}
             alt={`Portada de ${libro.titulo}`}
-            caption={`${libro.titulo}${libro.gestion && libro.gestion !== "—" ? ` (${libro.gestion})` : ""} · SEMTA`}
+            onOpen={() => setDetalleAbierto(true)}
             aspectRatioClass="h-52"
             imageClassName="!object-contain p-3"
             sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
@@ -78,9 +85,7 @@ export default function DocumentoCard({ libro, destacado = false }: Props) {
 
         {/* Cabecera con icono y etiqueta */}
         <div className="flex items-center justify-between gap-2 px-5 pt-4">
-          <span className="grid size-8 place-items-center rounded-2xl bg-primary-container/15 text-primary">
-            <MaterialIcon name={iconoFinal} className="text-[20px]" />
-          </span>
+          <CardIcon name={iconoFinal} size="sm" />
           <div className="flex flex-wrap gap-1.5">
             {destacado && (
               <span className="rounded-full bg-primary/15 px-3 py-1 text-label-caps uppercase tracking-wider text-primary">

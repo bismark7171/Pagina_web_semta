@@ -37,6 +37,9 @@ describe("Organización de los recorridos públicos", () => {
     expect(links).not.toContain("/reservar");
     expect(links).not.toContain("/llamar");
     expect(links).not.toContain("/agenda");
+    // Agenda desactivada: ni el menú ni el pie deben llevar a ella.
+    const enlacesPie = footerColumns.flatMap((column) => column.links).map((l) => l.href);
+    expect([...links, ...enlacesPie].some((href) => href.includes("agenda"))).toBe(false);
     expect(links).toContain("/verificar-certificado");
     expect(links).toContain("/pasantias");
     expect(

@@ -17,7 +17,6 @@ export { MaterialIcon } from "./MaterialIcon";
 export { Modal } from "./Modal";
 export { PageHero } from "./PageHero";
 export { SectionLabel } from "./SectionLabel";
-export { TiltCard } from "./TiltCard";
 
 export { SearchInput } from "./SearchInput";
 export { FilterToolbar } from "./FilterToolbar";
@@ -28,4 +27,4 @@ export { ControlButton } from "./ControlButton";
 export { DisclosureSection } from "./DisclosureSection";
 
 export { Carousel } from "./Carousel";
-export type { CarouselProps, CarouselRenderContext } from "./Carousel";
+export type { CarouselProps } from "./Carousel";

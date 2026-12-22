@@ -5,6 +5,12 @@ const nextConfig = {
   images: {
     remotePatterns: [
       {
+        // Fotos que sube el sistema SEMTA
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+        pathname: "/qtgzf0y4/**",
+      },
+      {
         protocol: "https",
         hostname: "lh3.googleusercontent.com",
       },

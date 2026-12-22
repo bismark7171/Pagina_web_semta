@@ -8,31 +8,26 @@ export const footerColumns = [
     title: "Institución",
     links: [
       { label: "Quiénes Somos", href: "/nosotros" },
-      { label: "Proyectos en Territorio", href: "/proyectos" },
-      { label: "Transparencia y Cuentas", href: "/transparencia" },
-      { label: "Casa de Campo Achocalla", href: "/casa-semta" },
+      { label: "Proyectos", href: "/proyectos" },
+      { label: "Noticias", href: "/noticias" },
+      { label: "Transparencia", href: "/transparencia" },
       { label: "Pasantías 340h", href: "/pasantias" },
     ],
   },
   {
-    title: "Servicios y Recursos",
+    title: "Servicios",
     links: [
-      { label: "Biblioteca Digital", href: "/biblioteca" },
-      { label: "Cursos y Certificaciones", href: "/cursos" },
-      { label: "Verificar Certificado QR", href: "/verificar-certificado" },
-      { label: "Actividades y talleres", href: "/noticias#agenda" },
+      { label: "Casa de Campo", href: "/casa-semta" },
       { label: "Reservar Espacios", href: "/reservas" },
-    ],
-  },
-  {
-    title: "Comunidad y Contacto",
-    links: [
-      { label: "Noticias y Novedades", href: "/noticias" },
-      { label: "Escríbenos", href: "/contacto" },
-      { label: "Política de Privacidad", href: "/privacidad" },
+      { label: "Cursos", href: "/cursos" },
+      { label: "Verificar Certificado", href: "/verificar-certificado" },
+      { label: "Biblioteca Digital", href: "/biblioteca" },
     ],
   },
 ];
+
+/** Enlaces legales: van una sola vez, en la barra inferior. */
+export const footerLegal = [{ label: "Política de Privacidad", href: "/privacidad" }];
 
 export const footerContact: Pick<
   import("@/lib/firebase/configWebService").ConfigContacto,

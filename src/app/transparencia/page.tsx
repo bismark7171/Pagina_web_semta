@@ -4,6 +4,7 @@ import { transparenciaDocs } from "@/data/transparencia";
 import EstadoBar from "@/components/transparencia/EstadoBar";
 import { getProyectosPublicos } from "@/lib/firebase/projectService";
 import { Button } from "@/components/ui/Button";
+import { getSiteConfig } from "@/lib/siteConfig";
 import SectionHero from "@/components/ui/SectionHero";
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export const revalidate = 60;
 export default async function TransparenciaPage() {
   let projects: Awaited<ReturnType<typeof getProyectosPublicos>> = [];
   let disponible = true;
+  const { contacto } = await getSiteConfig();
   try {
     projects = await getProyectosPublicos();
   } catch {
@@ -86,7 +88,7 @@ export default async function TransparenciaPage() {
                   <p className="text-body-sm text-on-surface-variant">{doc.nota}</p>
                 </div>
                 <Button
-                  href={`mailto:info@semta.org.bo?subject=${encodeURIComponent("Solicitud de documento: " + doc.titulo)}`}
+                  href={`mailto:${contacto.email}?subject=${encodeURIComponent("Solicitud de documento: " + doc.titulo)}`}
                   variant="outline"
                   size="sm"
                 >

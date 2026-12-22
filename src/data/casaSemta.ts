@@ -11,7 +11,7 @@ export const casaSemtaServicios: IServicioCasa[] = [
   {
     titulo: "Salas y Auditorio para Eventos",
     descripcion:
-      "Cinco ambientes para cursos, seminarios, campamentos, talleres, encuentros, cumpleaños y matrimonios en el Valle de Achocalla, con vista panorámica al Illimani.",
+      "Cursos, seminarios, talleres, encuentros, cumpleaños y matrimonios, con vista al Illimani.",
     imagen:
       "https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=1200&q=80",
     alt: "Imagen referencial: sala de conferencias y reuniones en Casa de Campo SEMTA Achocalla",
@@ -21,15 +21,11 @@ export const casaSemtaServicios: IServicioCasa[] = [
       "1 salón principal para 160 personas",
       "1 salón para 80 personas y 1 para 50 personas",
       "2 aulas para 35 personas c/u",
-      "Disponible todos los días del año, incluyendo fines de semana y feriados",
     ],
-    modalidadLabel: "Disponibilidad",
-    modalidad: "Todos los días del año · fines de semana y feriados incluidos",
   },
   {
     titulo: "Hospedaje para Grupos e Instituciones",
-    descripcion:
-      "Alojamiento para 110 personas entre bloques de literas y cabañas, con baños privados en cabañas, wifi, parqueo y comedor para todo el grupo.",
+    descripcion: "Alojamiento para 110 personas en bloques de literas y cabañas.",
     imagen:
       "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80",
     alt: "Imagen referencial: hospedaje en bloques y cabañas de la Casa de Campo SEMTA Achocalla",
@@ -37,17 +33,13 @@ export const casaSemtaServicios: IServicioCasa[] = [
     badgeTexto: "Alojamiento",
     checks: [
       "Bloques de literas (damas y varones) y cabañas con baño privado",
-      "Capacidad total 110 personas",
       "Wifi, parqueo y agua caliente",
-      "Tarifa referencial: Bs 50 por persona/noche",
     ],
-    modalidadLabel: "Tarifas",
-    modalidad: "Bs 50 por persona/noche · descuentos por volumen",
   },
   {
     titulo: "Alimentación y Servicio de Comedor",
     descripcion:
-      "Cocina equipada y comedor para grupos. Menú completo del día con productos frescos y agroecológicos. Se facilita contacto para transporte.",
+      "Menú completo del día con productos frescos y agroecológicos. Facilitamos contacto para transporte.",
     imagen:
       "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=80",
     alt: "Imagen referencial: comedor y cocina de la Casa de Campo SEMTA Achocalla",
@@ -56,16 +48,11 @@ export const casaSemtaServicios: IServicioCasa[] = [
     checks: [
       "Desayuno, refrigerio am/pm, almuerzo y cena",
       "Cocina equipada con personal de apoyo",
-      "Pago en efectivo, depósito en cuenta o QR",
-      "Tarifa referencial: Bs 97 por persona/día (menú completo)",
     ],
-    modalidadLabel: "Tarifa",
-    modalidad: "Bs 97 por persona/día · menú completo",
   },
   {
     titulo: "Áreas Recreativas y Producción Agroecológica",
-    descripcion:
-      "Tres hectáreas con vegetación natural, vista al Illimani, carpas solares demostrativas, cancha de fútbol 8, beach volley y senderos para caminata.",
+    descripcion: "Tres hectáreas de vegetación natural con vista al Illimani.",
     imagen:
       "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
     alt: "Imagen referencial: áreas verdes y carpas solares de la Casa de Campo SEMTA Achocalla",
@@ -77,16 +64,14 @@ export const casaSemtaServicios: IServicioCasa[] = [
       "Carpas solares con producción de kale y hortalizas",
       "Vista panorámica al Illimani y bosques de eucalipto, pino y álamo",
     ],
-    modalidadLabel: "Acceso",
-    modalidad: "Incluido en la tarifa de uso de espacios (Bs 20 por persona)",
   },
 ];
 
 export const casaSemtaPhotogrid: ICasaPhoto[] = [
   {
     imagen:
-      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=85",
-    alt: "Imagen referencial: vista general de la Casa de Campo SEMTA en el valle de Achocalla",
+      "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1200&q=85",
+    alt: "Imagen referencial: cultivos en el campo",
     caption: "Casa de Campo SEMTA Achocalla · fundada en 1986",
   },
   {
@@ -109,16 +94,16 @@ export const casaSemtaPhotogrid: ICasaPhoto[] = [
   },
   {
     imagen:
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
-    alt: "Imagen referencial: carpas solares y áreas verdes de la Casa de Campo SEMTA Achocalla",
+      "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80",
+    alt: "Imagen referencial: plantines en manos de una persona",
     caption: "3 hectáreas · carpas solares, canchas y senderos",
   },
 ];
 
 export const casaSemtaHero = {
   imagen:
-    "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=85",
-  alt: "Imagen referencial: vista panorámica de la Casa de Campo SEMTA Achocalla con el Illimani al fondo",
+    "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1600&q=85",
+  alt: "Imagen referencial: cultivos en el campo",
   direccion:
     "Zona Mullacani (cerca al segundo lago), Achocalla, La Paz · 3600 msnm · 30 km al sur de La Paz",
   horario: "Todos los días del año · fines de semana y feriados incluidos",
@@ -159,33 +144,27 @@ export const casaSemtaMetrics = [
   },
 ];
 
+/** Precios de referencia (documento de la dirección). Única fuente para la web. */
+export const casaSemtaTarifas = [
+  { concepto: "Hospedaje", precio: "Bs 50", unidad: "por persona y noche", icono: "bed" },
+  { concepto: "Uso de espacios", precio: "Bs 20", unidad: "por persona", icono: "meeting_room" },
+  {
+    concepto: "Alimentación completa",
+    precio: "Bs 97",
+    unidad: "por persona y día",
+    icono: "restaurant",
+  },
+];
+
+export const casaSemtaHistoria =
+  "En 1986 se inició la construcción de la Central de Capacitación y Experimentación Agroecológica, para producir, investigar, capacitar y difundir en condiciones locales, con un enfoque de agroecología y autogestión, distinto al de una granja piloto clásica.";
+
 export const casaSemtaFaq = [
   {
-    pregunta: "¿Cómo puedo reservar y cuál es el costo?",
+    pregunta: "¿Cómo reservo y cómo se paga?",
     respuesta:
-      "Contáctanos por WhatsApp al 79199735, 65589433 o 73028499. Las tarifas referenciales son: Hospedaje Bs 50 por persona/noche, Uso de espacios Bs 20 por persona, Alimentación completa (desayuno, refrigerio am/pm, almuerzo y cena) Bs 97 por persona. Se realizan descuentos por cantidad. Para reservar se requiere el 50% del importe.",
+      "Escríbanos por WhatsApp al 79199735, 65589433 o 73028499 (también por Messenger), todos los días. Indique las fechas, la cantidad de personas y si requiere alimentación u hospedaje. La reserva se confirma con al menos el 50% de la cotización. Aceptamos efectivo, depósito en cuenta y QR.",
     icono: "event",
-    color: "text-primary",
-  },
-  {
-    pregunta: "¿Qué opciones de hospedaje hay disponibles?",
-    respuesta:
-      "Contamos con bloques de literas diferenciados (damas y varones) y cabañas con baño privado. La capacidad total es de 110 personas. Se permiten mascotas bajo compromiso de cuidado.",
-    icono: "bed",
-    color: "text-secondary",
-  },
-  {
-    pregunta: "¿Qué tipo de eventos se pueden realizar?",
-    respuesta:
-      "Cursos, seminarios, campamentos, talleres, encuentros institucionales, cumpleaños, matrimonios y retiros. El lugar está disponible todos los días del año, incluyendo fines de semana y feriados.",
-    icono: "celebration",
-    color: "text-tertiary",
-  },
-  {
-    pregunta: "¿Qué servicios básicos están incluidos?",
-    respuesta:
-      "WiFi, área de parqueo, cocina equipada, comedor, agua caliente, baños privados en cabañas, cancha de fútbol 8, beach volley y senderos de caminata en 3 hectáreas. Contamos con personal responsable y de apoyo. También facilitamos contacto para transporte.",
-    icono: "wifi",
     color: "text-primary",
   },
   {
@@ -203,38 +182,10 @@ export const casaSemtaFaq = [
     color: "text-tertiary",
   },
   {
-    pregunta: "¿Cómo se paga y cuál es la política de reserva?",
-    respuesta:
-      "Se acepta efectivo, depósito en cuenta y QR. Para reservar se requiere al menos el 50% del importe de la cotización. Al agendar necesitamos las fechas, la cantidad de personas y si requieres alimentación y/o hospedaje.",
-    icono: "payments",
-    color: "text-primary",
-  },
-  {
     pregunta: "¿Es un lugar seguro?",
     respuesta:
       "Es un ambiente cerrado y contamos con cámaras en el ingreso, botiquín de primeros auxilios y personal responsable y de apoyo en el lugar.",
     icono: "shield",
-    color: "text-secondary",
-  },
-  {
-    pregunta: "¿Qué se puede hacer y ver en la Casa y sus alrededores?",
-    respuesta:
-      "Puedes realizar caminatas y observar la producción en carpas solares. El valle ofrece una vista del Illimani y pequeños bosques de eucalipto, pino, álamo y kiswara. Cerca de la Casa se encuentra el segundo lago de Achocalla.",
-    icono: "hiking",
-    color: "text-tertiary",
-  },
-  {
-    pregunta: "¿Cuál es la historia de la Casa de Campo SEMTA?",
-    respuesta:
-      "En 1986 se inició la construcción de la Central de Capacitación y Experimentación Agroecológica. Su finalidad fue desarrollar actividades de producción, investigación-experimentación, capacitación y difusión en condiciones locales, alejándose del funcionamiento de una clásica «granja piloto». Todas las actividades se enmarcan en la agroecología y la autogestión.",
-    icono: "history_edu",
-    color: "text-primary",
-  },
-  {
-    pregunta: "¿Por qué canales y en qué horario puedo consultar?",
-    respuesta:
-      "Por WhatsApp (79199735, 65589433 o 73028499) y por Messenger, todos los días, a cualquier hora. También estamos en Facebook como «Casa de Campo Semta Achocalla».",
-    icono: "support_agent",
     color: "text-secondary",
   },
 ];

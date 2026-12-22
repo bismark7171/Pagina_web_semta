@@ -7,12 +7,13 @@ import { useState } from "react";
 import DocumentoCard from "@/components/biblioteca/DocumentoCard";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
+import { Carousel } from "@/components/ui/Carousel";
 import type { ILibro } from "@/types";
 
 // Máximo visible por sección sin filtros activos
 const INICIAL = 3;
 
-export default function BibliotecaCatalog({ libros }: { libros: ILibro[] }) {
+export default function BibliotecaCatalog({ libros, email }: { libros: ILibro[]; email?: string }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedYear, setSelectedYear] = useState("");
@@ -121,7 +122,12 @@ export default function BibliotecaCatalog({ libros }: { libros: ILibro[] }) {
             {filteredLibros.length > 0 ? (
               <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {filteredLibros.map((libro) => (
-                  <DocumentoCard key={libro.id} libro={libro} destacado={libro.esDestacado} />
+                  <DocumentoCard
+                    key={libro.id}
+                    email={email}
+                    libro={libro}
+                    destacado={libro.esDestacado}
+                  />
                 ))}
               </div>
             ) : (
@@ -145,14 +151,32 @@ export default function BibliotecaCatalog({ libros }: { libros: ILibro[] }) {
             <section className="bg-background py-16">
               <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
                 <SectionLabel icono="star">Destacados</SectionLabel>
-                <div className="mt-8 grid gap-6 md:grid-cols-2">
+
+                {/* Móvil: carrusel */}
+                <div className="mt-8 md:hidden">
+                  <Carousel
+                    label="Documentos destacados"
+                    autoPlay
+                    intervalMs={5000}
+                    showDots
+                    showArrows={destacados.length > 1}
+                    slideClassName="w-[82vw] max-w-xs flex-shrink-0 snap-start px-2"
+                  >
+                    {destacados.map((libro) => (
+                      <DocumentoCard key={libro.id} email={email} libro={libro} destacado />
+                    ))}
+                  </Carousel>
+                </div>
+
+                {/* Tablet / Desktop: grid */}
+                <div className="hidden md:grid gap-6 md:grid-cols-2">
                   {destacadosVisibles.map((libro) => (
-                    <DocumentoCard key={libro.id} libro={libro} destacado />
+                    <DocumentoCard key={libro.id} email={email} libro={libro} destacado />
                   ))}
                 </div>
-                {/* Ver más destacados */}
+                {/* Ver más destacados (solo desktop) */}
                 {!verTodosDestacados && destacados.length > INICIAL && (
-                  <div className="flex justify-center pt-6">
+                  <div className="hidden md:flex justify-center pt-6">
                     <Button
                       variant="outline"
                       size="md"
@@ -189,7 +213,7 @@ export default function BibliotecaCatalog({ libros }: { libros: ILibro[] }) {
                 <>
                   <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {catalogoVisible.map((libro) => (
-                      <DocumentoCard key={libro.id} libro={libro} />
+                      <DocumentoCard key={libro.id} email={email} libro={libro} />
                     ))}
                   </div>
                   {!verTodosCatalogo && catalogo.length > INICIAL && (
@@ -209,7 +233,12 @@ export default function BibliotecaCatalog({ libros }: { libros: ILibro[] }) {
                 // Si todos son destacados, mostrar todos igual en grilla
                 <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {libros.map((libro) => (
-                    <DocumentoCard key={libro.id} libro={libro} destacado={libro.esDestacado} />
+                    <DocumentoCard
+                      key={libro.id}
+                      email={email}
+                      libro={libro}
+                      destacado={libro.esDestacado}
+                    />
                   ))}
                 </div>
               )}

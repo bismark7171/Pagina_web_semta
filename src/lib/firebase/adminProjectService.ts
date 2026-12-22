@@ -4,6 +4,7 @@
  */
 
 import { getAdminDb } from "./admin";
+import { leerColeccionPublica } from "./lecturaPublica";
 import type { FirestoreProject } from "@/types";
 
 const COL_PROYECTOS = "proyectos";
@@ -44,10 +45,9 @@ export async function adminGetAllProjects(): Promise<FirestoreProject[]> {
 
 export async function adminGetMunicipios(): Promise<Record<string, string>> {
   try {
-    const db = getAdminDb();
-    const snap = await db.collection(COL_MUNICIPIOS).get();
+    const docs = await leerColeccionPublica(COL_MUNICIPIOS);
     const map: Record<string, string> = {};
-    snap.docs.forEach((doc) => {
+    docs.forEach((doc) => {
       const d = doc.data();
       map[doc.id] = (d.nombre as string) ?? doc.id;
     });
@@ -59,10 +59,9 @@ export async function adminGetMunicipios(): Promise<Record<string, string>> {
 
 export async function adminGetFinanciadores(): Promise<Record<string, string>> {
   try {
-    const db = getAdminDb();
-    const snap = await db.collection(COL_FINANCIADORES).get();
+    const docs = await leerColeccionPublica(COL_FINANCIADORES);
     const map: Record<string, string> = {};
-    snap.docs.forEach((doc) => {
+    docs.forEach((doc) => {
       const d = doc.data();
       map[doc.id] = (d.nombre as string) ?? doc.id;
     });
@@ -126,12 +125,10 @@ export async function adminGetMunicipiosConProyectos(): Promise<
     ubicacion?: { lat?: number; lng?: number };
   }>
 > {
-  const db = getAdminDb();
-
   // Traer proyectos públicos y municipios en paralelo
-  const [proySnap, munSnap] = await Promise.all([
-    db.collection(COL_PROYECTOS).where("esPublico", "==", true).get(),
-    db.collection(COL_MUNICIPIOS).get(),
+  const [proyectos, municipios] = await Promise.all([
+    leerColeccionPublica(COL_PROYECTOS, { esPublico: true }),
+    leerColeccionPublica(COL_MUNICIPIOS),
   ]);
 
   // Mapa id → datos del municipio (nombre + ubicación)
@@ -139,7 +136,7 @@ export async function adminGetMunicipiosConProyectos(): Promise<
     string,
     { nombre: string; ubicacion?: { lat?: number; lng?: number } }
   > = {};
-  for (const doc of munSnap.docs) {
+  for (const doc of municipios) {
     const d = doc.data() as Record<string, unknown>;
     const ub = (d.ubicacion ?? {}) as Record<string, number>;
     municipioData[doc.id] = {
@@ -153,7 +150,7 @@ export async function adminGetMunicipiosConProyectos(): Promise<
 
   // Contar proyectos por municipio
   const conteo: Record<string, number> = {};
-  for (const doc of proySnap.docs) {
+  for (const doc of proyectos) {
     const d = doc.data() as Record<string, unknown>;
     const ids = Array.isArray(d.municipioIds) ? (d.municipioIds as string[]) : [];
     for (const id of ids) {
@@ -175,10 +172,9 @@ export async function adminGetMunicipiosConProyectos(): Promise<
 
 export async function adminGetTiposProyecto(): Promise<Record<string, string>> {
   try {
-    const db = getAdminDb();
-    const snap = await db.collection(COL_TIPOS).get();
+    const docs = await leerColeccionPublica(COL_TIPOS);
     const map: Record<string, string> = {};
-    snap.docs.forEach((doc) => {
+    docs.forEach((doc) => {
       const d = doc.data();
       map[doc.id] = (d.nombre as string) ?? doc.id;
     });

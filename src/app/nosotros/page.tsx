@@ -3,8 +3,9 @@ import type { Metadata } from "next";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { nosotrosData, trayectoria, valores, indicadoresInstitucionales } from "@/data/nosotros";
-import { Card } from "@/components/ui/Card";
+import { Card, CardIcon } from "@/components/ui/Card";
 import { getMetricasImpacto, formatearMetrica } from "@/lib/firebase/metricsService";
+import { ANIO_FUNDACION, aniosTrayectoria } from "@/lib/trayectoria";
 import SectionHero from "@/components/ui/SectionHero";
 
 export const metadata: Metadata = {
@@ -21,9 +22,9 @@ export default async function NosotrosPage() {
   const indicadoresReales = [
     {
       icono: "schedule",
-      valor: "42",
+      valor: String(aniosTrayectoria()),
       label: "Años de servicio",
-      detalle: "Fundada en La Paz en 1982",
+      detalle: `Fundada en La Paz en ${ANIO_FUNDACION}`,
     },
     {
       icono: "location_city",
@@ -62,10 +63,8 @@ export default async function NosotrosPage() {
       <section className="py-20 bg-background">
         <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">
           <div className="grid gap-8 md:grid-cols-2">
-            <Card className="p-8 border-primary/20 bg-surface-container-lowest shadow-sm">
-              <span className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary">
-                <MaterialIcon name="flag" className="text-2xl" />
-              </span>
+            <Card hoverable className="p-8 border-primary/20 bg-surface-container-lowest shadow-sm">
+              <CardIcon name="flag" />
               <h2 className="mt-4 font-headline-md text-2xl font-bold text-on-surface">
                 Misión Institucional
               </h2>
@@ -74,10 +73,11 @@ export default async function NosotrosPage() {
               </p>
             </Card>
 
-            <Card className="p-8 border-secondary/20 bg-surface-container-lowest shadow-sm">
-              <span className="grid size-12 place-items-center rounded-2xl bg-secondary/10 text-secondary">
-                <MaterialIcon name="visibility" className="text-2xl" />
-              </span>
+            <Card
+              hoverable
+              className="p-8 border-secondary/20 bg-surface-container-lowest shadow-sm"
+            >
+              <CardIcon name="visibility" tono="secondary" />
               <h2 className="mt-4 font-headline-md text-2xl font-bold text-on-surface">
                 Visión de Futuro
               </h2>
@@ -101,18 +101,13 @@ export default async function NosotrosPage() {
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {valores.map((val) => (
-              <div
-                key={val.titulo}
-                className="rounded-2xl border border-outline-variant bg-surface p-6"
-              >
-                <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary mb-4">
-                  <MaterialIcon name={val.icono} className="text-xl" />
-                </span>
+              <Card key={val.titulo} hoverable className="p-6">
+                <CardIcon name={val.icono} className="mb-4" />
                 <h3 className="font-bold text-title-md text-on-surface">{val.titulo}</h3>
                 <p className="mt-2 text-body-sm text-on-surface-variant leading-relaxed">
                   {val.descripcion}
                 </p>
-              </div>
+              </Card>
             ))}
           </div>
         </div>

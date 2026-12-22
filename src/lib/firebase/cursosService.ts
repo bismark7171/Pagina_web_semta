@@ -4,6 +4,7 @@
  */
 
 import { getAdminDb } from "./admin";
+import { leerColeccionPublica } from "./lecturaPublica";
 
 const COL_CURSOS = "cursos";
 
@@ -67,22 +68,15 @@ export async function adminGetCursosActivos(): Promise<FirestoreCurso[]> {
 }
 
 /**
- * Obtiene cursos públicos (activo=true y esPublico=true).
+ * Cursos públicos (activo=true y esPublico=true) del sistema central.
  * Uso exclusivo desde páginas y servicios del servidor.
- * Usa Firebase Admin; no importar desde componentes cliente.
  */
 export async function getCursosPublicos(): Promise<FirestoreCurso[]> {
-  const db = getAdminDb();
-  let snap;
   try {
-    snap = await db
-      .collection(COL_CURSOS)
-      .where("activo", "==", true)
-      .where("esPublico", "==", true)
-      .get();
+    const docs = await leerColeccionPublica(COL_CURSOS, { activo: true, esPublico: true });
+    return docs.map(fromAdminCursoDoc);
   } catch (err) {
     console.warn("[cursosService] Error al consultar cursos públicos:", err);
     return [];
   }
-  return snap.docs.map(fromAdminCursoDoc);
 }

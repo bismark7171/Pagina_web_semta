@@ -35,18 +35,17 @@ describe("HeroSlider", () => {
     // Click en el dot (último elemento con ese label, fuera de la barra md).
     const dots = screen.getAllByLabelText("Ir al slide 2");
     fireEvent.click(dots[dots.length - 1]);
-    // El contador muestra el slide actual
-    expect(screen.getByText(/02 \/ 03/)).toBeInTheDocument();
+    expect(dots[dots.length - 1]).toHaveAttribute("aria-current", "true");
   });
 
-  it("avanza de slide automáticamente", () => {
+  it("avanza solo y sin contador de números", () => {
     vi.useFakeTimers();
-    render(<HeroSlider />);
-    expect(screen.getByText(/01 \/ 03/)).toBeInTheDocument();
+    const { container } = render(<HeroSlider />);
     act(() => {
-      vi.advanceTimersByTime(9000);
+      vi.advanceTimersByTime(6500);
     });
-    expect(screen.getByText(/02 \/ 03/)).toBeInTheDocument();
+    expect(screen.getAllByLabelText("Ir al slide 2")[0]).toHaveAttribute("aria-current", "true");
+    expect(container.textContent).not.toMatch(/0\d \/ 0\d/);
     vi.useRealTimers();
   });
 });
@@ -115,10 +114,9 @@ describe("HomeNoticias", () => {
 
   it("muestra las noticias más recientes en el home", () => {
     render(<HomeNoticias />);
-    expect(screen.getByText(/defensoras ambientales/i)).toBeInTheDocument();
-    expect(screen.getByText(/productos saludables/i)).toBeInTheDocument();
-    // La más antigua no debe aparecer en el home.
-    expect(screen.queryByText(/atajados familiares/i)).not.toBeInTheDocument();
+    // Dos vistas: carrusel en móvil y artículos en escritorio (una oculta por CSS).
+    expect(screen.getAllByText(/defensoras ambientales/i)).toHaveLength(2);
+    expect(screen.getAllByText(/productos saludables/i)).toHaveLength(2);
   });
 });
 

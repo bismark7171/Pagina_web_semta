@@ -39,7 +39,8 @@ describe("CasaHero", () => {
   it("muestra los botones de acción", () => {
     render(<CasaHero />);
     expect(screen.getByText("Reservar Espacio")).toBeInTheDocument();
-    expect(screen.getByText("Agenda de Talleres")).toBeInTheDocument();
+    // La agenda está desactivada: no debe ofrecerse desde la Casa.
+    expect(screen.queryByText("Agenda de Talleres")).not.toBeInTheDocument();
   });
 
   it("muestra la dirección de Achocalla en el hero", () => {

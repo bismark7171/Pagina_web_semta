@@ -1,5 +1,4 @@
-import { Card } from "@/components/ui/Card";
-import { MaterialIcon } from "@/components/ui/MaterialIcon";
+import { Card, CardIcon } from "@/components/ui/Card";
 export interface EspacioResumen {
   icono: string;
   nombre: string;
@@ -10,10 +9,8 @@ export interface EspacioResumen {
 }
 export default function EspacioCard({ espacio }: { espacio: EspacioResumen }) {
   return (
-    <Card className="min-w-0 p-6">
-      <span className="grid size-12 place-items-center rounded-2xl bg-primary-container/15 text-primary">
-        <MaterialIcon name={espacio.icono} className="text-[26px]" />
-      </span>
+    <Card hoverable className="min-w-0 p-6">
+      <CardIcon name={espacio.icono} />
       <h3 className="mt-4 font-headline-md text-on-surface">{espacio.nombre}</h3>
       <p className="mt-1 text-label-lg font-semibold text-primary">{espacio.capacidad}</p>
       <p className="mt-2 text-body-sm text-on-surface-variant">{espacio.detalle}</p>

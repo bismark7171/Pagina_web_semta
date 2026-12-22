@@ -10,22 +10,31 @@ import HomeCta from "@/components/home/HomeCta";
 import QuienesSomos from "@/components/home/QuienesSomos";
 import HomeNoticias from "@/components/home/HomeNoticias";
 import { adminGetMunicipiosConProyectos } from "@/lib/firebase/adminProjectService";
+import { getNoticiasPublicas } from "@/lib/firebase/noticiasService";
+import { noticias as noticiasFallback } from "@/data/noticias";
+import type { NoticiaItem } from "@/data/noticias";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-// ISR: las visitas pueden regenerar los datos públicos tras el intervalo de caché.
 export const revalidate = 60;
 
 export default async function HomePage() {
-  // Leer la presencia territorial desde el servicio de datos públicos.
   let municipios: Awaited<ReturnType<typeof adminGetMunicipiosConProyectos>> = [];
+  let noticias: NoticiaItem[] = noticiasFallback;
 
   try {
     municipios = await adminGetMunicipiosConProyectos();
   } catch {
-    // Firestore no disponible → componentes usan fallback estático
+    // Sin conexión con SEMTA: el mapa no se muestra, nunca con datos de ejemplo
+  }
+
+  try {
+    const fromFirebase = await getNoticiasPublicas();
+    if (fromFirebase.length > 0) noticias = fromFirebase;
+  } catch {
+    // fallback estático ya asignado
   }
 
   return (
@@ -34,10 +43,9 @@ export default async function HomePage() {
       <QuienesSomos />
       <LineasDeAccion />
       <HomeFeaturedProject />
-      <ImpactMetrics totalMunicipios={municipios.length > 0 ? municipios.length : undefined} />
-      {/* Mapa dinámico: municipios con proyectos públicos desde Firestore */}
-      <MapaBolivia municipios={municipios.length > 0 ? municipios : undefined} />
-      <HomeNoticias />
+      <ImpactMetrics />
+      {municipios.length > 0 && <MapaBolivia municipios={municipios} />}
+      <HomeNoticias noticias={noticias} />
       <DualCallout />
       <CooperantesCarousel />
       <HomeCta />

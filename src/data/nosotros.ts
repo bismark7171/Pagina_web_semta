@@ -3,7 +3,7 @@
  * Contenido institucional sobre historia, misión, valores y trayectoria de SEMTA.
  */
 
-import { ANIO_FUNDACION } from "@/lib/trayectoria";
+import { ANIO_FUNDACION, aniosTrayectoria } from "@/lib/trayectoria";
 
 export const nosotrosData = {
   fundacion: ANIO_FUNDACION,
@@ -87,9 +87,9 @@ export const valores = [
 export const indicadoresInstitucionales = [
   {
     icono: "schedule",
-    valor: "42",
+    valor: String(aniosTrayectoria()),
     label: "Años de servicio",
-    detalle: "Fundada en La Paz en 1982",
+    detalle: `Fundada en La Paz en ${ANIO_FUNDACION}`,
   },
   {
     icono: "location_city",

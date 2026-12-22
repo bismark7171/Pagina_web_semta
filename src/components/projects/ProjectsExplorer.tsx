@@ -17,6 +17,9 @@ interface Props {
   initialTipo?: string;
 }
 
+/** Un proyecto puede abarcar varios municipios: "Corocoro, Calacoto". */
+const municipiosDe = (p: IProject) => p.municipio.split(", ").filter(Boolean);
+
 export default function ProjectsExplorer({
   projects,
   proyectos,
@@ -29,6 +32,7 @@ export default function ProjectsExplorer({
   const [estadoFilter, setEstadoFilter] = useState<string>("Todos");
   const [tipoFilter, setTipoFilter] = useState<string>("");
   const [requestedTipo, setRequestedTipo] = useState(initialTipo);
+  const [requestedMunicipio, setRequestedMunicipio] = useState("");
   const [municipioFilter, setMunicipioFilter] = useState<string>("");
   const [selectedProject, setSelectedProject] = useState<IProject | null>(null);
   // Cuántos proyectos mostrar cuando no hay filtros activos
@@ -61,17 +65,26 @@ export default function ProjectsExplorer({
     }
     const set = new Set<string>();
     allProjects.forEach((p) => {
-      if (p.municipio) set.add(p.municipio);
+      municipiosDe(p).forEach((municipio) => set.add(municipio));
     });
     return Array.from(set).sort();
   }, [allProjects, municipiosProp]);
+
+  // Enlace del mapa: /proyectos?municipio=Calacoto
+  useEffect(() => {
+    const buscado = requestedMunicipio.toLocaleLowerCase("es");
+    setMunicipioFilter(municipios.find((m) => m.toLocaleLowerCase("es") === buscado) ?? "");
+  }, [requestedMunicipio, municipios]);
+
+  // Solo se ofrecen los estados que tienen algún proyecto.
+  const estados = useMemo(() => allProjects.map((p) => String(p.estado)), [allProjects]);
 
   // Filtrado
   const filtered = useMemo(() => {
     return allProjects.filter((p) => {
       if (estadoFilter !== "Todos" && p.estado !== estadoFilter) return false;
       if (tipoFilter && p.tipo !== tipoFilter) return false;
-      if (municipioFilter && p.municipio !== municipioFilter) return false;
+      if (municipioFilter && !municipiosDe(p).includes(municipioFilter)) return false;
       if (search.trim()) {
         const q = search.toLowerCase();
         const haystack = [
@@ -113,21 +126,15 @@ export default function ProjectsExplorer({
     setVisibles(INICIAL);
   };
 
-  const gallery = useMemo(
-    () =>
-      proyectosVisibles.map((project) => ({
-        imagen: project.imagen,
-        alt: project.alt || project.titulo,
-        caption: `${project.titulo} - ${project.municipio}`,
-      })),
-    [proyectosVisibles],
-  );
   return (
     <div className="space-y-8">
       <Suspense fallback={null}>
-        <ProjectQueryFilter initialTipo={initialTipo} onChange={setRequestedTipo} />
+        <ProjectQueryFilter
+          initialTipo={initialTipo}
+          onChange={setRequestedTipo}
+          onMunicipio={setRequestedMunicipio}
+        />
       </Suspense>
-      <h1 className="font-headline-xl text-on-surface">Proyectos de impacto territorial</h1>
       {/* Barra de Filtros y Búsqueda */}
       <ProjectsFilter
         filtros={{
@@ -145,6 +152,7 @@ export default function ProjectsExplorer({
         total={filtered.length}
         tipos={tipos}
         municipios={municipios}
+        estados={estados}
         allValue=""
       />
       {/* Grilla de Resultados */}
@@ -164,14 +172,8 @@ export default function ProjectsExplorer({
       ) : (
         <>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {proyectosVisibles.map((proj, idx) => (
-              <ProjectCard
-                key={proj.id}
-                project={proj}
-                onOpen={() => setSelectedProject(proj)}
-                gallery={gallery}
-                galleryIndex={idx}
-              />
+            {proyectosVisibles.map((proj) => (
+              <ProjectCard key={proj.id} project={proj} onOpen={() => setSelectedProject(proj)} />
             ))}
           </div>
 

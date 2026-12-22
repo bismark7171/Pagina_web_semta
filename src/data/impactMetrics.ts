@@ -35,7 +35,7 @@ export const impactMetrics: ImpactMetric[] = [
     valor: "35",
     titulo: "Municipios atendidos",
     descripcion: "Presencia profunda en provincias de La Paz, Oruro, Potosí y Cochabamba.",
-    footer: "Cobertura acumulada en 35 municipios",
+    footer: "Acumulado histórico institucional",
   },
 ];
 

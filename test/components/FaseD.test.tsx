@@ -52,13 +52,12 @@ describe("Lightbox — GaleriaEspacios", () => {
   it("renderiza la grilla de fotos con botones de ampliar", () => {
     const { container } = render(<GaleriaEspacios fotos={dosFotos} />);
     expect(container).toBeTruthy();
-    expect(screen.getAllByRole("button").length).toBe(2);
     expect(screen.getAllByLabelText(/Ver imagen ampliada:/).length).toBe(2);
   });
 
   it("abre el dialogo al tocar una foto", () => {
     render(<GaleriaEspacios fotos={dosFotos} />);
-    fireEvent.click(screen.getAllByRole("button")[0]);
+    fireEvent.click(screen.getAllByLabelText(/Ver imagen ampliada:/)[0]);
     expect(screen.getByText("1 / 2")).toBeInTheDocument();
   });
 
@@ -76,7 +75,7 @@ describe("Lightbox — GaleriaEspacios", () => {
 
   it("cierra con Escape", () => {
     render(<GaleriaEspacios fotos={dosFotos} />);
-    fireEvent.click(screen.getAllByRole("button")[0]);
+    fireEvent.click(screen.getAllByLabelText(/Ver imagen ampliada:/)[0]);
     expect(screen.getByText("1 / 2")).toBeInTheDocument();
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByText("1 / 2")).not.toBeInTheDocument();

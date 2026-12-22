@@ -38,16 +38,18 @@ export default function NewsletterForm() {
   };
 
   return (
-    <div>
-      <h4 className="font-headline-sm text-label-caps uppercase tracking-wider text-primary-fixed">
-        Boletín
-      </h4>
-      <p className="mt-4 text-body-sm text-white/80">
-        Suscríbete para recibir noticias, cursos y nuevas publicaciones.
-      </p>
+    <div className="grid items-center gap-x-10 gap-y-4 lg:grid-cols-2">
+      <div>
+        <h4 className="font-headline-sm text-label-caps uppercase tracking-wider text-primary-fixed">
+          Boletín
+        </h4>
+        <p className="mt-4 text-body-sm text-white/80">
+          Suscríbete para recibir noticias, cursos y nuevas publicaciones.
+        </p>
+      </div>
 
-      <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-2">
-        <div className="relative">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <div className="relative flex-1">
           <label htmlFor={emailId} className="sr-only">
             Correo electrónico para el boletín
           </label>

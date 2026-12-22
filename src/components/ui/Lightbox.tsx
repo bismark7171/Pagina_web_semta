@@ -73,8 +73,12 @@ export function Lightbox({ fotos, indiceInicial, onClose }: LightboxProps) {
   }, [onClose, prev, next, zoom, resetZoom]);
 
   // Pan con puntero (mouse/touch/stylus)
+  const inicioDeslizar = useRef<number | null>(null);
   const handlePointerDown = (e: React.PointerEvent) => {
-    if (zoom <= 1) return;
+    if (zoom <= 1) {
+      inicioDeslizar.current = e.pointerType === "touch" ? e.clientX : null;
+      return;
+    }
     e.preventDefault();
     setIsPanning(true);
     setDragStart({ x: e.clientX, y: e.clientY, panX: pan.x, panY: pan.y });
@@ -90,6 +94,12 @@ export function Lightbox({ fotos, indiceInicial, onClose }: LightboxProps) {
   };
 
   const handlePointerUp = (e: React.PointerEvent) => {
+    const inicio = inicioDeslizar.current;
+    inicioDeslizar.current = null;
+    if (inicio !== null && fotos.length > 1 && Math.abs(e.clientX - inicio) > 50) {
+      if (e.clientX < inicio) next();
+      else prev();
+    }
     setIsPanning(false);
     (e.target as HTMLElement).releasePointerCapture?.(e.pointerId);
   };
@@ -111,7 +121,7 @@ export function Lightbox({ fotos, indiceInicial, onClose }: LightboxProps) {
         <Dialog.Panel className="relative w-full max-w-6xl">
           {/* Barra superior */}
           <div className="mb-4 flex items-center justify-between gap-4 text-white">
-            <Dialog.Title className="font-headline-md text-lg md:text-xl font-semibold pr-4">
+            <Dialog.Title className="font-headline-md line-clamp-2 text-lg md:text-xl font-semibold pr-4">
               {foto.caption || foto.alt}
             </Dialog.Title>
 
@@ -166,8 +176,8 @@ export function Lightbox({ fotos, indiceInicial, onClose }: LightboxProps) {
           <div
             ref={imageContainerRef}
             className={cn(
-              "relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-2xl bg-black/50 shadow-2xl",
-              zoom > 1 ? "cursor-grab" : "cursor-default",
+              "relative flex aspect-[16/10] max-h-[70vh] w-full items-center justify-center overflow-hidden rounded-2xl bg-black/50 shadow-2xl",
+              zoom > 1 ? "cursor-grab touch-none" : "cursor-default touch-pan-y",
               isPanning && "cursor-grabbing",
             )}
             onPointerDown={handlePointerDown}
@@ -206,7 +216,7 @@ export function Lightbox({ fotos, indiceInicial, onClose }: LightboxProps) {
             <p className="text-label-sm text-white/60">
               {zoom > 1
                 ? "Arrastra para explorar · doble clic para restablecer"
-                : "Usa +/- o la rueda del ratón para ampliar"}
+                : "Toca dos veces para ampliar"}
             </p>
 
             {fotos.length > 1 && (

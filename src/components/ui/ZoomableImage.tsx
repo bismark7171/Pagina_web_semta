@@ -22,6 +22,8 @@ export interface ZoomableImageProps {
   galleryIndex?: number;
   clickToOpen?: boolean;
   showHoverButton?: boolean;
+  /** Si la foto pertenece a una ficha, tocarla abre la ficha en vez del visor. */
+  onOpen?: () => void;
   badge?: React.ReactNode;
   children?: React.ReactNode;
   onError?: (e: React.SyntheticEvent<HTMLImageElement, Event>) => void;
@@ -43,6 +45,7 @@ export function ZoomableImage({
   galleryIndex = 0,
   clickToOpen = true,
   showHoverButton = true,
+  onOpen,
   badge,
   children,
   onError,
@@ -58,6 +61,10 @@ export function ZoomableImage({
     if (e) {
       e.preventDefault();
       e.stopPropagation();
+    }
+    if (onOpen) {
+      onOpen();
+      return;
     }
     const fotos = gallery && gallery.length > 0 ? gallery : [{ imagen: imgSrc, alt, caption }];
 
@@ -100,7 +107,7 @@ export function ZoomableImage({
       {children && <div className="relative z-10">{children}</div>}
 
       {/* Botón discreto para ampliar (el clic en la imagen también abre) */}
-      {showHoverButton && (
+      {showHoverButton && !onOpen && (
         <ControlButton
           type="button"
           onClick={handleOpen}
@@ -118,8 +125,9 @@ export function ZoomableImage({
         <ControlButton
           type="button"
           onClick={handleOpen}
-          aria-label={`Ver imagen: ${alt}`}
-          className="absolute inset-0 z-0 size-full cursor-zoom-in border-0 bg-transparent p-0 text-transparent focus:outline-none"
+          aria-label={onOpen ? undefined : `Ver imagen: ${alt}`}
+          aria-hidden={onOpen ? true : undefined}
+          className={`absolute inset-0 z-0 size-full border-0 bg-transparent p-0 text-transparent focus:outline-none ${onOpen ? "cursor-pointer" : "cursor-zoom-in"}`}
           tabIndex={-1}
         />
       )}

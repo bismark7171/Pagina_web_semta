@@ -7,7 +7,12 @@ vi.mock("@/lib/firebase", () => ({
 }));
 import { normalizarMayusculas } from "@/lib/textFormat";
 import { numeroWhatsApp } from "@/lib/siteConfig";
-import { casaSemtaFaq } from "@/data/casaSemta";
+import {
+  casaSemtaFaq,
+  casaSemtaHistoria,
+  casaSemtaServicios,
+  casaSemtaTarifas,
+} from "@/data/casaSemta";
 import type { ConfigContacto } from "@/lib/firebase/configWebService";
 
 const contacto = (whatsapp: string, telefono = ""): ConfigContacto =>
@@ -63,9 +68,15 @@ describe("Casa SEMTA: contenido del director", () => {
     expect(texto).toMatch(/prohibido el consumo de bebidas alcohólicas/i);
     expect(texto).toMatch(/50%/);
     expect(texto).toMatch(/cámaras en el ingreso/i);
-    expect(texto).toMatch(/carpas solares/i);
-    expect(texto).toMatch(/1986/);
+    // Las actividades ya se describen en los servicios, no se repiten en las preguntas.
+    expect(JSON.stringify(casaSemtaServicios)).toMatch(/carpas solares/i);
+    expect(casaSemtaHistoria).toMatch(/1986/);
     expect(texto).toMatch(/79199735/);
+  });
+
+  it("reserva y pago van en una sola pregunta y los precios en un solo lugar", () => {
+    expect(casaSemtaFaq.filter((f) => /paga|reserv/i.test(f.pregunta))).toHaveLength(1);
+    expect(casaSemtaTarifas.map((t) => t.precio)).toEqual(["Bs 50", "Bs 20", "Bs 97"]);
   });
 
   it("las preguntas no se repiten (cada una es la clave de su tarjeta)", () => {

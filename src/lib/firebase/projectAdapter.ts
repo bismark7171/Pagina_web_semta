@@ -7,6 +7,7 @@
 
 import type { FirestoreProject } from "./projectService";
 import type { IProject, ProjectEstado, ProjectTipo } from "@/types";
+import { normalizarMayusculas } from "@/lib/textFormat";
 import { FALLBACK_IMAGE, normalizeImageUrl } from "@/lib/images";
 
 const ESTADO_MAP: Record<string, ProjectEstado> = {
@@ -31,14 +32,15 @@ export function adaptProject(
   financiadoresMap: Record<string, string> = {},
   tiposMap: Record<string, string> = {},
 ): IProject {
+  const lugares = Object.values(municipiosMap);
+  const legible = (texto: string) => normalizarMayusculas(texto, lugares);
   const munName =
     (fp.municipioIds ?? [])
       .map((id) => municipiosMap[id] ?? id)
       .filter(Boolean)
       .join(", ") || "Bolivia";
   const finName =
-    (fp.financiadorId ? (financiadoresMap[fp.financiadorId] ?? fp.financiadorId) : "") ||
-    "Cooperación Internacional";
+    (fp.financiadorId ? (financiadoresMap[fp.financiadorId] ?? fp.financiadorId) : "") || "";
   const tipoName =
     (fp.tipoProyectoId
       ? (tiposMap[fp.tipoProyectoId] ?? TIPO_MAP[fp.tipoProyectoId])
@@ -49,18 +51,20 @@ export function adaptProject(
 
   return {
     id: fp.proyectoId || fp._docId || "",
-    titulo: fp.nombre || "Proyecto SEMTA",
-    descripcion: fp.descripcion || "",
+    titulo: legible(fp.nombre ?? "") || "Proyecto SEMTA",
+    descripcion: legible(fp.descripcion ?? ""),
     estado: estadoUi,
-    tipo: tipoName as ProjectTipo,
+    tipo: (tipoName === tipoName.toUpperCase()
+      ? tipoName.charAt(0) + tipoName.slice(1).toLowerCase()
+      : tipoName) as ProjectTipo,
     municipio: munName,
     financiador: finName,
     cooperante: finName,
-    beneficiarios: fp.beneficiarios || "Comunidades participantes",
+    beneficiarios: legible(fp.beneficiarios ?? ""),
     gestion: String(fp.anio ?? ""),
     ubicacion: munName === "Bolivia" ? "Bolivia" : `${munName}, Bolivia`,
     imagen,
-    alt: fp.nombre ? `Proyecto SEMTA: ${fp.nombre}` : "Proyecto SEMTA",
+    alt: fp.nombre ? `Proyecto SEMTA: ${legible(fp.nombre)}` : "Proyecto SEMTA",
     codigo: fp.proyectoId ? `ID: ${fp.proyectoId}` : "",
     boton: "Ficha Técnica",
     search:

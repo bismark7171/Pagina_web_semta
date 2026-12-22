@@ -10,7 +10,11 @@ export const PLACEHOLDER_AVATAR =
   "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80";
 
 /** Hosts cuya URL se sirve tal cual (solo se valida el hostname). */
-export const ALLOWED_IMAGE_HOSTS = ["lh3.googleusercontent.com", "firebasestorage.googleapis.com"];
+export const ALLOWED_IMAGE_HOSTS = [
+  "lh3.googleusercontent.com",
+  "firebasestorage.googleapis.com",
+  "res.cloudinary.com",
+];
 
 /**
  * Normaliza una URL de imagen:

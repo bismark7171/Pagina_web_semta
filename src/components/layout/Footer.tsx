@@ -2,9 +2,10 @@ import React from "react";
 import Link from "next/link";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { Logo } from "@/components/ui/Logo";
-import { footerColumns } from "@/data/footer";
+import { footerColumns, footerLegal } from "@/data/footer";
 import { siteDetails } from "@/data/siteDetails";
 import NewsletterForm from "./NewsletterForm";
+import { isFirebaseAdminConfigured } from "@/lib/firebase/admin";
 import { getSiteConfig, numeroWhatsApp } from "@/lib/siteConfig";
 
 // Redes de respaldo — se muestran si Firebase no tiene URLs configuradas
@@ -36,106 +37,30 @@ export default async function Footer() {
     contacto.mapaUrl ||
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contacto.direccion || "Achocalla La Paz Bolivia")}`;
 
+  // Un solo estilo para todos los enlaces: cambian de color y avanzan, sin subrayado.
+  const enlace =
+    "inline-block rounded-sm transition duration-200 hover:text-primary-fixed motion-safe:hover:translate-x-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-fixed";
+  const titulo = "font-headline-sm text-label-caps uppercase tracking-wider text-primary-fixed";
+  const icono = "mt-0.5 shrink-0 text-[16px] text-primary-fixed";
+
   return (
     <footer className="border-t border-bosque bg-bosque text-white transition-colors">
       <div className="mx-auto w-full max-w-container-semta px-gutter-desktop py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.25fr]">
-          {/* Columna Institucional */}
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+          {/* Institución y redes */}
           <div className="space-y-5">
             <Logo variant="light" />
             <p className="max-w-sm text-body-sm leading-relaxed text-white/80">
               {siteDetails.siteDescription}
             </p>
-
-            {/* Mapa — clic abre Google Maps, sin textos técnicos */}
-            <a
-              href={mapLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative block overflow-hidden rounded-xl border border-white/10 transition-opacity hover:opacity-90"
-              aria-label="Ver en Google Maps: ubicación de SEMTA"
-            >
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d951.5!2d-68.165!3d-16.610!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTbCsDM2JzM2LjAiUyA2OMKwMDknNTQuMCJX!5e0!3m2!1ses!2sbo!4v1234567890"
-                width="100%"
-                height="140"
-                loading="lazy"
-                title="Ubicación SEMTA"
-                className="block w-full pointer-events-none"
-                style={{ border: 0 }}
-                allowFullScreen={false}
-              />
-              {/* Overlay para bloquear interacción con el iframe y mostrar solo el mapa */}
-              <div className="absolute inset-0 flex items-end justify-end p-2">
-                <span className="rounded-full bg-black/60 px-2.5 py-1 text-label-xs text-white backdrop-blur-sm">
-                  Ver en Google Maps ↗
-                </span>
-              </div>
-            </a>
-
-            <div className="space-y-2 text-body-xs text-white/80">
-              <p className="flex items-start gap-2">
-                <MaterialIcon
-                  name="place"
-                  className="mt-0.5 shrink-0 text-[16px] text-primary-fixed"
-                />
-                <span>
-                  {contacto.direccion}
-                  {ciudad ? `, ${ciudad}` : ""}
-                </span>
-              </p>
-              {contacto.telefono && (
-                <p className="flex items-center gap-2">
-                  <MaterialIcon name="phone" className="shrink-0 text-[16px] text-primary-fixed" />
-                  <a
-                    href={`tel:${contacto.telefono.replace(/[^\d+]/g, "")}`}
-                    className="hover:underline"
-                  >
-                    {contacto.telefono}
-                  </a>
-                </p>
-              )}
-              {whatsapp && (
-                <p className="flex items-center gap-2">
-                  <MaterialIcon name="chat" className="shrink-0 text-[16px] text-primary-fixed" />
-                  <a
-                    href={`https://wa.me/${whatsapp}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:underline"
-                  >
-                    WhatsApp {contacto.whatsapp || contacto.telefono}
-                  </a>
-                </p>
-              )}
-              {contacto.email && (
-                <p className="flex items-center gap-2">
-                  <MaterialIcon name="mail" className="shrink-0 text-[16px] text-primary-fixed" />
-                  <a href={`mailto:${contacto.email}`} className="hover:underline">
-                    {contacto.email}
-                  </a>
-                </p>
-              )}
-              {contacto.horario && (
-                <p className="flex items-center gap-2">
-                  <MaterialIcon
-                    name="schedule"
-                    className="shrink-0 text-[16px] text-primary-fixed"
-                  />
-                  <span>{contacto.horario}</span>
-                </p>
-              )}
-            </div>
-
-            {/* Redes sociales */}
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="flex flex-wrap gap-3">
               {redesMostrar.map((social) => (
                 <Link
                   key={social.name}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex size-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-primary-fixed hover:text-bosque"
+                  className="flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition duration-200 hover:bg-primary-fixed hover:text-bosque motion-safe:hover:-translate-y-1"
                   aria-label={`Visitar ${social.name}`}
                 >
                   <MaterialIcon name={social.icon} className="text-[18px]" />
@@ -146,49 +71,100 @@ export default async function Footer() {
 
           {/* Columnas de navegación */}
           {footerColumns.map((col) => (
-            <div key={col.title}>
-              <h3 className="font-headline-sm text-label-caps uppercase tracking-wider text-primary-fixed">
-                {col.title}
-              </h3>
-              <ul className="mt-4 space-y-2.5">
+            <nav key={col.title} aria-label={col.title}>
+              <h3 className={titulo}>{col.title}</h3>
+              <ul className="mt-4 space-y-3 text-body-sm text-white/80">
                 {col.links.map((link) => (
                   <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-body-sm text-white/80 transition-colors hover:text-white hover:underline"
-                    >
+                    <Link href={link.href} className={enlace}>
                       {link.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
 
-          {/* Columna Newsletter */}
-          <NewsletterForm />
+          {/* Contacto */}
+          <div>
+            <h3 className={titulo}>Contacto</h3>
+            <ul className="mt-4 space-y-3 text-body-sm text-white/80">
+              <li className="flex items-start gap-2">
+                <MaterialIcon name="place" className={icono} />
+                <a
+                  href={mapLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={enlace}
+                  aria-label="Ver en Google Maps: ubicación de SEMTA"
+                >
+                  {contacto.direccion}
+                  {ciudad ? `, ${ciudad}` : ""}
+                </a>
+              </li>
+              {contacto.telefono && (
+                <li className="flex items-start gap-2">
+                  <MaterialIcon name="phone" className={icono} />
+                  <a href={`tel:${contacto.telefono.replace(/[^\d+]/g, "")}`} className={enlace}>
+                    {contacto.telefono}
+                  </a>
+                </li>
+              )}
+              {whatsapp && (
+                <li className="flex items-start gap-2">
+                  <MaterialIcon name="chat" className={icono} />
+                  <a
+                    href={`https://wa.me/${whatsapp}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={enlace}
+                  >
+                    WhatsApp {contacto.whatsapp || contacto.telefono}
+                  </a>
+                </li>
+              )}
+              {contacto.email && (
+                <li className="flex items-start gap-2">
+                  <MaterialIcon name="mail" className={icono} />
+                  <a href={`mailto:${contacto.email}`} className={enlace}>
+                    {contacto.email}
+                  </a>
+                </li>
+              )}
+              {contacto.horario && (
+                <li className="flex items-start gap-2">
+                  <MaterialIcon name="schedule" className={icono} />
+                  <span>{contacto.horario}</span>
+                </li>
+              )}
+              <li>
+                <Link href="/contacto" className={`${enlace} font-semibold text-white`}>
+                  Escríbenos
+                </Link>
+              </li>
+            </ul>
+          </div>
         </div>
 
+        {/* Boletín: solo se ofrece donde el servidor puede guardar la suscripción */}
+        {isFirebaseAdminConfigured() && (
+          <div className="mt-12 rounded-2xl border border-white/15 bg-white/5 p-6">
+            <NewsletterForm />
+          </div>
+        )}
+
         {/* Barra inferior */}
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/20 pt-8 text-body-xs text-white/60 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/20 pt-8 text-body-xs text-white/60 sm:flex-row sm:pr-20">
           <p>
             &copy; {currentYear} SEMTA - Servicios Múltiples de Tecnologías Apropiadas. Personería
             Jurídica reconocida. Bolivia.
           </p>
 
-          <div className="flex items-center gap-4">
-            <Link href="/transparencia" className="hover:text-white">
-              Rendición de Cuentas
+          {footerLegal.map((link) => (
+            <Link key={link.href} href={link.href} className={enlace}>
+              {link.label}
             </Link>
-            <span>&middot;</span>
-            <Link href="/verificar-certificado" className="hover:text-white">
-              Verificador QR
-            </Link>
-            <span>&middot;</span>
-            <Link href="/privacidad" className="hover:text-white">
-              Privacidad
-            </Link>
-          </div>
+          ))}
         </div>
       </div>
     </footer>

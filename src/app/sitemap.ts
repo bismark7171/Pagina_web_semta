@@ -10,7 +10,6 @@ const rutas = [
   "verificar-certificado",
   "contacto",
   "reservar",
-  "agenda",
   "privacidad",
   "transparencia",
   "pasantias",

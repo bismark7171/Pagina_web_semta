@@ -3,44 +3,26 @@ import { ControlButton } from "@/components/ui/ControlButton";
 
 import type { IProject } from "@/types";
 import { Card, CardTitle, CardDescription } from "@/components/ui/Card";
-import { ZoomableImage, type ZoomableImageProps } from "@/components/ui/ZoomableImage";
+import { ZoomableImage } from "@/components/ui/ZoomableImage";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
+import EstadoProyecto from "./EstadoProyecto";
 
 interface Props {
   project: IProject;
   onOpen: () => void;
-  gallery?: ZoomableImageProps["gallery"];
-  galleryIndex?: number;
 }
 
-export default function ProjectCard({ project, onOpen, gallery, galleryIndex = 0 }: Props) {
+export default function ProjectCard({ project, onOpen }: Props) {
   return (
-    <Card
-      hoverable
-      className="group min-w-0 flex flex-col overflow-hidden border border-outline-variant bg-surface-container-lowest transition-all duration-300 hover:-translate-y-1 hover:shadow-card-semta"
-    >
-      {/* Imagen con Zoom, Cropper y Lightbox encapsulado */}
+    <Card hoverable className="flex min-w-0 flex-col overflow-hidden">
+      {/* La foto y el botón abren la misma ficha */}
       <ZoomableImage
         src={project.imagen}
         alt={project.alt || project.titulo}
-        caption={`${project.titulo} (${project.municipio})`}
         aspectRatioClass="aspect-[16/10]"
         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-        gallery={gallery}
-        galleryIndex={galleryIndex}
-        badge={
-          <span
-            className={`rounded-full px-3 py-1 text-label-xs font-semibold uppercase tracking-wider backdrop-blur ${
-              project.estado === "Concluido"
-                ? "bg-primary-container/90 text-on-primary-container"
-                : project.estado === "En Ejecución"
-                  ? "bg-secondary-container/90 text-on-secondary-container"
-                  : "bg-tertiary-container/90 text-on-tertiary-container"
-            }`}
-          >
-            {project.estado}
-          </span>
-        }
+        onOpen={onOpen}
+        badge={<EstadoProyecto estado={project.estado} />}
       />
 
       <div className="flex flex-1 flex-col p-5">

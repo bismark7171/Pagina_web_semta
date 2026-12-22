@@ -11,8 +11,9 @@ export interface IServicioCasa {
   badgeIcono: string;
   badgeTexto: string;
   checks: string[];
-  modalidadLabel: string;
-  modalidad: string;
+  /** Pie opcional de la tarjeta; los precios ya van en su propia sección. */
+  modalidadLabel?: string;
+  modalidad?: string;
 }
 
 export interface ICasaPhoto {

@@ -6,17 +6,21 @@
 
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import type { ICurso } from "@/types";
+import { footerContact } from "@/data/footer";
 import { Card } from "@/components/ui/Card";
 
 interface Props {
   curso: ICurso;
   /** Asunto pre-llenado en el mailto de inscripción */
   emailAsunto?: string;
+  /** Correo de SEMTA (Configuración web) */
+  email?: string;
 }
 
-export default function CursoCard({ curso, emailAsunto }: Props) {
-  const asunto = emailAsunto ?? `Inscripción: ${curso.nombre}`;
-  const mailto = `mailto:info@semta.org.bo?subject=${encodeURIComponent(asunto)}`;
+export default function CursoCard({ curso, emailAsunto, email = footerContact.email }: Props) {
+  const asunto =
+    emailAsunto ?? `${curso.estaActivo ? "Inscripción" : "Próxima edición"}: ${curso.nombre}`;
+  const mailto = `mailto:${email}?subject=${encodeURIComponent(asunto)}`;
 
   return (
     <Card hoverable className="group flex h-full min-w-0 flex-col overflow-hidden">
@@ -107,7 +111,7 @@ export default function CursoCard({ curso, emailAsunto }: Props) {
           className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-label-lg font-semibold text-on-primary transition-colors hover:bg-primary-container hover:text-on-primary-container"
         >
           <MaterialIcon name="mail" className="text-[1.1em]" />
-          Inscribirme a este curso
+          {curso.estaActivo ? "Inscribirme a este curso" : "Consultar próxima edición"}
         </a>
       </div>
     </Card>

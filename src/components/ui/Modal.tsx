@@ -26,12 +26,12 @@ export function Modal({ open, onClose, title, titulo, className, children }: Mod
         <DialogPanel
           className={cn(
             "relative w-full max-h-[90vh] overflow-y-auto rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 sm:p-8 shadow-2xl",
-            className,
+            className ?? "max-w-3xl",
           )}
         >
           <div className="mb-6 flex items-start justify-between gap-3 border-b border-outline-variant pb-4">
             {modalTitle && (
-              <DialogTitle className="min-w-0 break-words font-headline-md text-on-surface">
+              <DialogTitle className="min-w-0 break-words font-headline-md text-on-surface max-sm:!text-lg max-sm:!leading-snug">
                 {modalTitle}
               </DialogTitle>
             )}

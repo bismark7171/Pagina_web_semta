@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ProjectsExplorer from "@/components/projects/ProjectsExplorer";
-import { projects as fallbackProjects } from "@/data/projects";
 import { getPublicProjectCatalog } from "@/lib/firebase/publicProjectCatalog";
+import type { IProject } from "@/types";
 import SectionHero from "@/components/ui/SectionHero";
 
 export const metadata: Metadata = {
@@ -13,15 +13,17 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 export default async function ProyectosPage() {
-  let projects = fallbackProjects;
+  // Solo proyectos publicados en SEMTA; nunca proyectos de ejemplo.
+  let projects: IProject[] = [];
 
   try {
     const proyectosFirebase = await getPublicProjectCatalog();
-    if (proyectosFirebase.length > 0) {
-      projects = proyectosFirebase.map((entry) => entry.project);
-    }
+    projects = [...proyectosFirebase]
+      // Primero los que ya tienen fotografía propia.
+      .sort((a, b) => Number(b.hasImagen) - Number(a.hasImagen))
+      .map((entry) => entry.project);
   } catch (error) {
-    console.error("Error cargando proyectos de Firebase, usando fallback:", error);
+    console.error("Error cargando proyectos de Firebase:", error);
   }
 
   return (

@@ -9,7 +9,7 @@ import { enviarMensajeContacto } from "@/app/actions/contactActions";
 
 export default function ContactoForm({
   asuntoInicial = "Consulta general",
-  titulo = "Escribinos",
+  titulo = "Escríbenos",
   submitText = "Enviar mensaje",
   successText = "Mensaje enviado. Te responderemos a la brevedad.",
 }: {
@@ -168,7 +168,7 @@ export default function ContactoForm({
           rows={5}
           value={form.mensaje}
           onChange={set("mensaje")}
-          placeholder="Contanos en qué podemos ayudarte…"
+          placeholder="Cuéntanos en qué podemos ayudarte…"
           disabled={isPending}
         />
       </div>
