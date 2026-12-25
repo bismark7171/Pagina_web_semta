@@ -118,7 +118,7 @@ export function Carousel({
   // Con mouse pausa mientras está encima; con el dedo pausa un rato y se reanuda solo.
   const esMouse = (e: React.PointerEvent) => e.pointerType === "mouse";
   const tactil = useRef(false);
-  const reanudar = useRef<ReturnType<typeof setTimeout>>();
+  const reanudar = useRef<ReturnType<typeof setTimeout>>(undefined);
   const pausarPorToque = (e: React.PointerEvent) => {
     tactil.current = !esMouse(e);
     if (!tactil.current) return;

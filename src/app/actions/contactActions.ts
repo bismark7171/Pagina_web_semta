@@ -4,12 +4,20 @@ import { allowPublicSubmission } from "@/lib/services/publicSubmissionLimit";
 import { getAdminDb, isFirebaseAdminConfigured } from "@/lib/firebase/admin";
 import { guardarMensajePublico, puedeGuardarSinClaves } from "@/lib/firebase/mensajesPublicos";
 
+/** Nadie escribe nombre, correo y mensaje en menos de 3 segundos: eso lo hace un programa. */
+// (Sin "export": un archivo "use server" solo puede exportar funciones async.)
+const TIEMPO_MINIMO_MS = 3000;
+
 export async function enviarMensajeContacto(formData: {
   nombre: string;
   email: string;
   telefono: string;
   asunto: string;
   mensaje: string;
+  /** Campo trampa oculto (useTrampaBots): una persona lo deja vacío. */
+  sitioWeb?: string;
+  /** Milisegundos desde que se abrió el formulario. */
+  tiempoMs?: number;
 }) {
   try {
     const limits = { nombre: 150, email: 254, telefono: 50, asunto: 200, mensaje: 5000 };
@@ -21,6 +29,13 @@ export async function enviarMensajeContacto(formData: {
       })
     )
       return { success: false, error: "Revisa los campos y la longitud del mensaje." };
+
+    // Trampa anti-bots: se responde "enviado" sin guardar, para que el programa no aprenda a evitarla.
+    if (typeof formData.sitioWeb === "string" && formData.sitioWeb.trim()) return { success: true };
+    if (typeof formData.tiempoMs !== "number" || !(formData.tiempoMs >= TIEMPO_MINIMO_MS)) {
+      return { success: false, error: "Espera unos segundos y vuelve a enviar." };
+    }
+
     const clean = {
       nombre: formData.nombre.trim(),
       email: formData.email.trim().toLowerCase(),
@@ -41,7 +56,7 @@ export async function enviarMensajeContacto(formData: {
       };
     }
 
-    if (!allowPublicSubmission("contact"))
+    if (!(await allowPublicSubmission("contact")))
       return { success: false, error: "Espera un minuto antes de volver a enviar." };
 
     // Guardar en la colección 'mensajes_contacto'

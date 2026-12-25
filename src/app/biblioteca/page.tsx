@@ -31,6 +31,8 @@ export default async function BibliotecaPage() {
   return (
     <div className="min-h-screen bg-background">
       <SectionHero
+        migas={[{ etiqueta: "Biblioteca Digital" }]}
+        ruta="/biblioteca"
         icono="menu_book"
         etiqueta="Recursos de SEMTA"
         titulo="Biblioteca Agroecológica Digital"

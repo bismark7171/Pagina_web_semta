@@ -7,7 +7,7 @@
 
 import { describe, it, expect } from "vitest";
 import { adaptLibro, adaptLibros } from "@/lib/firebase/bibliotecaAdapter";
-import type { FirestoreLibro } from "@/lib/firebase/adminBibliotecaService";
+import type { FirestoreLibro } from "@/lib/firebase/bibliotecaService";
 
 // ─── Helper ───────────────────────────────────────────────────────────────────
 
@@ -160,8 +160,9 @@ describe("adaptLibro — icono por categoría", () => {
     ["Estados Financieros", "account_balance"],
     ["Manual Técnico", "menu_book"],
     ["Documento de Gestión", "badge"],
-    ["Estudios", "analytics"],
-    ["Publicaciones", "campaign"],
+    // "analytics" y "campaign" no existen en AppIcon (salía un "?"): se usan íconos que sí se dibujan.
+    ["Estudios", "search"],
+    ["Publicaciones", "newspaper"],
     ["Otro", "description"],
     ["Categoría Desconocida", "description"], // fallback
   ];
@@ -211,7 +212,7 @@ describe("adaptLibros — array completo", () => {
     expect(result).toHaveLength(3);
     expect(result[0].id).toBe("L-001");
     expect(result[1].esDestacado).toBe(true);
-    expect(result[2].icono).toBe("analytics");
+    expect(result[2].icono).toBe("search");
   });
 
   it("el total adaptado es igual al de entrada", () => {
@@ -219,5 +220,23 @@ describe("adaptLibros — array completo", () => {
       makeLibro({ id: `LIB-${String(i).padStart(3, "0")}` }),
     );
     expect(adaptLibros(libros)).toHaveLength(20);
+  });
+});
+
+describe("adaptLibro — ícono por categoría", () => {
+  it("las categorías que usa hoy SEMTA central tienen su propio ícono", () => {
+    const iconos = [
+      "Agroecología",
+      "Desarrollo Territorial",
+      "Investigación",
+      "Medio Ambiente",
+      "Memoria Histórica",
+      "Tecnologías Apropiadas",
+    ].map((categoria) => adaptLibro(makeLibro({ categoria })).icono);
+    expect(iconos).toEqual(["eco", "map", "search", "park", "history_edu", "solar_power"]);
+  });
+
+  it("una categoría desconocida usa el ícono genérico", () => {
+    expect(adaptLibro(makeLibro({ categoria: "Nueva" })).icono).toBe("description");
   });
 });

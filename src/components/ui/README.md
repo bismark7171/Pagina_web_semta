@@ -16,7 +16,7 @@ Los valores, consultas, filtros y acciones de servidor siguen dentro de cada mó
 - `ILibro` se define en `src/types.ts`; `src/types/index.ts` reexporta ese modelo para evitar definiciones diferentes.
 ## Navegación pública
 
-- `/reservas` concentra el asistente y la consulta alternativa por formulario; la llamada permanece en `/llamar` como alternativa enlazada.
+- `/reservas` concentra el asistente (escrito o por voz, en el mismo chat) y la consulta alternativa por formulario; `/llamar` redirige a ese chat.
 - `/reservar` redirige a `/reservas#consulta` para conservar enlaces anteriores.
 - `/noticias` reúne el archivo institucional completo y las actividades (`#agenda`). `/agenda` redirige a esa sección.
 - Inicio muestra tres noticias resumidas; NoticiasInstitucionales comparte su presentación con el archivo completo, sin enlaces a la propia página.

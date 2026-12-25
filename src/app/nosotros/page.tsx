@@ -53,6 +53,8 @@ export default async function NosotrosPage() {
   return (
     <div className="bg-background">
       <SectionHero
+        migas={[{ etiqueta: "Nosotros" }]}
+        ruta="/nosotros"
         icono="history_edu"
         etiqueta="Desde 1982 en Bolivia"
         titulo="Más de 40 años junto a los pueblos originarios"

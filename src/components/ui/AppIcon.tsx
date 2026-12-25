@@ -114,6 +114,7 @@ import {
   FaInstagram,
   FaLinkedin,
   FaTiktok,
+  FaWhatsapp,
 } from "react-icons/fa";
 import { cn } from "@/lib/utils";
 
@@ -260,6 +261,7 @@ const brandIcons = {
   instagram: FaInstagram,
   linkedin: FaLinkedin,
   tiktok: FaTiktok,
+  whatsapp: FaWhatsapp,
 };
 export interface AppIconProps extends React.HTMLAttributes<HTMLSpanElement> {
   name: string;

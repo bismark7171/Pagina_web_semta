@@ -15,8 +15,12 @@ vi.mock("@/lib/siteConfig", async (original) => ({
   ...(await original<typeof import("@/lib/siteConfig")>()),
   getSiteConfig: mocks.config,
 }));
-vi.mock("@/components/layout/FloatingChat", () => ({
-  default: ({ numero }: { numero: string }) => <a href={`https://wa.me/${numero}`}>WhatsApp</a>,
+vi.mock("@/components/layout/AyudaRapida", () => ({
+  default: ({ numero, email }: { numero: string; email: string }) => (
+    <p>
+      Ayuda con WhatsApp “{numero}” y correo “{email}”
+    </p>
+  ),
 }));
 
 import { useCarousel } from "@/hooks/useCarousel";
@@ -30,7 +34,7 @@ import EstadoProyecto from "@/components/projects/EstadoProyecto";
 import CursoCard from "@/components/cursos/CursoCard";
 import CursosCarousel from "@/components/cursos/CursosCarousel";
 import { GoogleNewsSection } from "@/components/noticias/GoogleNewsSection";
-import WhatsAppFlotante from "@/components/layout/WhatsAppFlotante";
+import AyudaFlotante from "@/components/layout/AyudaFlotante";
 import type { ICurso } from "@/types";
 
 describe("useCarousel", () => {
@@ -249,14 +253,15 @@ describe("ThemeProvider (modo claro/oscuro)", () => {
     vi.unstubAllGlobals();
   });
 
-  it("sin elección usa la preferencia del sistema", () => {
+  it("sin elección abre en claro aunque el equipo esté en modo oscuro", () => {
     preferirOscuro(true);
     render(
       <ThemeProvider>
         <Boton />
       </ThemeProvider>,
     );
-    expect(screen.getByRole("button")).toHaveTextContent("dark");
+    expect(screen.getByRole("button")).toHaveTextContent("light");
+    expect(document.documentElement).not.toHaveClass("dark");
     vi.unstubAllGlobals();
   });
 
@@ -264,6 +269,7 @@ describe("ThemeProvider (modo claro/oscuro)", () => {
     const { container } = render(<ThemeScript />);
     const codigo = container.querySelector("script")!.innerHTML;
     expect(codigo).toContain("semta-theme");
+    expect(codigo).not.toContain("prefers-color-scheme");
     expect(codigo).toContain("unregister");
   });
 });
@@ -388,15 +394,14 @@ describe("componentes de servidor", () => {
     expect(screen.getByText(/No hay noticias externas/)).toBeInTheDocument();
   });
 
-  it("WhatsApp flotante solo aparece con un número real", async () => {
-    mocks.config.mockResolvedValue({ contacto: { whatsapp: "+591 7000-0000" } });
-    const { rerender } = render((await WhatsAppFlotante()) ?? <></>);
-    expect(screen.getByRole("link", { name: "WhatsApp" })).toHaveAttribute(
-      "href",
-      "https://wa.me/59170000000",
-    );
-    mocks.config.mockResolvedValue({ contacto: { whatsapp: "123" } });
-    rerender((await WhatsAppFlotante()) ?? <></>);
-    expect(screen.queryByRole("link", { name: "WhatsApp" })).toBeNull();
+  it("Ayuda flotante siempre aparece; el WhatsApp solo si el número es real", async () => {
+    mocks.config.mockResolvedValue({ contacto: { whatsapp: "+591 7000-0000", email: "a@b.bo" } });
+    const { rerender } = render(await AyudaFlotante());
+    expect(
+      screen.getByText("Ayuda con WhatsApp “59170000000” y correo “a@b.bo”"),
+    ).toBeInTheDocument();
+    mocks.config.mockResolvedValue({ contacto: { whatsapp: "123", email: "a@b.bo" } });
+    rerender(await AyudaFlotante());
+    expect(screen.getByText("Ayuda con WhatsApp “” y correo “a@b.bo”")).toBeInTheDocument();
   });
 });

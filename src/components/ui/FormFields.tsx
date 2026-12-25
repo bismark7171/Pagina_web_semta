@@ -5,20 +5,24 @@ export const fieldStyles =
 const inverseStyles =
   "w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-body-md text-white placeholder:text-white/60 focus:border-primary-fixed focus:outline-none focus:ring-2 focus:ring-primary-fixed/30 disabled:opacity-50";
 type Tone = { tone?: "default" | "inverse" };
-export function TextInput({
-  className,
-  tone = "default",
-  ...props
-}: React.InputHTMLAttributes<HTMLInputElement> & Tone) {
+export const TextInput = React.forwardRef<
+  HTMLInputElement,
+  React.InputHTMLAttributes<HTMLInputElement> & Tone
+>(function TextInput({ className, tone = "default", ...props }, ref) {
   return (
-    <input className={cn(tone === "inverse" ? inverseStyles : fieldStyles, className)} {...props} />
+    <input
+      ref={ref}
+      className={cn(tone === "inverse" ? inverseStyles : fieldStyles, className)}
+      {...props}
+    />
   );
-}
+});
 export function SelectField({
   className,
   ...props
 }: React.SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select className={cn(fieldStyles, "cursor-pointer", className)} {...props} />;
+  // "lista-semta" (globals.css): lista con diseño propio que se abre siempre hacia abajo.
+  return <select className={cn(fieldStyles, "lista-semta cursor-pointer", className)} {...props} />;
 }
 export function TextArea({
   className,

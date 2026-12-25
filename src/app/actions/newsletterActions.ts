@@ -25,7 +25,7 @@ export async function subscribeToNewsletter(formData: FormData) {
       };
     }
 
-    if (!allowPublicSubmission("newsletter"))
+    if (!(await allowPublicSubmission("newsletter")))
       return { success: false, error: "Espera un minuto antes de volver a enviar." };
     const db = getAdminDb();
     const collectionRef = db.collection("newsletter_subscribers");

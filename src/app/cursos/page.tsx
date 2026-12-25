@@ -31,6 +31,8 @@ export default async function CursosPage() {
   return (
     <div className="min-h-screen bg-background">
       <SectionHero
+        migas={[{ etiqueta: "Cursos y Certificaciones" }]}
+        ruta="/cursos"
         icono="school"
         etiqueta="Formación Continua"
         titulo="Cursos Técnicos y Certificaciones"

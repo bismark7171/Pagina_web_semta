@@ -20,8 +20,6 @@ export interface MetricasImpacto {
  */
 export async function getMetricasImpacto(): Promise<MetricasImpacto> {
   try {
-    console.log("📊 [metricsService] Calculando métricas de impacto...");
-
     // Consultar proyectos públicos
     const proyectosQuery = query(collection(db, "proyectos"), where("esPublico", "==", true));
     const proyectosSnap = await getDocs(proyectosQuery);
@@ -77,14 +75,6 @@ export async function getMetricasImpacto(): Promise<MetricasImpacto> {
       totalComunidades: comunidadesSet.size,
       totalFamiliasBeneficiadas: hayDatosFamilias ? totalFamilias : null,
     };
-
-    console.log(
-      `✅ [metricsService] Métricas calculadas:`,
-      `${metricas.totalProyectos} proyectos,`,
-      `${metricas.totalMunicipios} municipios,`,
-      `${metricas.totalComunidades} comunidades,`,
-      `${metricas.totalFamiliasBeneficiadas ?? "N/A"} familias`,
-    );
 
     return metricas;
   } catch (error) {

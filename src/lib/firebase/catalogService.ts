@@ -7,15 +7,7 @@
  *              config_estados | config_monedas | config_anios
  */
 
-import {
-  collection,
-  getDocs,
-  getDoc,
-  doc,
-  query,
-  orderBy,
-  where,
-} from "firebase/firestore";
+import { collection, getDocs, getDoc, doc, query, orderBy, where } from "firebase/firestore";
 import { db } from "./config";
 
 // ─── Tipos ────────────────────────────────────────────────────────────────────
@@ -56,11 +48,11 @@ function municipioFromDoc(d: DocSnap): FirestoreMunicipio {
   const data = d.data();
   const ubicacion = (data.ubicacion ?? {}) as Record<string, number>;
   return {
-    id:           (data.municipioId as string) ?? d.id,
-    nombre:       (data.nombre      as string) ?? "",
-    provincia:    (data.provincia   as string) ?? "",
+    id: (data.municipioId as string) ?? d.id,
+    nombre: (data.nombre as string) ?? "",
+    provincia: (data.provincia as string) ?? "",
     departamento: (data.departamento as string) ?? "La Paz",
-    proyectos:    Array.isArray(data.proyectos) ? (data.proyectos as string[]) : [],
+    proyectos: Array.isArray(data.proyectos) ? (data.proyectos as string[]) : [],
     ubicacion: {
       lat: typeof ubicacion.lat === "number" ? ubicacion.lat : undefined,
       lng: typeof ubicacion.lng === "number" ? ubicacion.lng : undefined,
@@ -71,8 +63,8 @@ function municipioFromDoc(d: DocSnap): FirestoreMunicipio {
 function comunidadFromDoc(d: DocSnap): FirestoreComunidad {
   const data = d.data();
   return {
-    id:          (data.comunidadId as string) ?? d.id,
-    nombre:      (data.nombre      as string) ?? "",
+    id: (data.comunidadId as string) ?? d.id,
+    nombre: (data.nombre as string) ?? "",
     municipioId: (data.municipioId as string) ?? "",
   };
 }
@@ -80,19 +72,19 @@ function comunidadFromDoc(d: DocSnap): FirestoreComunidad {
 function tipoFromDoc(d: DocSnap): FirestoreTipoProyecto {
   const data = d.data();
   return {
-    id:          (data.tipoProyectoId as string) ?? d.id,
-    nombre:      (data.nombre         as string) ?? "",
-    descripcion: (data.descripcion    as string) ?? "",
+    id: (data.tipoProyectoId as string) ?? d.id,
+    nombre: (data.nombre as string) ?? "",
+    descripcion: (data.descripcion as string) ?? "",
   };
 }
 
 function financiadorFromDoc(d: DocSnap): FirestoreFinanciador {
   const data = d.data();
   return {
-    id:     (data.financiadorId as string) ?? d.id,
-    nombre: (data.nombre        as string) ?? "",
-    pais:   (data.pais          as string) ?? "",
-    tipo:   (data.tipo          as string) ?? "",
+    id: (data.financiadorId as string) ?? d.id,
+    nombre: (data.nombre as string) ?? "",
+    pais: (data.pais as string) ?? "",
+    tipo: (data.tipo as string) ?? "",
   };
 }
 
@@ -116,7 +108,9 @@ export async function getComunidades(): Promise<FirestoreComunidad[]> {
   return snap.docs.map(comunidadFromDoc);
 }
 
-export async function getComunidadesByMunicipio(municipioId: string): Promise<FirestoreComunidad[]> {
+export async function getComunidadesByMunicipio(
+  municipioId: string,
+): Promise<FirestoreComunidad[]> {
   const q = query(
     collection(db, "comunidades"),
     where("municipioId", "==", municipioId),

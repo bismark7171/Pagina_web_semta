@@ -6,6 +6,8 @@ import { TextInput, SelectField, TextArea } from "@/components/ui/FormFields";
 import { Button } from "@/components/ui/Button";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { enviarMensajeContacto } from "@/app/actions/contactActions";
+import { useTrampaBots } from "@/hooks/useTrampaBots";
+import { CampoTrampa } from "./CampoTrampa";
 
 export default function ContactoForm({
   asuntoInicial = "Consulta general",
@@ -21,6 +23,7 @@ export default function ContactoForm({
   const [sent, setSent] = useState(false);
   const [isPending, setIsPending] = useState(false);
   const submittingRef = useRef(false);
+  const trampa = useTrampaBots();
   const [form, setForm] = useState({
     nombre: "",
     email: "",
@@ -40,7 +43,7 @@ export default function ContactoForm({
     submittingRef.current = true;
     setIsPending(true);
     try {
-      const result = await enviarMensajeContacto(form);
+      const result = await enviarMensajeContacto({ ...form, ...trampa.datos() });
       if (result.success) {
         toast.success("Mensaje enviado", { description: "Te responderemos a la brevedad." });
         setSent(true);
@@ -76,8 +79,9 @@ export default function ContactoForm({
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4">
+    <form onSubmit={submit} className="relative space-y-4">
       <h3 className="font-headline-md text-on-surface">{titulo}</h3>
+      <CampoTrampa {...trampa.campo} />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>

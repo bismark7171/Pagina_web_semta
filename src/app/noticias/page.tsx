@@ -27,6 +27,8 @@ export default async function NoticiasPage() {
   return (
     <div className="bg-background min-h-screen">
       <SectionHero
+        migas={[{ etiqueta: "Noticias" }]}
+        ruta="/noticias"
         icono="newspaper"
         etiqueta="Archivo Institucional"
         titulo="Noticias y Actividades"

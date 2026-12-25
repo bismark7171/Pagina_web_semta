@@ -1,12 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import ProjectSpotlight from "@/components/home/ProjectSpotlight";
-import { projects } from "@/data/projects";
+import { projects } from "../fixtures/proyectos";
 import HomeFeaturedProject from "@/components/home/HomeFeaturedProject";
+import { urlProyecto } from "@/lib/proyectoUrl";
 const mock = vi.hoisted(() => ({ catalog: vi.fn() }));
 vi.mock("@/lib/firebase/publicProjectCatalog", () => ({ getPublicProjectCatalog: mock.catalog }));
 afterEach(() => vi.clearAllMocks());
-it("el destacado reutiliza la ficha y muestra objetivo y resultados recibidos", () => {
+it("el destacado muestra objetivo y resultados y lleva a la página del proyecto", () => {
   render(
     <ProjectSpotlight
       project={projects[0]}
@@ -16,8 +17,10 @@ it("el destacado reutiliza la ficha y muestra objetivo y resultados recibidos", 
   );
   expect(screen.getByText("Objetivo publicado")).toBeInTheDocument();
   expect(screen.getByText("Resultado publicado")).toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: "Ficha Técnica" }));
-  expect(screen.getByRole("dialog", { name: projects[0].titulo })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Ficha Técnica" })).toHaveAttribute(
+    "href",
+    urlProyecto(projects[0]),
+  );
 });
 describe("destacado sin datos inventados", () => {
   it("no muestra proyectos cuando el catálogo público está vacío", async () => {

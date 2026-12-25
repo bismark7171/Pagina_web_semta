@@ -127,6 +127,7 @@ describe("ProjectsFilter — interacciones", () => {
         onChange={onChange}
         total={10}
         municipios={municipiosTest}
+        tipos={["Agroecología", "Agua y Riego"]}
       />,
     );
     await user.selectOptions(screen.getByLabelText(/Filtrar por tipo/i), "Agua y Riego");

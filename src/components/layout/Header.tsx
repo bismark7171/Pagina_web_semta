@@ -80,16 +80,17 @@ export default function Header() {
         {/* Logo */}
         <Logo className="h-10 w-auto sm:h-12" />
 
-        {/* Menú Desktop con opciones múltiples */}
+        {/* Menú Desktop con opciones múltiples. Desde 1220px y no 1280 (xl): una
+            laptop de 1920px con escala 150% mide ~1270px y el menú cabe (~1140px). */}
         <nav
-          className="hidden xl:flex items-center gap-1 xl:gap-2"
+          className="hidden min-[1220px]:flex items-center gap-2"
           ref={dropdownRef}
           aria-label="Principal"
         >
           {menuItems.map((item) => {
             const hasChildren = Boolean(item.children && item.children.length > 0);
             const isCurrentActive =
-              isMatch(item.href) || (item.children && item.children.some((c) => isMatch(c.href)));
+              isMatch(item.href) || item.children?.some((c) => isMatch(c.href));
             const isDropdownOpen = activeDropdown === item.label;
 
             if (hasChildren) {
@@ -115,10 +116,12 @@ export default function Header() {
                 key={item.label}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
+                aria-current={isCurrentActive ? "page" : undefined}
                 className={cn(
                   "px-2 py-2 text-label-md font-semibold rounded-xl transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                  // Verde fuerte, igual que en el menú del celular: se ve dónde está la persona.
                   isCurrentActive
-                    ? "text-primary bg-primary/10 font-bold"
+                    ? "bg-primary text-on-primary font-bold shadow-sm hover:bg-primary/90"
                     : "text-on-surface hover:text-primary hover:bg-surface-container",
                 )}
               >
@@ -152,7 +155,7 @@ export default function Header() {
 
           <Button
             href="/contacto"
-            variant="primary"
+            variant="suave"
             size="sm"
             icono="mail"
             className="hidden sm:inline-flex"
@@ -162,7 +165,7 @@ export default function Header() {
 
           {/* Hamburger (Mobile) */}
           <ControlButton
-            className="flex h-10 w-10 items-center justify-center rounded-full text-on-surface xl:hidden hover:bg-surface-container transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-on-surface min-[1220px]:hidden hover:bg-surface-container transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
           >

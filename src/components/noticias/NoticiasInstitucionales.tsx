@@ -5,6 +5,9 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import { noticias as noticiasFallback } from "@/data/noticias";
 import type { NoticiaItem } from "@/data/noticias";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
+import { Compartir } from "@/components/ui/Compartir";
+import Link from "next/link";
+import { urlNoticia } from "@/lib/contenidoUrl";
 
 function fechaLarga(iso: string) {
   const [y, m, d] = iso.split("-").map(Number);
@@ -85,7 +88,15 @@ export default function NoticiasInstitucionales({
               </div>
 
               {/* Título */}
-              <h3 className="mt-4 font-headline-lg leading-snug text-on-surface">{n.titulo}</h3>
+              {/* El título lleva a la página propia de la noticia (para leerla y compartirla). */}
+              <h3 className="mt-4 font-headline-lg leading-snug text-on-surface">
+                <Link
+                  href={urlNoticia(n)}
+                  className="rounded underline-offset-4 hover:text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                >
+                  {n.titulo}
+                </Link>
+              </h3>
 
               {/* Contenido completo si existe, si no el resumen */}
               {n.contenido && n.contenido.length > 0 ? (
@@ -126,6 +137,7 @@ export default function NoticiasInstitucionales({
                   Publicado originalmente en <strong>{n.fuente}</strong>
                 </p>
               )}
+              {completo && <Compartir ruta={urlNoticia(n)} titulo={n.titulo} className="mt-5" />}
             </div>
           </article>
 

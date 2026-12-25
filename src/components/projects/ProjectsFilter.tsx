@@ -2,7 +2,6 @@
 import { FilterToolbar } from "@/components/ui/FilterToolbar";
 import { SelectField } from "@/components/ui/FormFields";
 import { Button } from "@/components/ui/Button";
-import { tiposProyecto, municipiosProyecto } from "@/data/projects";
 export type Filtros = { estado: string; tipo: string; municipio: string; busqueda: string };
 const ESTADOS = ["Todos", "En Ejecución", "Concluido", "Planificado"] as const;
 interface Props {
@@ -19,8 +18,8 @@ export default function ProjectsFilter({
   filtros,
   onChange,
   total,
-  municipios = municipiosProyecto,
-  tipos = tiposProyecto,
+  municipios = [],
+  tipos = [],
   estados,
   allValue = "Todos",
 }: Props) {

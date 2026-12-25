@@ -33,10 +33,8 @@ import ImpactMetrics from "@/components/home/ImpactMetrics";
 import LineasDeAccion from "@/components/home/LineasDeAccion";
 import HomeCta from "@/components/home/HomeCta";
 import DualCallout from "@/components/home/DualCallout";
-import Transparencia from "@/components/home/Transparencia";
 
 // ── Proyectos ─────────────────────────────────────────────────────────────────
-import ProjectsStats from "@/components/projects/ProjectsStats";
 
 // ─── Datos mínimos para componentes que los necesitan ─────────────────────────
 
@@ -123,30 +121,8 @@ describe("Smoke — secciones de la página principal", () => {
     expect(container).toBeTruthy();
   });
 
-  it("Transparencia renderiza sin errores", () => {
-    const { container } = render(<Transparencia />);
-    expect(container).toBeTruthy();
-  });
-
   it("HomeCta renderiza sin errores", () => {
     const { container } = render(<HomeCta />);
-    expect(container).toBeTruthy();
-  });
-});
-
-describe("Smoke — componentes de proyectos", () => {
-  it("ProjectsStats renderiza con total=0", () => {
-    const { container } = render(<ProjectsStats total={0} />);
-    expect(container).toBeTruthy();
-  });
-
-  it("ProjectsStats renderiza con total=53 (BD real)", () => {
-    render(<ProjectsStats total={53} />);
-    expect(screen.getByText("53")).toBeInTheDocument();
-  });
-
-  it("ProjectsStats renderiza sin prop total (datos estáticos)", () => {
-    const { container } = render(<ProjectsStats />);
     expect(container).toBeTruthy();
   });
 });

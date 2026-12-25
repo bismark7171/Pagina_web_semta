@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import SubirComprobanteForm from "@/components/reservas/SubirComprobanteForm";
 import { GuiaReserva, resumenReserva } from "@/components/reservas/GuiaReserva";
+import { SUBIDA_RECHAZADA, SUBIDA_SIN_INTERNET } from "@/lib/services/imageUploadService";
 
 const ID = "abcdef1234567890";
 const json = (ok: boolean, cuerpo: unknown, status = ok ? 200 : 500) =>
@@ -135,10 +136,27 @@ describe("SubirComprobanteForm (/reservas/pagar/[id])", () => {
     elegirFoto(foto());
     await screen.findByAltText("Vista previa");
     fireEvent.click(screen.getByRole("button", { name: /Enviar comprobante/ }));
-    expect(await screen.findByText(/Error al subir la imagen/)).toBeInTheDocument();
+    expect(await screen.findByText(SUBIDA_RECHAZADA)).toBeInTheDocument();
     expect(fetchMock.mock.calls.some(([u]) => String(u).endsWith("/registrar-comprobante"))).toBe(
       false,
     );
+  });
+
+  it("sin internet al enviar lo dice en español, no 'Failed to fetch'", async () => {
+    const fetchMock = simularServicios();
+    const normal = fetchMock.getMockImplementation()!;
+    fetchMock.mockImplementation((url: string, init?: RequestInit) =>
+      url.includes("api.cloudinary.com")
+        ? Promise.reject(new TypeError("Failed to fetch"))
+        : normal(url, init),
+    );
+    render(<SubirComprobanteForm reservaId={ID} />);
+    await screen.findByText("Ana Quispe");
+    elegirFoto(foto());
+    await screen.findByAltText("Vista previa");
+    fireEvent.click(screen.getByRole("button", { name: /Enviar comprobante/ }));
+    expect(await screen.findByText(SUBIDA_SIN_INTERNET)).toBeInTheDocument();
+    expect(screen.queryByText(/Failed to fetch/)).toBeNull();
   });
 
   it("si SEMTA rechaza el registro muestra el motivo", async () => {

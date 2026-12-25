@@ -50,9 +50,6 @@ vi.mock("@/lib/services/newsService", () => ({ getExternalNews: async () => [] }
 vi.mock("@/components/reservas/ReservasChatInterface", () => ({
   default: () => <div>Chat del asistente</div>,
 }));
-vi.mock("@/components/voice/VoiceCallInterface", () => ({
-  default: () => <div>Llamada de voz</div>,
-}));
 vi.mock("@/components/reservas/SubirComprobanteForm", () => ({
   default: ({ reservaId }: { reservaId: string }) => <div>Formulario de pago {reservaId}</div>,
 }));
@@ -79,15 +76,12 @@ import ReservasPage from "@/app/reservas/page";
 import CasaSemtaPage from "@/app/casa-semta/page";
 import PasantiasPage from "@/app/pasantias/page";
 import PrivacidadPage from "@/app/privacidad/page";
-import LlamarPage from "@/app/llamar/page";
 import VerificarPage from "@/app/verificar-certificado/page";
 import PagarPage from "@/app/reservas/pagar/[id]/page";
 import NotFound from "@/app/not-found";
 import ErrorPage from "@/app/error";
 import Loading from "@/app/loading";
-import AgendaPage from "@/app/agenda/page";
-import ReservarPage from "@/app/reservar/page";
-import BibliotecaDigital from "@/app/biblioteca-digital/page";
+import nextConfig from "../../next.config.mjs";
 import { GET as estado } from "@/app/api/firebase/status/route";
 
 const contacto = {
@@ -244,6 +238,9 @@ describe("páginas con datos de SEMTA central", () => {
     render(await ReservasPage());
     expect(screen.getAllByText("Auditorio").length).toBeGreaterThan(0);
     expect(screen.getByText("Chat del asistente")).toBeInTheDocument();
+    // hablar es parte del mismo chat, ya no una pantalla aparte
+    expect(screen.getByText(/Toca el micrófono del chat/)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /llamada/i })).toBeNull();
   });
 });
 
@@ -259,17 +256,8 @@ describe("páginas fijas", () => {
     expect(screen.getAllByRole("heading").length).toBeGreaterThan(0);
   });
 
-  it("Llamar incluye la llamada y la alternativa por chat", () => {
-    render(<LlamarPage />);
-    expect(screen.getByText("Llamada de voz")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Prefiero escribir/ })).toHaveAttribute(
-      "href",
-      "/reservas#asistente",
-    );
-  });
-
-  it("Pagar reserva pasa el código al formulario", () => {
-    render(<PagarPage params={{ id: "RES123456" }} />);
+  it("Pagar reserva pasa el código al formulario", async () => {
+    render(await PagarPage({ params: Promise.resolve({ id: "RES123456" }) }));
     expect(screen.getByText("Formulario de pago RES123456")).toBeInTheDocument();
     expect(
       within(screen.getByRole("navigation")).getByText("Subir comprobante"),
@@ -288,14 +276,13 @@ describe("páginas fijas", () => {
     expect(container.firstChild).toBeTruthy();
   });
 
-  it("las direcciones antiguas redirigen", () => {
-    AgendaPage();
-    ReservarPage();
-    BibliotecaDigital();
-    expect(m.redirect.mock.calls.map((c) => c[0])).toEqual([
-      "/noticias",
-      "/reservas#consulta",
-      "/biblioteca",
+  it("las direcciones antiguas redirigen de forma permanente (para Google)", async () => {
+    const redirecciones = await nextConfig.redirects!();
+    expect(redirecciones).toEqual([
+      { source: "/agenda", destination: "/noticias", permanent: true },
+      { source: "/biblioteca-digital", destination: "/biblioteca", permanent: true },
+      { source: "/reservar", destination: "/reservas#consulta", permanent: true },
+      { source: "/llamar", destination: "/reservas#asistente", permanent: true },
     ]);
   });
 

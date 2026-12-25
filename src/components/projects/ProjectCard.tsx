@@ -1,6 +1,8 @@
 "use client";
 import { ControlButton } from "@/components/ui/ControlButton";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { IProject } from "@/types";
 import { Card, CardTitle, CardDescription } from "@/components/ui/Card";
 import { ZoomableImage } from "@/components/ui/ZoomableImage";
@@ -9,10 +11,18 @@ import EstadoProyecto from "./EstadoProyecto";
 
 interface Props {
   project: IProject;
-  onOpen: () => void;
+  /** Página propia del proyecto: la foto y el botón llevan ahí. */
+  href?: string;
+  /** Sin `href`: la foto y el botón llaman a esta función. */
+  onOpen?: () => void;
 }
 
-export default function ProjectCard({ project, onOpen }: Props) {
+const BOTON_FICHA =
+  "inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-primary/10 py-2.5 text-label-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-on-primary";
+
+export default function ProjectCard({ project, href, onOpen }: Props) {
+  const router = useRouter();
+  const abrir = href ? () => router.push(href) : onOpen;
   return (
     <Card hoverable className="flex min-w-0 flex-col overflow-hidden">
       {/* La foto y el botón abren la misma ficha */}
@@ -21,7 +31,7 @@ export default function ProjectCard({ project, onOpen }: Props) {
         alt={project.alt || project.titulo}
         aspectRatioClass="aspect-[16/10]"
         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-        onOpen={onOpen}
+        onOpen={abrir}
         badge={<EstadoProyecto estado={project.estado} />}
       />
 
@@ -63,14 +73,17 @@ export default function ProjectCard({ project, onOpen }: Props) {
         </div>
 
         <div className="mt-auto pt-5">
-          <ControlButton
-            type="button"
-            onClick={onOpen}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-primary/10 py-2.5 text-label-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-on-primary"
-          >
-            <MaterialIcon name="description" className="text-[16px]" />
-            <span>Ficha Técnica</span>
-          </ControlButton>
+          {href ? (
+            <Link href={href} className={BOTON_FICHA}>
+              <MaterialIcon name="description" className="text-[16px]" />
+              <span>Ficha Técnica</span>
+            </Link>
+          ) : (
+            <ControlButton type="button" onClick={onOpen} className={BOTON_FICHA}>
+              <MaterialIcon name="description" className="text-[16px]" />
+              <span>Ficha Técnica</span>
+            </ControlButton>
+          )}
         </div>
       </div>
     </Card>

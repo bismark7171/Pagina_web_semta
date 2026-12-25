@@ -1,14 +1,13 @@
 /**
  * test/components/HomeSections.test.tsx
  * Smoke + interacción de las secciones del home sin testear:
- * HeroSlider (slider principal), PhotoEssay y las secciones de la Fase C
+ * HeroSlider (slider principal) y las secciones de la Fase C
  * (CooperantesCarousel, HomeNoticias, QuienesSomos).
  */
 
 import { describe, it, expect, vi } from "vitest";
 import { act, render, screen, fireEvent } from "@testing-library/react";
 import HeroSlider from "@/components/home/HeroSlider";
-import PhotoEssay from "@/components/home/PhotoEssay";
 import CooperantesCarousel from "@/components/home/CooperantesCarousel";
 import HomeNoticias from "@/components/home/HomeNoticias";
 import QuienesSomos from "@/components/home/QuienesSomos";
@@ -47,26 +46,6 @@ describe("HeroSlider", () => {
     expect(screen.getAllByLabelText("Ir al slide 2")[0]).toHaveAttribute("aria-current", "true");
     expect(container.textContent).not.toMatch(/0\d \/ 0\d/);
     vi.useRealTimers();
-  });
-});
-
-describe("PhotoEssay", () => {
-  it("renderiza sin errores", () => {
-    const { container } = render(<PhotoEssay />);
-    expect(container).toBeTruthy();
-  });
-
-  it("muestra el título de la sección", () => {
-    render(<PhotoEssay />);
-    expect(screen.getByText(/Historias desde el/)).toBeInTheDocument();
-  });
-
-  it("muestra la foto destacada y las crónicas", () => {
-    render(<PhotoEssay />);
-    expect(screen.getByText(/Cosechando la lluvia/)).toBeInTheDocument();
-    const enlace = screen.getByText("Ver todas las crónicas").closest("a");
-    expect(enlace).not.toBeNull();
-    expect(enlace).toHaveAttribute("href", "/noticias");
   });
 });
 

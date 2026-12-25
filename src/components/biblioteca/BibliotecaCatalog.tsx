@@ -5,6 +5,7 @@ import { SelectField } from "@/components/ui/FormFields";
 import { Button } from "@/components/ui/Button";
 import { useState } from "react";
 import DocumentoCard from "@/components/biblioteca/DocumentoCard";
+import { urlLibro } from "@/lib/contenidoUrl";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { Carousel } from "@/components/ui/Carousel";
@@ -124,6 +125,7 @@ export default function BibliotecaCatalog({ libros, email }: { libros: ILibro[];
                 {filteredLibros.map((libro) => (
                   <DocumentoCard
                     key={libro.id}
+                    href={urlLibro(libro)}
                     email={email}
                     libro={libro}
                     destacado={libro.esDestacado}
@@ -163,7 +165,13 @@ export default function BibliotecaCatalog({ libros, email }: { libros: ILibro[];
                     slideClassName="w-[82vw] max-w-xs flex-shrink-0 snap-start px-2"
                   >
                     {destacados.map((libro) => (
-                      <DocumentoCard key={libro.id} email={email} libro={libro} destacado />
+                      <DocumentoCard
+                        key={libro.id}
+                        href={urlLibro(libro)}
+                        email={email}
+                        libro={libro}
+                        destacado
+                      />
                     ))}
                   </Carousel>
                 </div>
@@ -171,7 +179,13 @@ export default function BibliotecaCatalog({ libros, email }: { libros: ILibro[];
                 {/* Tablet / Desktop: grid */}
                 <div className="hidden md:grid gap-6 md:grid-cols-2">
                   {destacadosVisibles.map((libro) => (
-                    <DocumentoCard key={libro.id} email={email} libro={libro} destacado />
+                    <DocumentoCard
+                      key={libro.id}
+                      href={urlLibro(libro)}
+                      email={email}
+                      libro={libro}
+                      destacado
+                    />
                   ))}
                 </div>
                 {/* Ver más destacados (solo desktop) */}
@@ -213,7 +227,12 @@ export default function BibliotecaCatalog({ libros, email }: { libros: ILibro[];
                 <>
                   <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {catalogoVisible.map((libro) => (
-                      <DocumentoCard key={libro.id} email={email} libro={libro} />
+                      <DocumentoCard
+                        key={libro.id}
+                        href={urlLibro(libro)}
+                        email={email}
+                        libro={libro}
+                      />
                     ))}
                   </div>
                   {!verTodosCatalogo && catalogo.length > INICIAL && (
@@ -235,6 +254,7 @@ export default function BibliotecaCatalog({ libros, email }: { libros: ILibro[];
                   {libros.map((libro) => (
                     <DocumentoCard
                       key={libro.id}
+                      href={urlLibro(libro)}
                       email={email}
                       libro={libro}
                       destacado={libro.esDestacado}

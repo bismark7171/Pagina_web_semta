@@ -15,25 +15,7 @@ import dynamic from "next/dynamic";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { CargarAlVer } from "@/components/ui/CargarAlVer";
-import { projects } from "@/data/projects";
 import type { MunicipioMapa } from "./MapaBoliviaInner";
-
-const defaultMunicipios: MunicipioMapa[] = (() => {
-  const counts: Record<string, { count: number; nombre: string }> = {};
-  for (const p of projects) {
-    if (!p.municipio) continue;
-    const key = p.municipio.toLowerCase().trim();
-    if (!counts[key]) {
-      counts[key] = { count: 0, nombre: p.municipio };
-    }
-    counts[key].count += 1;
-  }
-  return Object.entries(counts).map(([id, data]) => ({
-    id,
-    nombre: data.nombre,
-    cantidadProyectos: data.count,
-  }));
-})();
 
 // Mismo aspecto mientras el mapa espera ser visible y mientras descarga su JS.
 function MapaCargando() {
@@ -54,11 +36,12 @@ const MapaBoliviaInner = dynamic(() => import("./MapaBoliviaInner"), {
 });
 
 interface Props {
-  municipios?: MunicipioMapa[];
+  /** Municipios con proyectos públicos de SEMTA central. */
+  municipios: MunicipioMapa[];
   className?: string;
 }
 
-export default function MapaBolivia({ municipios = defaultMunicipios, className }: Props) {
+export default function MapaBolivia({ municipios, className }: Props) {
   return (
     <section className={className}>
       <div className="mx-auto w-full max-w-container-semta px-gutter-desktop">

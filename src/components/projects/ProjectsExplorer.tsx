@@ -4,8 +4,7 @@ import React, { useState, useMemo, useEffect, Suspense } from "react";
 import ProjectQueryFilter from "./ProjectQueryFilter";
 import type { IProject } from "@/types";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
-
-import ProjectModal from "./ProjectModal";
+import { urlProyecto } from "@/lib/proyectoUrl";
 import { Button } from "@/components/ui/Button";
 import ProjectCard from "./ProjectCard";
 import ProjectsFilter from "./ProjectsFilter";
@@ -34,7 +33,6 @@ export default function ProjectsExplorer({
   const [requestedTipo, setRequestedTipo] = useState(initialTipo);
   const [requestedMunicipio, setRequestedMunicipio] = useState("");
   const [municipioFilter, setMunicipioFilter] = useState<string>("");
-  const [selectedProject, setSelectedProject] = useState<IProject | null>(null);
   // Cuántos proyectos mostrar cuando no hay filtros activos
   const INICIAL = 3;
   const [visibles, setVisibles] = useState(INICIAL);
@@ -173,7 +171,7 @@ export default function ProjectsExplorer({
         <>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {proyectosVisibles.map((proj) => (
-              <ProjectCard key={proj.id} project={proj} onOpen={() => setSelectedProject(proj)} />
+              <ProjectCard key={proj.id} project={proj} href={urlProyecto(proj)} />
             ))}
           </div>
 
@@ -192,9 +190,6 @@ export default function ProjectsExplorer({
           )}
         </>
       )}
-
-      {/* Modal de Detalle / Ficha Técnica */}
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </div>
   );
 }

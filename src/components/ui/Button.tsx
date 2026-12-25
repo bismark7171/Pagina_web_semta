@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { MaterialIcon } from "./MaterialIcon";
 
 export type ButtonVariant =
-  "primary" | "secondary" | "solid" | "ghost" | "outline" | "accent" | "inverse";
+  "primary" | "secondary" | "solid" | "ghost" | "outline" | "accent" | "inverse" | "suave";
 export type ButtonSize = "sm" | "md" | "lg";
 
 export interface ButtonProps extends Omit<
@@ -33,6 +33,8 @@ const variantStyles: Record<ButtonVariant, string> = {
     "bg-secondary-container text-on-secondary-container hover:bg-secondary-fixed-dim hover:text-on-secondary-fixed",
   ghost: "bg-transparent text-primary hover:bg-primary/10",
   outline: "border border-outline bg-transparent text-on-surface hover:bg-surface-container",
+  // Verde claro: destaca sin confundirse con la opción activa del menú (verde fuerte).
+  suave: "bg-primary/15 text-primary-container hover:bg-primary/25 dark:text-primary",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {

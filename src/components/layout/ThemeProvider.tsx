@@ -53,9 +53,9 @@ export function ThemeScript() {
               }
             } catch (e) {}
 
+            // Siempre claro al entrar; oscuro solo si el visitante lo eligió con la luna.
             try {
-              var stored = localStorage.getItem('semta-theme');
-              if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+              if (localStorage.getItem('semta-theme') === 'dark') {
                 document.documentElement.classList.add('dark');
               } else {
                 document.documentElement.classList.remove('dark');
@@ -88,17 +88,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const stored = localStorage.getItem("semta-theme") as Theme | null;
-      if (stored === "dark" || stored === "light") {
-        setThemeState(stored);
-        if (stored === "dark") {
-          document.documentElement.classList.add("dark");
-        } else {
-          document.documentElement.classList.remove("dark");
-        }
-      } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      // Siempre claro al entrar; no se copia el modo oscuro del equipo.
+      if (localStorage.getItem("semta-theme") === "dark") {
         setThemeState("dark");
         document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
       }
     } catch {}
   }, []);

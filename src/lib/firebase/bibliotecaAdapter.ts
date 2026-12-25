@@ -8,12 +8,20 @@ import type { ILibro } from "@/types";
 import { normalizeImageUrl } from "@/lib/images";
 
 const ICONO_POR_CATEGORIA: Record<string, string> = {
+  // Categorías que usa hoy SEMTA central (sin estas, todo salía con el ícono genérico).
+  Agroecología: "eco",
+  "Desarrollo Territorial": "map",
+  Investigación: "search",
+  "Medio Ambiente": "park",
+  "Memoria Histórica": "history_edu",
+  "Tecnologías Apropiadas": "solar_power",
+  // Categorías anteriores, por si algún documento todavía las usa.
   "Memoria Institucional": "book",
   "Estados Financieros": "account_balance",
   "Manual Técnico": "menu_book",
   "Documento de Gestión": "badge",
-  Estudios: "analytics",
-  Publicaciones: "campaign",
+  Estudios: "search",
+  Publicaciones: "newspaper",
   Otro: "description",
 };
 

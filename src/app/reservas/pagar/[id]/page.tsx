@@ -8,17 +8,18 @@ export const metadata: Metadata = {
 };
 
 interface Props {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
-export default function PagarReservaPage({ params }: Props) {
+export default async function PagarReservaPage({ params }: Props) {
+  const { id } = await params;
   return (
     <>
       <PageHero
         crumbs={[
           { label: "Inicio", href: "/" },
           { label: "Reservas", href: "/reservas" },
-          { label: "Subir comprobante", href: `/reservas/pagar/${params.id}` },
+          { label: "Subir comprobante", href: `/reservas/pagar/${id}` },
         ]}
         badge={{ icono: "payments", text: "Pago de reserva" }}
         titulo={
@@ -30,7 +31,7 @@ export default function PagarReservaPage({ params }: Props) {
       />
       <section className="bg-background py-8 sm:py-12">
         <div className="mx-auto max-w-2xl px-gutter-mobile sm:px-gutter-desktop">
-          <SubirComprobanteForm reservaId={params.id} />
+          <SubirComprobanteForm reservaId={id} />
         </div>
       </section>
     </>

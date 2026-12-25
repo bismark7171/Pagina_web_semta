@@ -12,11 +12,14 @@ import { ControlButton } from "@/components/ui/ControlButton";
 
 import { useState, useRef } from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Modal } from "@/components/ui/Modal";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { Card, CardIcon, CardTitle, CardDescription } from "@/components/ui/Card";
 import { ZoomableImage } from "@/components/ui/ZoomableImage";
 import { footerContact } from "@/data/footer";
+import { esEspanol } from "@/lib/contenidoUrl";
 import type { ILibro } from "@/types";
 
 interface Props {
@@ -24,13 +27,20 @@ interface Props {
   destacado?: boolean;
   /** Correo de SEMTA (Configuración web) para solicitar documentos sin PDF. */
   email?: string;
+  /** Página propia del documento: la portada y "Más información" llevan ahí. */
+  href?: string;
 }
+
+const ENLACE_MAS =
+  "mt-3 w-fit rounded text-body-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
 
 export default function DocumentoCard({
   libro,
   destacado = false,
   email = footerContact.email,
+  href,
 }: Props) {
+  const router = useRouter();
   const [detalleAbierto, setDetalleAbierto] = useState(false);
   const detalleButton = useRef<HTMLButtonElement>(null);
   const cerrarDetalle = () => {
@@ -76,7 +86,7 @@ export default function DocumentoCard({
           <ZoomableImage
             src={portadaFinal}
             alt={`Portada de ${libro.titulo}`}
-            onOpen={() => setDetalleAbierto(true)}
+            onOpen={href ? () => router.push(href) : () => setDetalleAbierto(true)}
             aspectRatioClass="h-52"
             imageClassName="!object-contain p-3"
             sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
@@ -92,7 +102,8 @@ export default function DocumentoCard({
                 Destacado
               </span>
             )}
-            {libro.idioma && (
+            {/* En un sitio en español solo se avisa si el documento está en otro idioma. */}
+            {libro.idioma && !esEspanol(libro.idioma) && (
               <span className="rounded-full bg-surface-container px-3 py-1 text-label-caps uppercase tracking-wider text-on-surface-variant">
                 {libro.idioma}
               </span>
@@ -121,15 +132,21 @@ export default function DocumentoCard({
 
           {/* Resumen breve; el contenido íntegro permanece disponible sin salir del catálogo. */}
           <CardDescription>{libro.descripcion}</CardDescription>
-          <ControlButton
-            ref={detalleButton}
-            type="button"
-            aria-haspopup="dialog"
-            onClick={() => setDetalleAbierto(true)}
-            className="mt-3 w-fit rounded text-body-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
-          >
-            Más información
-          </ControlButton>
+          {href ? (
+            <Link href={href} className={ENLACE_MAS}>
+              Más información
+            </Link>
+          ) : (
+            <ControlButton
+              ref={detalleButton}
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => setDetalleAbierto(true)}
+              className={ENLACE_MAS}
+            >
+              Más información
+            </ControlButton>
+          )}
           {/* Botón de acceso */}
           {accesoDocumento}
         </div>

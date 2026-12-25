@@ -23,6 +23,8 @@ export default async function ContactoPage() {
   return (
     <div className="min-h-screen bg-background">
       <SectionHero
+        migas={[{ etiqueta: "Contacto" }]}
+        ruta="/contacto"
         icono="mail"
         etiqueta="Canales de Contacto"
         titulo="Ponte en Contacto con Nosotros"

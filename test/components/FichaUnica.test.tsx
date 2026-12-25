@@ -1,15 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import ProjectsExplorer from "@/components/projects/ProjectsExplorer";
-import { projects } from "@/data/projects";
+import { projects } from "../fixtures/proyectos";
 import { adaptNoticia } from "@/lib/firebase/noticiasService";
 import { FALLBACK_IMAGE } from "@/lib/images";
 import { adaptProject } from "@/lib/firebase/projectAdapter";
 import { getCursosPublicos } from "@/lib/firebase/cursosService";
 import { adminGetMunicipios } from "@/lib/firebase/adminProjectService";
+import { datosProyecto, urlProyecto } from "@/lib/proyectoUrl";
 
-const mock = vi.hoisted(() => ({ params: "", getDocs: vi.fn(), where: vi.fn() }));
-vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams(mock.params) }));
+const mock = vi.hoisted(() => ({ params: "", getDocs: vi.fn(), where: vi.fn(), push: vi.fn() }));
+vi.mock("next/navigation", () => ({
+  useSearchParams: () => new URLSearchParams(mock.params),
+  useRouter: () => ({ push: mock.push }),
+}));
 // `cache` solo existe en el React del servidor.
 vi.mock("react", async (original) => ({
   ...(await original<typeof import("react")>()),
@@ -27,23 +31,28 @@ beforeEach(() => {
   vi.clearAllMocks();
 });
 
-describe("una sola ventana por proyecto", () => {
-  it("tocar la foto abre la ficha y no un visor aparte", () => {
+describe("una sola ficha por proyecto: su página propia", () => {
+  it("tocar la foto lleva a la página del proyecto y no a un visor aparte", () => {
     const { container } = render(<ProjectsExplorer projects={[projects[0]]} />);
     expect(screen.queryByLabelText(/Ver imagen/)).not.toBeInTheDocument();
     fireEvent.click(container.querySelector('button[aria-hidden="true"]')!);
-    const ficha = screen.getByRole("dialog", { name: projects[0].titulo });
-    expect(within(ficha).getByRole("img")).toBeInTheDocument();
-    expect(within(ficha).getAllByText(projects[0].titulo)).toHaveLength(1);
-    expect(within(ficha).queryByLabelText(/Ver imagen/)).not.toBeInTheDocument();
+    expect(mock.push).toHaveBeenCalledWith(urlProyecto(projects[0]));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("el botón Ficha Técnica es un enlace a la página del proyecto", () => {
+    render(<ProjectsExplorer projects={[projects[0]]} />);
+    expect(screen.getByRole("link", { name: "Ficha Técnica" })).toHaveAttribute(
+      "href",
+      urlProyecto(projects[0]),
+    );
   });
 
   it("no inventa datos que SEMTA no registró", () => {
     const project = { ...projects[0], beneficiarios: "", cooperante: "", financiador: "" };
-    render(<ProjectsExplorer projects={[project]} />);
-    fireEvent.click(screen.getByRole("button", { name: "Ficha Técnica" }));
-    expect(screen.queryByText("Cooperante")).not.toBeInTheDocument();
-    expect(screen.queryByText("Beneficiarios")).not.toBeInTheDocument();
+    const etiquetas = datosProyecto(project).map((d) => d.etiqueta);
+    expect(etiquetas).not.toContain("Cooperante");
+    expect(etiquetas).not.toContain("Beneficiarios");
   });
 });
 

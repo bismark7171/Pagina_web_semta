@@ -8,6 +8,7 @@ import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import type { ICurso } from "@/types";
 import { footerContact } from "@/data/footer";
 import { Card } from "@/components/ui/Card";
+import { Compartir } from "@/components/ui/Compartir";
 
 interface Props {
   curso: ICurso;
@@ -113,6 +114,12 @@ export default function CursoCard({ curso, emailAsunto, email = footerContact.em
           <MaterialIcon name="mail" className="text-[1.1em]" />
           {curso.estaActivo ? "Inscribirme a este curso" : "Consultar próxima edición"}
         </a>
+        <Compartir
+          ruta="/cursos"
+          titulo={`Curso de SEMTA: ${curso.nombre}`}
+          compacto
+          className="mt-4"
+        />
       </div>
     </Card>
   );

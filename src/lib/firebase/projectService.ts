@@ -99,7 +99,9 @@ export async function getAllProjects(opts?: { maxItems?: number }): Promise<Fire
  * RECOMENDADO para usar en la web pública.
  * Equivalente a ProjectService.getProyectosPublicos() en Flutter.
  */
-export async function getProyectosPublicos(opts?: { maxItems?: number }): Promise<FirestoreProject[]> {
+export async function getProyectosPublicos(opts?: {
+  maxItems?: number;
+}): Promise<FirestoreProject[]> {
   const constraints: QueryConstraint[] = [where("esPublico", "==", true)];
   if (opts?.maxItems) constraints.push(limit(opts.maxItems));
 

@@ -53,7 +53,7 @@ export default function ServicioCard({ servicio }: { servicio: IServicioCasa }) 
             <Link
               href="/reservas"
               aria-label={`Reservar: ${servicio.titulo}`}
-              className="grid size-11 place-items-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-on-primary"
+              className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-on-primary"
             >
               <MaterialIcon name="arrow_forward" className="text-[22px]" />
             </Link>

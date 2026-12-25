@@ -12,6 +12,8 @@ export default function VerificarCertificadoPage() {
   return (
     <div className="min-h-screen bg-background">
       <SectionHero
+        migas={[{ etiqueta: "Verificar Certificado" }]}
+        ruta="/verificar-certificado"
         icono="verified"
         etiqueta="Certificados SEMTA"
         titulo="Verificación de Certificados Oficiales"

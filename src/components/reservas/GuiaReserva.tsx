@@ -39,12 +39,15 @@ export function GuiaReserva({
   ocupado,
   onConfirmar,
   onAvance,
+  onCambio,
 }: {
   espacios: ReadonlyArray<{ nombre: string }>;
   ocupado: boolean;
   onConfirmar: (datos: DatosReserva) => void;
   /** Se llama al cambiar de paso para mantener la pregunta a la vista. */
   onAvance: () => void;
+  /** Lo elegido hasta ahora: vale aunque después la persona escriba o hable. */
+  onCambio?: (parcial: Partial<DatosReserva>) => void;
 }) {
   const [datos, setDatos] = useState<Partial<DatosReserva>>({});
   const [inicio, setInicio] = useState("");
@@ -66,6 +69,10 @@ export function GuiaReserva({
   useEffect(() => {
     if (paso > 0) onAvance();
   }, [paso, otraCantidad, onAvance]);
+
+  useEffect(() => {
+    onCambio?.(datos);
+  }, [datos, onCambio]);
 
   const elegir = (parte: Partial<DatosReserva>) => setDatos((prev) => ({ ...prev, ...parte }));
 

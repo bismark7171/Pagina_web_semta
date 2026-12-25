@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
-import { Button } from "@/components/ui/Button";
 import { DisclosureSection } from "@/components/ui/DisclosureSection";
 import ContactoForm from "@/components/forms/ContactoForm";
 import ReservasChatInterface from "@/components/reservas/ReservasChatInterface";
@@ -27,7 +26,7 @@ export default async function ReservasPage() {
             Reserva tu <span className="text-primary-fixed">espacio</span>
           </>
         }
-        descripcion="Escribe al asistente para solicitar disponibilidad. El equipo de SEMTA revisará tu solicitud antes de confirmarla."
+        descripcion="Escribe o habla con el asistente para solicitar disponibilidad. El equipo de SEMTA revisará tu solicitud antes de confirmarla."
       />
       <section className="bg-background py-8 sm:py-12">
         <div className="mx-auto w-full max-w-container-semta space-y-5 px-gutter-mobile sm:px-gutter-desktop">
@@ -73,10 +72,8 @@ export default async function ReservasPage() {
               />
             </DisclosureSection>
             <p className="pt-2 text-body-sm text-on-surface-variant">
-              ¿Prefieres hablar?{" "}
-              <Button href="/llamar" variant="ghost" size="sm">
-                Consultar mediante llamada
-              </Button>
+              ¿Prefieres hablar? Toca el micrófono del chat: el asistente te escucha y te responde
+              en voz alta, en la misma conversación. Funciona en Chrome, Edge y Safari.
             </p>
           </div>
         </div>

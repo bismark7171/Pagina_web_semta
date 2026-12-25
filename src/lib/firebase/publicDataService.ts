@@ -49,9 +49,6 @@ export const getPublicDocuments = cache(
         docs = docs.slice(0, options.maxItems);
       }
 
-      console.log(
-        `✅ [publicDataService] Cargados ${docs.length} documentos de "${collectionName}"`,
-      );
       return docs;
     } catch (error) {
       // Si falla orderBy por falta de índice, intentar sin ordenar
@@ -90,9 +87,6 @@ export const getPublicDocuments = cache(
             return docs.slice(0, options.maxItems);
           }
 
-          console.log(
-            `✅ [publicDataService] Cargados ${docs.length} documentos de "${collectionName}" (sin índice)`,
-          );
           return docs;
         } catch (fallbackError) {
           console.error(

@@ -18,7 +18,7 @@ ESCRIBES CÓDIGO
 [git push]
       │
       ├─ 🧪 pre-push (Husky)
-      │     • npm test → 177 tests (lógica + componentes + a11y)
+      │     • npm test → 647 tests (lógica + componentes + a11y)
       │     • npm build → build de producción Next.js
       │     Tiempo: ~2min  |  Bloquea: tests fallidos, "use client" faltante,
       │                               imports rotos, CSS inválido
@@ -28,8 +28,8 @@ ESCRIBES CÓDIGO
       │
       ├─ ⚙️ GitHub Actions CI (4 jobs paralelos)
       │     ① tsc --noEmit    → TypeScript
-      │     ② next lint       → ESLint
-      │     ③ vitest run      → 177 tests
+      │     ② eslint src test → ESLint 9 (eslint.config.mjs)
+      │     ③ vitest run      → 647 tests
       │     ④ next build      → build en servidor limpio
       │     Tiempo: ~2min  |  Bloquea: merge si cualquier job falla
       │
@@ -50,7 +50,7 @@ ESCRIBES CÓDIGO
 | `npm run format` | Prettier en `src/**` | Formatear todo |
 | `npm run format:check` | Prettier sin modificar | Verificar formato |
 | `npm run typecheck` | TypeScript sin compilar | Verificar tipos |
-| `npm test` | 177 tests, una sola vez | Antes de push |
+| `npm test` | 647 tests, una sola vez | Antes de push |
 | `npm run test:watch` | Tests en modo interactivo | Durante desarrollo |
 | `npm run test:coverage` | Tests + reporte de cobertura | Auditoría de calidad |
 | `npm run validate` | typecheck + lint + test | Verificación completa manual |
@@ -77,7 +77,7 @@ test/
     └── a11y.test.tsx            # axe-core: labels, alts, ARIA, estructura semántica
 ```
 
-**Total: 177 tests en 9 archivos.**
+**Total al 24/12/2026: 647 tests en 53 archivos; cobertura 90 % de líneas (`npm run test:coverage`).**
 
 ---
 

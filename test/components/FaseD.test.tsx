@@ -1,16 +1,13 @@
 /**
  * test/components/FaseD.test.tsx
- * Fase D: lightbox (GaleriaEspacios + PhotoEssay) y MapaBolivia Leaflet.
+ * Fase D: MapaBolivia con Leaflet.
  */
 
 import type { ReactNode } from "react";
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import MapaBolivia, { type MunicipioMapa } from "@/components/home/MapaBolivia";
 import MapaBoliviaInner from "@/components/home/MapaBoliviaInner";
-import PhotoEssay from "@/components/home/PhotoEssay";
-import GaleriaEspacios from "@/components/casa-semta/GaleriaEspacios";
-import { casaSemtaPhotogrid } from "@/data/casaSemta";
 
 // ─── Mocks: Leaflet no corre en jsdom ─────────────────────────────────────────
 // react-leaflet se reemplaza por componentes que solo pasan children;
@@ -36,73 +33,6 @@ vi.mock("next/dynamic", () => ({
   __esModule: true,
   default: () => () => null,
 }));
-
-const dosFotos = [
-  {
-    imagen: "https://ejemplo.test/1.jpg",
-    alt: "Patio bioclimático",
-  },
-  {
-    imagen: "https://ejemplo.test/2.jpg",
-    alt: "Huerto orgánico",
-  },
-];
-
-describe("Lightbox — GaleriaEspacios", () => {
-  it("renderiza la grilla de fotos con botones de ampliar", () => {
-    const { container } = render(<GaleriaEspacios fotos={dosFotos} />);
-    expect(container).toBeTruthy();
-    expect(screen.getAllByLabelText(/Ver imagen ampliada:/).length).toBe(2);
-  });
-
-  it("abre el dialogo al tocar una foto", () => {
-    render(<GaleriaEspacios fotos={dosFotos} />);
-    fireEvent.click(screen.getAllByLabelText(/Ver imagen ampliada:/)[0]);
-    expect(screen.getByText("1 / 2")).toBeInTheDocument();
-  });
-
-  it("avanza y retrocede entre imágenes", () => {
-    render(<GaleriaEspacios fotos={dosFotos} />);
-    fireEvent.click(screen.getAllByRole("button")[1]);
-    expect(screen.getByText("2 / 2")).toBeInTheDocument();
-
-    fireEvent.click(screen.getByLabelText("Foto anterior"));
-    expect(screen.getByText("1 / 2")).toBeInTheDocument();
-
-    fireEvent.click(screen.getByLabelText("Foto siguiente"));
-    expect(screen.getByText("2 / 2")).toBeInTheDocument();
-  });
-
-  it("cierra con Escape", () => {
-    render(<GaleriaEspacios fotos={dosFotos} />);
-    fireEvent.click(screen.getAllByLabelText(/Ver imagen ampliada:/)[0]);
-    expect(screen.getByText("1 / 2")).toBeInTheDocument();
-    fireEvent.keyDown(window, { key: "Escape" });
-    expect(screen.queryByText("1 / 2")).not.toBeInTheDocument();
-  });
-
-  it("usa las fotos reales de Casa SEMTA sin errores", () => {
-    const { container } = render(<GaleriaEspacios fotos={casaSemtaPhotogrid} />);
-    fireEvent.click(screen.getAllByRole("button")[4]);
-    expect(screen.getByText(`5 / ${casaSemtaPhotogrid.length}`)).toBeInTheDocument();
-    expect(container).toBeTruthy();
-  });
-});
-
-describe("PhotoEssay — galería fotográfica", () => {
-  it("muestra la foto destacada y las secundarias", () => {
-    render(<PhotoEssay />);
-    expect(screen.getByText(/Cosechando la lluvia/)).toBeInTheDocument();
-    expect(screen.getAllByLabelText(/Ver imagen ampliada:/).length).toBeGreaterThanOrEqual(5);
-  });
-
-  it("enlaza a las crónicas de noticias", () => {
-    render(<PhotoEssay />);
-    const enlace = screen.getByText("Ver todas las crónicas").closest("a");
-    expect(enlace).not.toBeNull();
-    expect(enlace).toHaveAttribute("href", "/noticias");
-  });
-});
 
 describe("MapaBolivia — wrapper Leaflet", () => {
   const municipiosPrueba: MunicipioMapa[] = [

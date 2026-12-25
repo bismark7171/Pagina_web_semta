@@ -29,6 +29,15 @@ export const footerColumns = [
 /** Enlaces legales: van una sola vez, en la barra inferior. */
 export const footerLegal = [{ label: "Política de Privacidad", href: "/privacidad" }];
 
+/** Crédito de desarrollo del sitio, en la barra inferior del pie de página. */
+export const footerDesarrollador = {
+  nombre: "AmsiX Media Solution",
+  href: "https://www.amsix.es/",
+  logo: "/logos/amsix-blanco.png",
+  ancho: 364,
+  alto: 120,
+};
+
 export const footerContact: Pick<
   import("@/lib/firebase/configWebService").ConfigContacto,
   "direccion" | "telefono" | "email"

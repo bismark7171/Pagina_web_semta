@@ -1,8 +1,7 @@
 "use client";
-import { useState } from "react";
 import type { IProject } from "@/types";
 import ProjectCard from "@/components/projects/ProjectCard";
-import ProjectModal from "@/components/projects/ProjectModal";
+import { urlProyecto } from "@/lib/proyectoUrl";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Button } from "@/components/ui/Button";
@@ -17,7 +16,6 @@ export default function ProjectSpotlight({
   objetivo: string;
   resultados: string;
 }) {
-  const [open, setOpen] = useState(false);
   return (
     <section className="bg-background py-16" aria-label="Proyecto en detalle">
       <div className="mx-auto grid max-w-container-semta items-start gap-8 px-gutter-desktop lg:grid-cols-[1.2fr_1fr]">
@@ -49,10 +47,9 @@ export default function ProjectSpotlight({
           </Button>
         </FadeIn>
         <FadeIn delay={0.1}>
-          <ProjectCard project={project} onOpen={() => setOpen(true)} />
+          <ProjectCard project={project} href={urlProyecto(project)} />
         </FadeIn>
       </div>
-      <ProjectModal project={open ? project : null} onClose={() => setOpen(false)} />
     </section>
   );
 }

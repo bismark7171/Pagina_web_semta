@@ -2,12 +2,8 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
-
-const SUPABASE_URL =
-  process.env.NEXT_PUBLIC_SUPABASE_URL || "https://fnhccximdgnovpijgdtz.supabase.co";
-// Mismo cloud name y preset que usa imageUploadService.ts
-const CLOUDINARY_UPLOAD_URL = "https://api.cloudinary.com/v1_1/qtgzf0y4/image/upload";
-const CLOUDINARY_PRESET = "semta_upload";
+import { uploadReceiptImage } from "@/lib/services/imageUploadService";
+import { urlFuncion } from "@/lib/services/funcionesAgente";
 
 interface ReservaInfo {
   nombre: string;
@@ -42,7 +38,7 @@ export default function SubirComprobanteForm({ reservaId }: Props) {
         setError(null);
 
         // 1. Leer reserva desde Supabase/Firestore via Edge Function
-        const resReserva = await fetch(`${SUPABASE_URL}/functions/v1/obtener-reserva`, {
+        const resReserva = await fetch(urlFuncion("obtener-reserva"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ id: reservaId }),
@@ -75,7 +71,7 @@ export default function SubirComprobanteForm({ reservaId }: Props) {
         }
 
         // 2. Cargar QR de pago desde config
-        const resQr = await fetch(`${SUPABASE_URL}/functions/v1/obtener-qr-pago`, {
+        const resQr = await fetch(urlFuncion("obtener-qr-pago"), {
           method: "GET",
         });
         if (resQr.ok) {
@@ -118,20 +114,11 @@ export default function SubirComprobanteForm({ reservaId }: Props) {
     setError(null);
 
     try {
-      // 1. Subir imagen a Cloudinary
-      const form = new FormData();
-      form.append("file", archivo);
-      form.append("upload_preset", CLOUDINARY_PRESET);
-      form.append("folder", "semta/reservas/comprobantes");
-
-      const resCloud = await fetch(CLOUDINARY_UPLOAD_URL, { method: "POST", body: form });
-      if (!resCloud.ok)
-        throw new Error("Error al subir la imagen. Intenta con una imagen más pequeña.");
-      const cloudData = await resCloud.json();
-      const comprobanteUrl: string = cloudData.secure_url;
+      // 1. Subir imagen a Cloudinary (mismo servicio que el chat)
+      const comprobanteUrl = await uploadReceiptImage(archivo);
 
       // 2. Registrar comprobante en Firestore vía Edge Function pública
-      const resRegistrar = await fetch(`${SUPABASE_URL}/functions/v1/registrar-comprobante`, {
+      const resRegistrar = await fetch(urlFuncion("registrar-comprobante"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: reservaId, comprobante_url: comprobanteUrl }),
@@ -147,7 +134,12 @@ export default function SubirComprobanteForm({ reservaId }: Props) {
 
       setExito(true);
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : "Error inesperado.");
+      // "Failed to fetch" (sin internet) viene del navegador y en inglés.
+      setError(
+        e instanceof Error && e.name === "Error"
+          ? e.message
+          : "No pudimos conectar. Revise su internet e intente de nuevo.",
+      );
     } finally {
       setSubiendo(false);
     }
@@ -206,7 +198,7 @@ export default function SubirComprobanteForm({ reservaId }: Props) {
       {reserva && (
         <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-6">
           <div className="mb-4 flex items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-full bg-primary/10">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10">
               <MaterialIcon name="calendar_today" className="text-[20px] text-primary" />
             </div>
             <div>
@@ -273,7 +265,7 @@ export default function SubirComprobanteForm({ reservaId }: Props) {
       {/* QR de pago */}
       <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-6">
         <div className="mb-4 flex items-center gap-3">
-          <div className="flex size-10 items-center justify-center rounded-full bg-primary/10">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10">
             <MaterialIcon name="qr_code" className="text-[20px] text-primary" />
           </div>
           <div>
@@ -305,7 +297,7 @@ export default function SubirComprobanteForm({ reservaId }: Props) {
       {/* Subir comprobante */}
       <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-6">
         <div className="mb-4 flex items-center gap-3">
-          <div className="flex size-10 items-center justify-center rounded-full bg-primary/10">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10">
             <MaterialIcon name="upload_file" className="text-[20px] text-primary" />
           </div>
           <div>

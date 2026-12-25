@@ -10,8 +10,14 @@ import {
   sendReservationMessage,
 } from "@/lib/services/reservationChatService";
 import { uploadReceiptImage } from "@/lib/services/imageUploadService";
+import { urlFuncion } from "@/lib/services/funcionesAgente";
+import { cargarRecaptcha, tokenRecaptcha } from "@/lib/recaptcha";
+import { AvisoRecaptcha } from "@/components/ui/AvisoRecaptcha";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { useHumanActivity } from "@/hooks/useHumanActivity";
+import { CLAVE_QR, qrReservaWeb } from "@/lib/reservaWeb";
+import { navegadorConVoz, useConsultaVoz, type RespuestaVoz } from "@/hooks/useConsultaVoz";
+import { vozReservaRegistrada } from "@/lib/voz";
 import { GuiaReserva, resumenReserva, type DatosReserva } from "./GuiaReserva";
 
 interface Message {
@@ -20,13 +26,14 @@ interface Message {
   timestamp: Date;
   imageUrl?: string;
   qrUrl?: string; // QR de pago que envía el agente automáticamente
+  porVoz?: boolean; // dicho con el micrófono
 }
 
-// Configuración de Supabase desde variables de entorno
-const SUPABASE_URL =
-  process.env.NEXT_PUBLIC_SUPABASE_URL || "https://fnhccximdgnovpijgdtz.supabase.co";
-const FUNCTION_URL = `${SUPABASE_URL}/functions/v1/chat-web`;
-const STATUS_URL = `${SUPABASE_URL}/functions/v1/estado-reserva`;
+/** Lo que respondió el asistente, para leerlo en voz alta si se habló. */
+type ResultadoEnvio = { texto: string; reserva?: boolean; qr?: boolean; total?: unknown } | null;
+
+const FUNCTION_URL = urlFuncion("chat-web");
+const STATUS_URL = urlFuncion("estado-reserva");
 // Reserva cuya decisión (aprobada/rechazada) ya se mostró en este navegador.
 const DECISION_SHOWN_KEY = "semta.web.reservation.decision";
 // Reservas de esta pestaña que todavía esperan la decisión.
@@ -65,6 +72,11 @@ export default function ReservasChatInterface({
   );
   // Datos ya dichos por el cliente: el servidor no guarda la conversación.
   const datosRef = useRef<unknown>(undefined);
+  // Lo ya elegido con las opciones (aunque no se haya confirmado).
+  const guiaParcialRef = useRef<Partial<DatosReserva>>({});
+  const recordarGuia = useCallback((parcial: Partial<DatosReserva>) => {
+    guiaParcialRef.current = parcial;
+  }, []);
   const reservationRef = useRef<{ reserva_id: string; receipt_token: string } | null>(null);
   const sendingRef = useRef(false);
   const pendientesRef = useRef<Credencial[]>([]);
@@ -81,6 +93,15 @@ export default function ReservasChatInterface({
 
   // Hook de detección de actividad humana (para la protección heurística)
   const humanActivity = useHumanActivity();
+
+  // Hablar con el asistente en este mismo chat: cada frase se envía como un mensaje
+  // y la respuesta se lee en voz alta.
+  const voz = useConsultaVoz((texto) => responderPorVoz(texto));
+
+  // Carga reCAPTCHA al abrir el chat para que el primer mensaje no espere.
+  useEffect(() => {
+    cargarRecaptcha().catch(() => {});
+  }, []);
 
   useEffect(() => {
     // Recuperar la credencial solo en este navegador/pestaña, nunca en la URL.
@@ -105,13 +126,27 @@ export default function ReservasChatInterface({
     } catch {
       /* El chat sigue funcionando si el almacenamiento está bloqueado. */
     }
-    // Mensaje de bienvenida
+    // Mensaje de bienvenida. Si hay una solicitud sin decisión en esta pestaña,
+    // se continúa con el pago y el comprobante.
+    const actual = reservationRef.current;
+    const sinDecision =
+      actual && pendientesRef.current.some((p) => p.reserva_id === actual.reserva_id);
     setMessages([
-      {
-        role: "assistant",
-        content: "¡Hola! Elija una opción para reservar. Si prefiere, también puede escribir.",
-        timestamp: new Date(),
-      },
+      sinDecision
+        ? {
+            role: "assistant",
+            content:
+              "Su solicitud de reserva ya está registrada. Si aún no envió el comprobante, pague con el QR y adjunte la foto con 📎. Aquí le avisaremos cuando el equipo la revise.",
+            qrUrl: qrReservaWeb() || undefined,
+            timestamp: new Date(),
+          }
+        : {
+            role: "assistant",
+            content: navegadorConVoz()
+              ? "¡Hola! Elija una opción para reservar. Si prefiere, también puede escribir o tocar el micrófono para hablar."
+              : "¡Hola! Elija una opción para reservar. Si prefiere, también puede escribir.",
+            timestamp: new Date(),
+          },
     ]);
   }, []);
 
@@ -166,12 +201,12 @@ export default function ReservasChatInterface({
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
-      setError("Solo se permiten imágenes");
+      setError("Solo se aceptan fotos o imágenes (JPG o PNG).");
       return;
     }
 
     if (file.size > 10 * 1024 * 1024) {
-      setError("La imagen no debe superar 10 MB");
+      setError("La imagen pesa más de 10 MB. Elija una foto más liviana.");
       return;
     }
 
@@ -180,15 +215,17 @@ export default function ReservasChatInterface({
     setError(null);
   };
 
-  const sendMessage = async (guiado?: DatosReserva) => {
-    if ((!guiado && !inputText.trim() && !selectedImage) || sendingRef.current) {
-      return;
+  const sendMessage = async (guiado?: DatosReserva, dictado?: string): Promise<ResultadoEnvio> => {
+    if ((!guiado && !dictado && !inputText.trim() && !selectedImage) || sendingRef.current) {
+      return null;
     }
-    const imagen = guiado ? null : selectedImage;
+    const imagen = guiado || dictado ? null : selectedImage;
 
     if (imagen && !reservationRef.current) {
-      setError("Primero solicita una reserva en este chat antes de adjuntar el comprobante.");
-      return;
+      setError(
+        "Primero haga su solicitud de reserva en este chat. Después podrá adjuntar el comprobante.",
+      );
+      return null;
     }
     sendingRef.current = true;
     setError(null);
@@ -208,14 +245,16 @@ export default function ReservasChatInterface({
         role: "user",
         content: guiado
           ? `Confirmar reserva\n${resumenReserva(guiado)}`
-          : inputText.trim() || (imageUrl ? "Comprobante de pago" : ""),
+          : dictado || inputText.trim() || (imageUrl ? "Comprobante de pago" : ""),
         imageUrl,
+        porVoz: Boolean(dictado),
         timestamp: new Date(),
       };
 
       setMessages((prev) => [...prev, userMessage]);
       setIsTyping(true);
-      if (!guiado) {
+      if (dictado) setGuiaVisible(false);
+      else if (!guiado) {
         setInputText("");
         setSelectedImage(null);
         setPreviewUrl(null);
@@ -253,15 +292,22 @@ export default function ReservasChatInterface({
         },
       };
 
+      // Lo elegido con las opciones también vale si después escribe o habla.
+      const previos = {
+        ...((datosRef.current as Record<string, unknown> | undefined) ?? {}),
+        ...(guiaVisible ? guiaParcialRef.current : {}),
+      };
       if (guiado) payload.datos_previos = guiado;
-      else if (!imageUrl && datosRef.current) payload.datos_previos = datosRef.current;
+      else if (!imageUrl && Object.keys(previos).length) payload.datos_previos = previos;
 
       if (imageUrl) {
         payload.imageUrl = imageUrl;
         Object.assign(payload, reservationRef.current);
       }
 
-      // Enviar al backend de Supabase (con protección de 3 capas)
+      // El agente solo responde si el mensaje trae un token de reCAPTCHA v3 válido
+      // (se pide justo antes de enviar: sirve una sola vez y por dos minutos).
+      payload.recaptcha_token = await tokenRecaptcha("chat");
       const data = await sendReservationMessage(FUNCTION_URL, payload);
 
       if (typeof data.reserva_id === "string" && typeof data.receipt_token === "string") {
@@ -273,6 +319,9 @@ export default function ReservasChatInterface({
         guardarPendientes(pendientesRef.current);
         try {
           sessionStorage.setItem("semta.web.reservation", JSON.stringify(reservationRef.current));
+          if (typeof data.qr_url === "string" && data.qr_url) {
+            sessionStorage.setItem(CLAVE_QR, data.qr_url);
+          } else sessionStorage.removeItem(CLAVE_QR);
         } catch {
           /* Se conserva en memoria durante esta sesión. */
         }
@@ -281,29 +330,51 @@ export default function ReservasChatInterface({
       if (typeof data.reserva_id === "string") {
         datosRef.current = undefined;
         setGuiaVisible(false);
+        // Lo que sigue es pagar y adjuntar la foto: el micrófono se apaga.
+        if (!dictado && voz.activa) voz.terminar();
       } else if (data.datos) datosRef.current = data.datos;
 
       // Mensaje del asistente — incluye el QR si el agente lo devuelve
       const assistantMessage: Message = {
         role: "assistant",
-        content: data.reply || data.message || "Respuesta recibida",
+        content: data.reply || data.message || "Recibimos su mensaje.",
         qrUrl: typeof data.qr_url === "string" ? data.qr_url : undefined,
         timestamp: new Date(),
       };
 
       setMessages((prev) => [...prev, assistantMessage]);
+      return {
+        texto: assistantMessage.content,
+        reserva: typeof data.reserva_id === "string",
+        qr: Boolean(assistantMessage.qrUrl),
+        total: data.total_referencial,
+      };
     } catch (err) {
       console.error("Error al enviar mensaje:", err);
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Error al comunicarse con el servidor. Intenta nuevamente.",
-      );
+      // Un código técnico ("Error 500") no le dice nada al visitante.
+      // Los errores del navegador ("Failed to fetch", JSON roto) vienen en inglés.
+      const detalle =
+        err instanceof Error && !["TypeError", "SyntaxError"].includes(err.name) ? err.message : "";
+      const mensaje =
+        detalle && !/^Error \d+$/.test(detalle)
+          ? detalle
+          : "No pudimos conectar con el asistente. Revise su internet e intente de nuevo.";
+      setError(mensaje);
+      return { texto: mensaje };
     } finally {
       sendingRef.current = false;
       setIsTyping(false);
       setIsUploading(false);
     }
+  };
+
+  // Respuesta hablada: lo mismo que se muestra en el chat. Al registrar la reserva,
+  // un resumen corto con el paso siguiente (pagar y adjuntar el comprobante aquí).
+  const responderPorVoz = async (texto: string): Promise<RespuestaVoz> => {
+    const r = await sendMessage(undefined, texto);
+    if (!r) return {};
+    if (r.reserva) return { decir: vozReservaRegistrada(r.total, Boolean(r.qr)), terminar: true };
+    return { decir: r.texto };
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -317,13 +388,15 @@ export default function ReservasChatInterface({
     <div className="flex h-[520px] sm:h-[640px] w-full min-w-0 flex-col rounded-2xl border border-outline-variant bg-surface-container-lowest shadow-lg">
       {/* Header */}
       <div className="flex items-center gap-3 rounded-t-3xl border-b border-outline-variant bg-primary-container/10 p-5">
-        <div className="grid size-12 place-items-center rounded-2xl bg-primary text-on-primary">
+        <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary text-on-primary">
           <MaterialIcon name="support_agent" className="text-[26px]" />
         </div>
         <div className="min-w-0 flex-1">
           <h2 className="font-headline-sm text-on-surface">Asistente de Reservas</h2>
           <p className="flex items-center gap-1.5 text-body-sm text-on-surface-variant">
-            Consulta y solicita un espacio
+            {voz.soportado
+              ? "Escribe o habla para consultar y solicitar un espacio"
+              : "Consulta y solicita un espacio"}
           </p>
         </div>
       </div>
@@ -383,6 +456,7 @@ export default function ReservasChatInterface({
                   hour: "2-digit",
                   minute: "2-digit",
                 })}
+                {msg.porVoz && " · por voz"}
               </p>
             </div>
           </div>
@@ -395,6 +469,7 @@ export default function ReservasChatInterface({
               ocupado={isTyping || isUploading}
               onConfirmar={sendMessage}
               onAvance={mostrarFinal}
+              onCambio={recordarGuia}
             />
           ) : (
             <div className="flex justify-center">
@@ -461,6 +536,42 @@ export default function ReservasChatInterface({
           </div>
         )}
 
+        {(voz.activa || voz.pensando || voz.hablando || voz.error) && (
+          <div className="mb-3 space-y-2" aria-live="polite">
+            {voz.activa && voz.aviso && (
+              <p className="text-body-sm text-on-surface-variant">{voz.aviso}</p>
+            )}
+            {(voz.activa || voz.pensando || voz.hablando) && (
+              <div className="flex items-center justify-between gap-3 rounded-2xl border border-primary/30 bg-primary-container/10 px-4 py-2.5">
+                <p className="min-w-0 text-body-sm font-semibold text-on-surface">
+                  {voz.pensando
+                    ? "Pensando la respuesta…"
+                    : voz.hablando
+                      ? "🔊 Respondiendo…"
+                      : voz.parcial
+                        ? `🎤 ${voz.parcial}`
+                        : "🎤 Escuchando… habla ahora"}
+                </p>
+                {voz.hablando && (
+                  <ControlButton
+                    type="button"
+                    onClick={voz.saltar}
+                    className="shrink-0 text-body-sm font-semibold text-primary underline"
+                  >
+                    Saltar respuesta
+                  </ControlButton>
+                )}
+              </div>
+            )}
+            {voz.error && (
+              <div className="flex items-start gap-2 text-body-sm">
+                <MaterialIcon name="error" className="mt-0.5 shrink-0 text-[18px] text-error" />
+                <p className="text-on-error-container">{voz.error}</p>
+              </div>
+            )}
+          </div>
+        )}
+
         <div className="flex min-w-0 gap-2 sm:gap-3">
           <input
             ref={fileInputRef}
@@ -488,15 +599,36 @@ export default function ReservasChatInterface({
             onKeyDown={handleKeyPress}
             placeholder={
               selectedImage
-                ? "Mensaje opcional..."
+                ? "Mensaje opcional…"
                 : reservationRef.current
-                  ? "Paga el QR y adjunta tu comprobante con 📎..."
-                  : "Escribe tu mensaje..."
+                  ? "Pague con el QR y adjunte la foto del comprobante con 📎"
+                  : "Escriba su mensaje…"
             }
             disabled={isUploading || isTyping}
             aria-label="Mensaje para el asistente"
             className="min-w-0 flex-1"
           />
+
+          {voz.soportado && (
+            <ControlButton
+              type="button"
+              onClick={voz.activa ? voz.terminar : voz.iniciar}
+              disabled={!voz.activa && (isUploading || isTyping)}
+              aria-pressed={voz.activa}
+              aria-label={voz.activa ? "Terminar conversación por voz" : "Hablar con el asistente"}
+              title={voz.activa ? "Terminar conversación por voz" : "Hablar con el asistente"}
+              className={`grid size-12 shrink-0 place-items-center rounded-2xl transition-all disabled:opacity-50 ${
+                voz.activa
+                  ? "bg-red-500 text-white hover:bg-red-600"
+                  : "border border-primary text-primary hover:bg-primary-container/20"
+              }`}
+            >
+              <MaterialIcon
+                name={voz.activa ? "call_end" : "mic"}
+                className={`text-[22px] ${voz.activa && !voz.pensando && !voz.hablando ? "animate-pulse" : ""}`}
+              />
+            </ControlButton>
+          )}
 
           <ControlButton
             type="button"
@@ -516,6 +648,7 @@ export default function ReservasChatInterface({
         <p className="mt-3 text-center text-label-sm text-on-surface-variant">
           La solicitud queda pendiente de revisión.
         </p>
+        <AvisoRecaptcha className="mt-1 text-center" />
       </div>
     </div>
   );

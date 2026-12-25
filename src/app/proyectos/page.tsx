@@ -29,6 +29,8 @@ export default async function ProyectosPage() {
   return (
     <div className="min-h-screen bg-background">
       <SectionHero
+        migas={[{ etiqueta: "Proyectos" }]}
+        ruta="/proyectos"
         icono="map"
         etiqueta="Iniciativas SEMTA"
         titulo="Proyectos de Impacto Territorial"

@@ -14,6 +14,8 @@ export default function PasantiasPage() {
   return (
     <div className="min-h-screen bg-background">
       <SectionHero
+        migas={[{ etiqueta: "Pasantías" }]}
+        ruta="/pasantias"
         icono="badge"
         etiqueta="Prácticas y Trabajo de Campo"
         titulo="Programa de Pasantías (340 Horas)"

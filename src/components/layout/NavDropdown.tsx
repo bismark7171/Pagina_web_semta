@@ -88,10 +88,11 @@ export function NavDropdown({
         className={cn(
           "flex items-center gap-1 px-2 py-2 text-label-md font-semibold rounded-xl transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary",
           isCurrentActive
-            ? "text-primary bg-primary/10 font-bold"
+            ? "bg-primary text-on-primary font-bold shadow-sm hover:bg-primary/90"
             : "text-on-surface hover:text-primary hover:bg-surface-container",
         )}
         aria-expanded={isOpen}
+        aria-current={isMatch(item.href) ? "page" : undefined}
         onKeyDown={(event) => {
           if (event.key === "ArrowDown" || event.key === " ") {
             event.preventDefault();
@@ -122,6 +123,7 @@ export function NavDropdown({
                   key={sub.label}
                   href={sub.href}
                   onClick={(e) => onNavigate(e, sub.href)}
+                  aria-current={isSubActive ? "page" : undefined}
                   className={cn(
                     "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-body-sm font-medium transition-colors",
                     isSubActive

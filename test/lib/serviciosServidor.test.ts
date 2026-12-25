@@ -14,7 +14,7 @@ const m = vi.hoisted(() => ({
 vi.mock("@/lib/firebase/lecturaPublica", () => ({ leerColeccionPublica: m.publica }));
 vi.mock("@/lib/firebase/publicDataService", () => ({ getPublicDocuments: m.documentos }));
 vi.mock("next/headers", () => ({
-  headers: () => ({ get: () => m.ip }),
+  headers: async () => ({ get: () => m.ip }),
 }));
 vi.mock("@/lib/services/requestLimit", () => ({ allowRequest: m.permitir }));
 
@@ -204,13 +204,13 @@ describe("adminProjectService", () => {
 });
 
 describe("límite de envíos públicos (formularios)", () => {
-  it("limita por IP del visitante, 5 por minuto", () => {
+  it("limita por IP del visitante, 5 por minuto", async () => {
     m.permitir.mockReturnValue(true);
     m.ip = "9.9.9.9, 10.0.0.1";
-    expect(allowPublicSubmission("contacto")).toBe(true);
+    expect(await allowPublicSubmission("contacto")).toBe(true);
     expect(m.permitir).toHaveBeenCalledWith("contacto:9.9.9.9", 5, 60000);
     m.ip = null;
-    allowPublicSubmission("boletin");
+    await allowPublicSubmission("boletin");
     expect(m.permitir).toHaveBeenLastCalledWith("boletin:anonymous", 5, 60000);
   });
 });

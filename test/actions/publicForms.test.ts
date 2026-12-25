@@ -2,7 +2,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { enviarMensajeContacto } from "@/app/actions/contactActions";
 import { subscribeToNewsletter } from "@/app/actions/newsletterActions";
 
-vi.mock("@/lib/services/publicSubmissionLimit", () => ({ allowPublicSubmission: () => true }));
+vi.mock("@/lib/services/publicSubmissionLimit", () => ({
+  allowPublicSubmission: async () => true,
+}));
 const mocks = vi.hoisted(() => ({
   configured: vi.fn(),
   db: vi.fn(),
@@ -27,6 +29,8 @@ const contact = {
   telefono: "",
   asunto: "Consulta",
   mensaje: "Prueba local con persistencia simulada",
+  sitioWeb: "",
+  tiempoMs: 8000,
 };
 function newsletter() {
   const data = new FormData();
@@ -105,6 +109,23 @@ it("solo persiste los campos de contacto permitidos", async () => {
   await enviarMensajeContacto({ ...contact, admin: true } as typeof contact);
   expect(mocks.add.mock.calls[0][0].leido).toBe(false);
   expect(mocks.add.mock.calls[0][0]).not.toHaveProperty("admin");
+  expect(mocks.add.mock.calls[0][0]).not.toHaveProperty("sitioWeb");
+  expect(mocks.add.mock.calls[0][0]).not.toHaveProperty("tiempoMs");
+});
+it("trampa anti-bots: el campo oculto lleno responde 'enviado' sin guardar nada", async () => {
+  expect(await enviarMensajeContacto({ ...contact, sitioWeb: "https://spam.example" })).toEqual({
+    success: true,
+  });
+  expect(mocks.add).not.toHaveBeenCalled();
+  expect(mocks.publico).not.toHaveBeenCalled();
+});
+it("trampa anti-bots: un envío en menos de 3 s o sin tiempo no se guarda", async () => {
+  for (const tiempoMs of [0, 2999, undefined, Number.NaN]) {
+    const r = await enviarMensajeContacto({ ...contact, tiempoMs });
+    expect(r).toEqual({ success: false, error: "Espera unos segundos y vuelve a enviar." });
+  }
+  expect(mocks.add).not.toHaveBeenCalled();
+  expect((await enviarMensajeContacto({ ...contact, tiempoMs: 3000 })).success).toBe(true);
 });
 it("la creación atómica rechaza una suscripción concurrente", async () => {
   mocks.add.mockRejectedValueOnce({ code: 6 });

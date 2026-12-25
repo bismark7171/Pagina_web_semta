@@ -55,6 +55,33 @@ describe("chat de reservas: botones", () => {
     expect(screen.queryByRole("group", { name: "Reserva guiada" })).toBeNull();
   });
 
+  it("lo elegido con opciones no se pierde si después escribe", async () => {
+    vi.mocked(fetch).mockResolvedValue(
+      json({ reply: "¿Qué fechas?", datos: { espacio: "Auditorio" } }),
+    );
+    render(<ReservasChatInterface espacios={espacios} />);
+    tocar("Auditorio");
+    tocar("Por mes");
+    const caja = screen.getByPlaceholderText("Escriba su mensaje…");
+    fireEvent.change(caja, { target: { value: "es para un taller" } });
+    fireEvent.keyDown(caja, { key: "Enter" });
+    await screen.findByText("¿Qué fechas?");
+    const body = JSON.parse(vi.mocked(fetch).mock.calls[0][1]!.body as string);
+    expect(body.message).toBe("es para un taller");
+    expect(body.datos_previos).toEqual({ espacio: "Auditorio", tipo_alquiler: "mes" });
+  });
+
+  it("sin usar las opciones no inventa datos previos", async () => {
+    vi.mocked(fetch).mockResolvedValue(json({ reply: "Hola" }));
+    render(<ReservasChatInterface espacios={espacios} />);
+    const caja = screen.getByPlaceholderText("Escriba su mensaje…");
+    fireEvent.change(caja, { target: { value: "hola" } });
+    fireEvent.keyDown(caja, { key: "Enter" });
+    await screen.findByText("Hola");
+    const body = JSON.parse(vi.mocked(fetch).mock.calls[0][1]!.body as string);
+    expect(body.datos_previos).toBeUndefined();
+  });
+
   it("permite corregir, reintentar si falla y no acepta fechas pasadas", async () => {
     vi.mocked(fetch).mockRejectedValue(new Error("Sin conexión"));
     render(<ReservasChatInterface espacios={espacios} />);

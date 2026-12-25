@@ -5,7 +5,8 @@ import { siteDetails } from "@/data/siteDetails";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/layout/BackToTop";
-import WhatsAppFlotante from "@/components/layout/WhatsAppFlotante";
+import AyudaFlotante from "@/components/layout/AyudaFlotante";
+import ContadorVisitas from "@/components/layout/ContadorVisitas";
 import { ThemeProvider, ThemeScript } from "@/components/layout/ThemeProvider";
 import { ImageViewerProvider } from "@/components/ui/ImageViewerContext";
 import { Toaster } from "sonner";
@@ -83,16 +84,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         className="flex min-h-screen flex-col bg-surface text-on-surface antialiased transition-colors duration-200"
         suppressHydrationWarning
       >
+        {/* Invisible hasta presionar Tab: quien usa teclado salta el menú. */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-label-md focus:font-semibold focus:text-on-primary focus:shadow-lg"
+        >
+          Saltar al contenido
+        </a>
         <ThemeProvider>
           <ImageViewerProvider>
             <GlobalBackground />
             <Header />
-            <main id="main-content" className="flex-1">
+            <main id="main-content" className="flex-1 scroll-mt-20">
               {children}
             </main>
             <Footer />
             <BackToTop />
-            <WhatsAppFlotante />
+            <AyudaFlotante />
+            <ContadorVisitas sitioPublico={siteDetails.siteUrl} />
             <Toaster position="top-right" richColors />
           </ImageViewerProvider>
         </ThemeProvider>

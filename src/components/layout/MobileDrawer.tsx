@@ -34,7 +34,7 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
 
   return (
     <Transition show={open} as={Fragment}>
-      <Dialog className="relative z-50 xl:hidden" onClose={onClose}>
+      <Dialog className="relative z-50 min-[1220px]:hidden" onClose={onClose}>
         <TransitionChild
           as={Fragment}
           enter="ease-out duration-200"
@@ -75,7 +75,9 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
 
                 <nav className="flex flex-col gap-1 px-4 py-4" aria-label="Principal móvil">
                   {menuItems.map((item) => {
-                    const isParentActive = isActive(item.href);
+                    // Igual que en la barra: el grupo se marca si la página es una de sus opciones.
+                    const isParentActive =
+                      isActive(item.href) || Boolean(item.children?.some((c) => isActive(c.href)));
 
                     return (
                       <div key={item.label}>
@@ -108,6 +110,7 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
                                         key={child.label}
                                         href={child.href}
                                         onClick={onClose}
+                                        aria-current={isChildActive ? "page" : undefined}
                                         className={cn(
                                           "block rounded-xl px-4 py-2.5 text-label-lg transition-all",
                                           isChildActive
@@ -127,6 +130,7 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
                           <Link
                             href={item.href}
                             onClick={onClose}
+                            aria-current={isParentActive ? "page" : undefined}
                             className={cn(
                               "block rounded-xl px-4 py-3 text-label-lg transition-all",
                               isParentActive
@@ -143,7 +147,13 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
                 </nav>
 
                 <div className="mt-auto flex flex-col gap-3 border-t border-outline-variant px-6 py-5">
-                  <Button href={headerCta.href} icono="mail" className="w-full" onClick={onClose}>
+                  <Button
+                    href={headerCta.href}
+                    variant="suave"
+                    icono="mail"
+                    className="w-full"
+                    onClick={onClose}
+                  >
                     {headerCta.label}
                   </Button>
                   <Button

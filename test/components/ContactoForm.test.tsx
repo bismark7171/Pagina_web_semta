@@ -53,6 +53,23 @@ async function llenarYEnviarFormulario() {
 
 // ─── Tests ────────────────────────────────────────────────────────────────────
 
+describe("ContactoForm — trampa anti-bots", () => {
+  it("el campo trampa no se ve, no recibe foco y viaja vacío con el tiempo de llenado", async () => {
+    const { container } = render(<ContactoForm />);
+    const trampa = container.querySelector<HTMLInputElement>('input[name="sitio_referencia"]')!;
+    expect(trampa.tabIndex).toBe(-1);
+    expect(trampa.closest('[aria-hidden="true"]')).not.toBeNull();
+    await llenarYEnviarFormulario();
+    expect(enviarMensajeContacto).toHaveBeenCalledWith(
+      expect.objectContaining({
+        nombre: "María Condori",
+        sitioWeb: "",
+        tiempoMs: expect.any(Number),
+      }),
+    );
+  });
+});
+
 describe("ContactoForm — renderizado inicial", () => {
   it("se renderiza sin errores", () => {
     const { container } = render(<ContactoForm />);

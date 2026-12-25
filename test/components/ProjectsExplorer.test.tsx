@@ -279,14 +279,12 @@ describe("ProjectsExplorer — búsqueda de texto", () => {
   });
 });
 
-describe("ProjectsExplorer — modal de detalle", () => {
-  it("abre el modal al hacer click en 'Ficha Técnica'", async () => {
-    const user = userEvent.setup();
+describe("ProjectsExplorer — página de cada proyecto", () => {
+  it("'Ficha Técnica' lleva a la página propia del proyecto", () => {
     render(<ProjectsExplorer projects={proyectosMock} />);
-    const botones = screen.getAllByRole("button", { name: /Ficha Técnica/i });
-    await user.click(botones[0]);
-    // El modal muestra el título completo del proyecto
-    expect(screen.getAllByText(/Cosecha de Agua en Batallas/i).length).toBeGreaterThan(1);
+    const enlaces = screen.getAllByRole("link", { name: /Ficha Técnica/i });
+    expect(enlaces[0]).toHaveAttribute("href", expect.stringMatching(/^\/proyectos\/.+--.+/));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 });
 

@@ -6,7 +6,7 @@
 # Si falla → el push se cancela. Nada roto llega a GitHub/Vercel.
 #
 # Qué hace:
-#   1. Tests completos (177 tests — detecta regresiones)
+#   1. Tests completos (647 tests — detecta regresiones)
 #   2. Build de Next.js — si hay error de "use client", CSS roto, imports
 #      faltantes, etc., el build falla aquí ANTES de llegar a Vercel.
 #

@@ -11,6 +11,8 @@ import type { NoticiaItem } from "@/data/noticias";
 import { noticias as noticiasFallback } from "@/data/noticias";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { Button } from "@/components/ui/Button";
+import Link from "next/link";
+import { urlNoticia } from "@/lib/contenidoUrl";
 import { Carousel } from "@/components/ui/Carousel";
 import { ZoomableImage } from "@/components/ui/ZoomableImage";
 import { FadeIn } from "@/components/ui/FadeIn";
@@ -58,7 +60,9 @@ function NoticiaCardCompacta({ noticia }: { noticia: NoticiaItem }) {
           <span className="text-xs text-on-surface-variant">{fechaLarga(noticia.fecha)}</span>
         </div>
         <h3 className="font-headline-md text-on-surface leading-snug line-clamp-3">
-          {noticia.titulo}
+          <Link href={urlNoticia(noticia)} className="hover:text-primary hover:underline">
+            {noticia.titulo}
+          </Link>
         </h3>
         <p className="mt-2 text-body-sm text-on-surface-variant line-clamp-3 flex-1">
           {noticia.resumen}

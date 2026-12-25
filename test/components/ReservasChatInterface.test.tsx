@@ -13,7 +13,7 @@ const selectImage = (container: HTMLElement) =>
     target: { files: [new File(["image"], "comprobante.png", { type: "image/png" })] },
   });
 const send = () =>
-  fireEvent.keyDown(screen.getByPlaceholderText(/Escribe tu mensaje|Mensaje opcional/), {
+  fireEvent.keyDown(screen.getByPlaceholderText(/Escriba su mensaje|Mensaje opcional/), {
     key: "Enter",
   });
 
@@ -35,7 +35,7 @@ describe("chat de reservas: contrato del comprobante", () => {
       .mockResolvedValueOnce(json({ secure_url: imageUrl }))
       .mockResolvedValueOnce(json({ reply: "Comprobante recibido" }));
     const { container } = render(<ReservasChatInterface />);
-    fireEvent.change(screen.getByPlaceholderText("Escribe tu mensaje..."), {
+    fireEvent.change(screen.getByPlaceholderText("Escriba su mensaje…"), {
       target: { value: "Reserva para Ana" },
     });
     send();
@@ -55,7 +55,7 @@ describe("chat de reservas: contrato del comprobante", () => {
       .mockResolvedValueOnce(json({ reply: "Faltan fechas", datos: { nombre: "Ana" } }));
     render(<ReservasChatInterface />);
     const escribir = (value: string) => {
-      fireEvent.change(screen.getByPlaceholderText("Escribe tu mensaje..."), { target: { value } });
+      fireEvent.change(screen.getByPlaceholderText("Escriba su mensaje…"), { target: { value } });
       send();
     };
     escribir("Soy Ana");
@@ -65,13 +65,35 @@ describe("chat de reservas: contrato del comprobante", () => {
     const body = (i: number) => JSON.parse(vi.mocked(fetch).mock.calls[i][1]!.body as string);
     expect(body(0).datos_previos).toBeUndefined();
     expect(body(1).datos_previos).toEqual({ nombre: "Ana" });
+    // Cada mensaje lleva su token de reCAPTCHA (el agente rechaza los que no lo traen).
+    expect(body(0).recaptcha_token).toBe("token-recaptcha-prueba");
+    expect(body(1).recaptcha_token).toBe("token-recaptcha-prueba");
+  });
+
+  it("si el agente no confirma que es una persona, lo explica en español", async () => {
+    // El agente publicado responde en inglés: el visitante no debe ver eso.
+    vi.mocked(fetch).mockResolvedValueOnce(
+      new Response(JSON.stringify({ error: "reCAPTCHA verification failed" }), {
+        status: 403,
+      }),
+    );
+    render(<ReservasChatInterface />);
+    expect(screen.getByText(/Protegido por reCAPTCHA/)).toBeInTheDocument();
+    fireEvent.change(screen.getByPlaceholderText("Escriba su mensaje…"), {
+      target: { value: "Hola" },
+    });
+    send();
+    expect(
+      await screen.findByText(/No pudimos confirmar que eres una persona/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/reCAPTCHA verification failed/)).toBeNull();
   });
 
   it("impide subir imágenes sin haber identificado una reserva", async () => {
     const { container } = render(<ReservasChatInterface />);
     selectImage(container);
     send();
-    expect(await screen.findByText(/Primero solicita una reserva/)).toBeInTheDocument();
+    expect(await screen.findByText(/Primero haga su solicitud de reserva/)).toBeInTheDocument();
     expect(fetch).not.toHaveBeenCalled();
   });
 
@@ -103,10 +125,13 @@ describe("chat de reservas: contrato del comprobante", () => {
       }),
     );
     render(<ReservasChatInterface />);
-    fireEvent.change(screen.getByPlaceholderText("Escribe tu mensaje..."), {
+    fireEvent.change(screen.getByPlaceholderText("Escriba su mensaje…"), {
       target: { value: "Quiero reservar" },
     });
     send();
+    send();
+    // El envío espera el token de reCAPTCHA; el segundo Enter ya quedó bloqueado.
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
     send();
     expect(fetch).toHaveBeenCalledTimes(1);
     resolve(json({ reply: "Indica tus datos" }));

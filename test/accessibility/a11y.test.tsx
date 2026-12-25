@@ -32,7 +32,6 @@ import ContactoForm from "@/components/forms/ContactoForm";
 import VerificarCertificado from "@/components/verificar/VerificarCertificado";
 import { Button } from "@/components/ui/Button";
 import ProjectCard from "@/components/projects/ProjectCard";
-import ProjectsStats from "@/components/projects/ProjectsStats";
 
 // ─── Helper: falla el test si hay violaciones y muestra mensaje claro ─────────
 
@@ -129,16 +128,6 @@ describe("Accesibilidad — tarjetas de proyectos", () => {
             <ProjectCard project={proyectoMock} onOpen={() => {}} />
           </li>
         </ul>
-      </main>,
-    );
-    const results = (await axe(container)) as AxeResults;
-    expectNoA11yViolations(results);
-  });
-
-  it("ProjectsStats no tiene violaciones WCAG", async () => {
-    const { container } = render(
-      <main>
-        <ProjectsStats total={53} />
       </main>,
     );
     const results = (await axe(container)) as AxeResults;

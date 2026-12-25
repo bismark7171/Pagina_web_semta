@@ -1,6 +1,6 @@
 # Arquitectura del Proyecto
 
-- Stack: Next.js 14 (App Router) + TypeScript + React + Tailwind CSS. Datos: Firebase (servidor/admin) y Supabase (agente y reservas). Credenciales privadas en servidor; sin prefijo `NEXT_PUBLIC_` en secretos.
+- Stack: Next.js 16 (App Router, Turbopack) + TypeScript + React 19 + Tailwind CSS 3. Datos: Firebase (servidor/admin) y Supabase (agente y reservas). Credenciales privadas en servidor; sin prefijo `NEXT_PUBLIC_` en secretos.
 - Estructura:
   - `/src/app`: rutas, páginas y metadatos del App Router.
   - `/src/app/actions`: acciones de servidor (validación y persistencia).
@@ -40,3 +40,21 @@ Para tareas que toquen más de un archivo o código desconocido, usa este orden 
 - Atajos: `/orquestar <tarea>`, `/explorar <tema>`, `/revisar`.
 - Memoria persistente: lee `docs/MEMORIA_PROYECTO.md` al iniciar tareas complejas y actualízala con decisiones/bugs confirmados.
 - Prohibido: lecturas masivas sin objetivo, repetir comandos fallidos a ciegas o cargar reglas que no apliquen.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

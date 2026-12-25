@@ -32,6 +32,8 @@ export default async function TransparenciaPage() {
   return (
     <div className="min-h-screen bg-background">
       <SectionHero
+        migas={[{ etiqueta: "Transparencia" }]}
+        ruta="/transparencia"
         icono="verified_user"
         etiqueta="Rendición Institucional"
         titulo="Transparencia y Rendición de Cuentas"

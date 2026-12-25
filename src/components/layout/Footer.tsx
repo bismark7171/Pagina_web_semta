@@ -1,10 +1,12 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { Logo } from "@/components/ui/Logo";
-import { footerColumns, footerLegal } from "@/data/footer";
+import { footerColumns, footerDesarrollador, footerLegal } from "@/data/footer";
 import { siteDetails } from "@/data/siteDetails";
 import NewsletterForm from "./NewsletterForm";
+import { EnlacePie } from "./EnlacePie";
 import { isFirebaseAdminConfigured } from "@/lib/firebase/admin";
 import { getSiteConfig, numeroWhatsApp } from "@/lib/siteConfig";
 
@@ -76,9 +78,9 @@ export default async function Footer() {
               <ul className="mt-4 space-y-3 text-body-sm text-white/80">
                 {col.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className={enlace}>
+                    <EnlacePie href={link.href} className={enlace}>
                       {link.label}
-                    </Link>
+                    </EnlacePie>
                   </li>
                 ))}
               </ul>
@@ -154,17 +156,35 @@ export default async function Footer() {
         )}
 
         {/* Barra inferior */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/20 pt-8 text-body-xs text-white/60 sm:flex-row sm:pr-20">
+        <div className="mt-8 flex flex-col items-center gap-4 border-t border-white/20 pt-8 text-center text-body-xs text-white/60 lg:flex-row lg:justify-between lg:pr-20 lg:text-left">
           <p>
             &copy; {currentYear} SEMTA - Servicios Múltiples de Tecnologías Apropiadas. Personería
             Jurídica reconocida. Bolivia.
           </p>
 
-          {footerLegal.map((link) => (
-            <Link key={link.href} href={link.href} className={enlace}>
-              {link.label}
-            </Link>
-          ))}
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            {footerLegal.map((link) => (
+              <EnlacePie key={link.href} href={link.href} className={enlace}>
+                {link.label}
+              </EnlacePie>
+            ))}
+            <a
+              href={footerDesarrollador.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Desarrollado por ${footerDesarrollador.nombre} (abre su sitio web)`}
+              className="group inline-flex items-center gap-2 rounded-md text-white/60 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-fixed"
+            >
+              <span>Desarrollado por</span>
+              <Image
+                src={footerDesarrollador.logo}
+                alt=""
+                width={footerDesarrollador.ancho}
+                height={footerDesarrollador.alto}
+                className="h-10 w-auto opacity-90 transition-opacity group-hover:opacity-100"
+              />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

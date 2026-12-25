@@ -5,6 +5,7 @@
  */
 
 import { db } from "./config";
+import { getAdminDb } from "./admin";
 import { doc, getDoc } from "firebase/firestore";
 
 const COL_CONFIG_SITIO = "configuracion_sitio";
@@ -125,10 +126,6 @@ export async function getConfigSitio(): Promise<{
 // Usar en Server Components (Footer, layout) para que la revalidación sea
 // consistente independientemente de qué página sirve el componente.
 
-import { getAdminDb } from "./admin";
-
-const COL = "configuracion_sitio";
-
 export async function adminGetConfigSitio(): Promise<{
   contacto: ConfigContacto | null;
   redes: ConfigRedesSociales | null;
@@ -136,8 +133,8 @@ export async function adminGetConfigSitio(): Promise<{
   try {
     const db = getAdminDb();
     const [contactoSnap, redesSnap] = await Promise.all([
-      db.collection(COL).doc("contacto").get(),
-      db.collection(COL).doc("redes_sociales").get(),
+      db.collection(COL_CONFIG_SITIO).doc("contacto").get(),
+      db.collection(COL_CONFIG_SITIO).doc("redes_sociales").get(),
     ]);
 
     const contacto: ConfigContacto | null = contactoSnap.exists
@@ -152,7 +149,6 @@ export async function adminGetConfigSitio(): Promise<{
         }
       : null;
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const crearRedSocial = (red: Partial<RedSocial> | null | undefined): RedSocial => ({
       activo: red?.activo ?? false,
       url: red?.url ?? "",

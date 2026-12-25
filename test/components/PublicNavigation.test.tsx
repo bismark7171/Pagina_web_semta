@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import NoticiasInstitucionales from "@/components/noticias/NoticiasInstitucionales";
-import AgendaArchivo from "@/components/noticias/AgendaArchivo";
 import { noticias } from "@/data/noticias";
 import { menuItems } from "@/data/menuItems";
 import { footerColumns } from "@/data/footer";
@@ -19,13 +18,6 @@ describe("Organización de los recorridos públicos", () => {
       }
     }
     expect(screen.queryByRole("link", { name: "Explorar noticias" })).toBeNull();
-  });
-  it("mantiene las actividades en una sección identificable sin otro título principal", () => {
-    const { container } = render(<AgendaArchivo />);
-    expect(container.querySelector("#agenda")).toBeTruthy();
-    expect(container.querySelector("h1")).toBeNull();
-    expect(screen.getAllByText("Actividad pasada")).toHaveLength(4);
-    expect(screen.queryByRole("link", { name: "Registrarme" })).toBeNull();
   });
   it("ofrece una entrada de reservas en Casa y mantiene visibles las funciones de Formación", () => {
     const casa = menuItems.find((item) => item.label === "Casa SEMTA")!;

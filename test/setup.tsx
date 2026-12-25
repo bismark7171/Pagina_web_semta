@@ -66,6 +66,15 @@ vi.mock("@/lib/firebase/config", () => ({
   db: {},
 }));
 
+// ─── Mock: reCAPTCHA v3 ───────────────────────────────────────────────────────
+// En las pruebas no se carga el script de Google: el chat y la voz reciben un
+// token fijo. test/lib/recaptcha.test.ts prueba el módulo real.
+vi.mock("@/lib/recaptcha", () => ({
+  RECAPTCHA_SITE_KEY: "clave-publica-de-prueba",
+  cargarRecaptcha: vi.fn(() => Promise.resolve({})),
+  tokenRecaptcha: vi.fn(() => Promise.resolve("token-recaptcha-prueba")),
+}));
+
 vi.mock("@/lib/firebase/admin", () => ({
   getAdminDb: vi.fn(),
   // Espeja la lógica real de admin.ts (las 3 env vars presentes)
